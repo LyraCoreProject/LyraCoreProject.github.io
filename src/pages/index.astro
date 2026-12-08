@@ -203,25 +203,74 @@ const description =
     open_door_logged(ctx, IRON_CLAD_DOOR, payload.instance_id);
     mark_done(ctx, payload.instance_id, ENCOUNTER_CANNON);
 &#125;);</pre>
+          <p class="term-name ran">packages/dungeons/testsuite</p>
+          <pre>running 1 test
+test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c">ok</span></pre>
         </div>
       </section>
 
-      <section class="wrap rows ruled" aria-labelledby="data-title">
-        <div>
-          <h2 id="data-title">World data</h2>
-          <p>The first realm you log in to has a few demo creatures and one questgiver.</p>
-          <p class="ed">
-            A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.{" "}
-            <a href={`${docs}/world-editor.md`}>World Editor guide</a>
-          </p>
-        </div>
-        <div>
+      <section class="wrap world ruled" aria-labelledby="data-title">
+        <div class="world-head">
+          <div>
+            <h2 id="data-title">World data</h2>
+            <p>The first realm you log in to has a few demo creatures and one questgiver.</p>
+            <p>
+              The import adds the Alliance early game: Elwynn, Westfall and Redridge, Dun Morogh and Loch Modan,
+              Teldrassil and Darkshore, and the Deadmines.
+            </p>
+          </div>
           <div class="term">
             <p class="term-name">Import the real zones</p>
             <pre><span class="c">lyracore</span> config set client-data &lt;path-to-client-Data-folder&gt;
 <span class="c">lyracore</span> import</pre>
           </div>
         </div>
+        <div class="pair">
+          <figure>
+            <img src="/media/world-seed.jpg" width="800" height="600" loading="lazy" alt="Northshire Valley after dev up: a wolf, a chest and a flight master on empty grass." />
+            <figcaption><code>lyracore dev up</code></figcaption>
+          </figure>
+          <figure>
+            <img src="/media/world-northshire-quest-details.jpg" width="800" height="600" loading="lazy" alt="Northshire Valley after the import: Deputy Willem offering the quest A Threat Within." />
+            <figcaption><code>lyracore import</code></figcaption>
+          </figure>
+        </div>
+        <div class="more">
+          <img src="/media/world-coldridge.jpg" width="800" height="600" loading="lazy" alt="Coldridge Valley with its dwarves and trolls after the import." />
+          <img src="/media/world-shadowglen.jpg" width="800" height="600" loading="lazy" alt="Shadowglen with its night elf questgivers after the import." />
+          <div>
+            <p>
+              A <code>full-world</code> import loaded 34 maps, 71,141 creature spawns and 4,253 quests.
+            </p>
+            <p>
+              A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.{" "}
+              <a href={`${docs}/world-editor.md`}>World Editor guide</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap how ruled" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <p class="say">A server you have to restart is a server you stop experimenting on.</p>
+        <figure class="arch" aria-label="The parts of a running realm">
+          <div class="arch-box client-box"><b>WoW.exe</b><span>1.12.1, build 5875</span></div>
+          <div class="arch-wire"><span>logon :3724</span><span>world :8085</span></div>
+          <div class="arch-proc">
+            <p>One SpacetimeDB process</p>
+            <div class="arch-box"><b>Native Host</b><span>sockets, ciphers, framing</span></div>
+            <div class="arch-box hot"><b>Module</b><span>the game rules, as WASM</span><em>replaced on save</em></div>
+            <div class="arch-box"><b>Shard <code>lyracore</code></b><span>accounts, characters, maps</span></div>
+          </div>
+          <div class="arch-feeds">
+            <div class="feed-module"><b><code>packages/</code></b><span>Rust is compiled into the Module</span></div>
+            <div class="feed-shard"><b>World Editor</b><span>saves spawns to the Shard on :3000</span></div>
+          </div>
+        </figure>
+        <p class="aside">
+          <a href={`${docs}/architecture.md`}>Full architecture</a>
+          <a href="https://spacetimedb.com">SpacetimeDB</a>
+        </p>
       </section>
     </main>
 
