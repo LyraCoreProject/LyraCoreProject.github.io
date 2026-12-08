@@ -128,7 +128,53 @@ const description =
         </div>
       </div>
 
-      <section class="wrap section first" id="packages" aria-labelledby="packages-title">
+      <section class="wrap stage first" aria-labelledby="reload-title">
+        <div class="stage-head">
+          <div>
+            <h2 id="reload-title">Live reload</h2>
+            <p>
+              Changing server code used to mean recompiling the core and restarting the realm. Here you run
+              <code>lyracore dev watch</code> and save a Rust file. The realm reloads with you still logged in.
+            </p>
+            <p>A build that fails leaves the old code running, so you fix the error and save again.</p>
+          </div>
+          <p class="stat"><b>25 s</b> from saving the file to the sheep in game</p>
+        </div>
+        <div class="stage-code">
+          <div class="term">
+            <p class="term-name">module/src/chat.rs</p>
+            <pre>if chat_type == CHAT_EMOTE &#123;
+<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
+&#125;</pre>
+          </div>
+          <div class="term">
+            <p class="term-name">lyracore dev watch</p>
+            <pre>Building development Module...
+    Finished `dev-reload` profile [optimized] target(s) in 13.06s
+Publishing development Module to the local Native Host...
+Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
+          </div>
+        </div>
+        <video
+          class="clip"
+          width="960"
+          height="600"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/media/reload-poster.jpg"
+          aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
+        >
+          <source src="/media/reload.mp4" type="video/mp4" />
+        </video>
+        <p class="stage-note">
+          Recorded at normal speed. The highlighted line is the whole change. Build and publish take 23 seconds, then
+          the character turns on its next emote.
+        </p>
+      </section>
+
+      <section class="wrap section" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
           <p>
@@ -159,49 +205,6 @@ events.player.onLogin(welcome);</pre>
             <li><code>example-script</code>Sends one chat line from TypeScript and one from Lua.</li>
           </ul>
         </div>
-      </section>
-
-      <section class="wrap stage" aria-labelledby="reload-title">
-        <div class="stage-head">
-          <div>
-            <h2 id="reload-title">Development reload</h2>
-            <p>
-              Changing server code used to mean a restart and logging back in. Here you run
-              <code>lyracore dev watch</code> and save a Rust file. The realm reloads with you still logged in.
-            </p>
-            <p>A build that fails leaves the old code running, so you fix the error and save again.</p>
-          </div>
-          <p class="stat"><b>25 s</b> from save to sheep</p>
-        </div>
-        <div class="stage-code">
-          <div class="term">
-            <p class="term-name">module/src/chat.rs</p>
-            <pre>if chat_type == CHAT_EMOTE &#123;
-<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
-&#125;</pre>
-          </div>
-          <div class="term">
-            <p class="term-name">lyracore dev watch</p>
-            <pre>Building development Module...
-    Finished `dev-reload` profile [optimized] target(s) in 13.06s
-Publishing development Module to the local Native Host...
-Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
-          </div>
-        </div>
-        <video
-          class="clip"
-          width="960"
-          height="600"
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="/media/reload-poster.jpg"
-          aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
-        >
-          <source src="/media/reload.mp4" type="video/mp4" />
-        </video>
-        <p class="stage-note">We recorded this at normal speed. The one highlighted line is the whole change.</p>
       </section>
 
       <div class="wrap pair">
@@ -251,7 +254,7 @@ Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
       </nav>
       <div>
         <p>
-          LyraCore is an independent implementation. We rely on knowledge and data from{" "}
+          LyraCore is an independent implementation built on knowledge and data from{" "}
           <a href="https://wowdev.wiki">wowdev.wiki</a>, <a href="https://github.com/vmangos/core">vMaNGOS</a>,{" "}
           <a href="https://github.com/cmangos">cMaNGOS</a> and <a href="https://github.com/mangoszero">mangoszero</a>.
         </p>

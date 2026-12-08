@@ -20,6 +20,9 @@ Packages added with one command (yes, it shows "content without core edits").
 - **Moment before.** Other cores are open in other tabs or in memory.
 - **What they know.** Emulators, 1.12, realmlists. Nothing needs explaining.
 - **What they ask, in order.** What is it, can I use it for my project, how do I start.
+- **The old way.** "You're silently comparing to mangos projects which means recompile I think."
+  The cost is recompiling the core for every change. The comparison stays silent: the page names
+  no project.
 - **What they fear.** Hassle: "if LyraCore looks like a hassle they won't pick it." This is why the
   CLI and simple startup exist.
 
@@ -36,8 +39,10 @@ Packages added with one command (yes, it shows "content without core edits").
   `account create admin`, each with a copy button. "Try the alpha" is the card's title, grouped
   with the commands; there is no separate button. A small GitHub link. The `realmlist.wtf` →
   `127.0.0.1` step sits in the card, because Success 2 needs it.
-- **Below, in order.** Packages (`new` / `add` / `apply`, with a row of official Packages). Live
-  reload with `lyracore dev watch`. The World Editor. Unmodified 1.12.1 client. Importing the real
+- **The proud part.** Live reload. It carries the argument, gets the most room and goes straight
+  under the first screen.
+- **Below, in order.** Live reload with `lyracore dev watch`. Packages (`new` / `add` / `apply`,
+  with a row of official Packages). The World Editor. Unmodified 1.12.1 client. Importing the real
   world. Requirements. A short "how it works" with one diagram. Link to the full quickstart. Discord.
 - **Footer.** Credits (vmangos, cmangos, mangoszero, wowdev.wiki) and licence.
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
@@ -63,6 +68,7 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 - **Rejected:** spacetimedb.com's look and its ten screens of selling (LyraCore is not a SpacetimeDB
   side project, and not a pitch). sqlite.org's bare list (too cold for a project whose bet is that
   starting feels easy).
+- **Voice.** Impersonal. No "we" anywhere on the page.
 - **Voice on the page.** The tagline, then: "A World of Warcraft 1.12.1 server for an unmodified
   client. Add your content as Packages without editing core files." *(proposed wording)*
 
