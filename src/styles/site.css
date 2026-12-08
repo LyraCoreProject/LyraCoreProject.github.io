@@ -224,6 +224,10 @@ h1 {
   .hero-grid { padding-top: 28px; padding-bottom: 72px; }
   .stage { padding-top: 24px; padding-bottom: 48px; }
   .section, .rows { padding-top: 48px; padding-bottom: 48px; }
+  .rows { gap: 0; }
+  .rows > div { display: contents; }
+  .rows .term { margin: 14px 0; }
+  .rows .ed { order: 3; }
   .sky { top: auto; bottom: -24px; right: -4%; width: 80vw; }
   .top nav { gap: 18px; }
   .term, .start { font-size: 0.78rem; }
