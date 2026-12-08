@@ -58,7 +58,7 @@ const description =
         LyraCore
       </a>
       <nav aria-label="Site">
-        <a class="wide" href="#packages">Packages</a>
+        <a href="#packages">Packages</a>
         <a href={quickstart}>Quickstart</a>
         <a href={discord}>Discord</a>
         <a href={repo}>GitHub</a>
@@ -131,21 +131,20 @@ const description =
         </div>
       </div>
 
-      <section class="wrap stage first" aria-labelledby="reload-title">
+      <section class="wrap stage" aria-labelledby="reload-title">
         <div class="stage-head">
+          <h2 id="reload-title">Live reload</h2>
           <div>
-            <h2 id="reload-title">Live reload</h2>
             <p>
               Changing server code used to mean a restart and logging back in. Here you run
-              <code>lyracore dev watch</code> and save a Rust file. The Module rebuilds and the realm takes it with you
-              still logged in.
+              <code>lyracore dev watch</code> and save a Rust file. The realm swaps in the new code while you stay
+              logged in.
             </p>
             <p>
-              Below, one added line turns the character into a sheep. A build that fails leaves the old code running,
-              so you fix the error and save again.
+              The line saved in this recording sets the character's display id to 856, a sheep. A build that fails
+              leaves the old code running.
             </p>
           </div>
-          <p class="stat"><b>23 s</b> to build and publish the change</p>
         </div>
         <div class="stage-code">
           <div class="term">
@@ -157,7 +156,6 @@ const description =
           <div class="term">
             <p class="term-name">lyracore dev watch</p>
             <pre>Building development Module...
-    Finished `dev-reload` profile [optimized] target(s) in 13.06s
 Publishing development Module to the local Native Host...
 Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
           </div>
@@ -177,23 +175,18 @@ Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
         </video>
       </section>
 
-      <section class="wrap section" id="packages" aria-labelledby="packages-title">
+      <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
           <p>
-            Put your scripts, spell changes and client addons in a folder under <code>packages/</code>. Write scripts
-            in TypeScript or Lua, or hooks in Rust. Core files stay untouched.
+            Your scripts, spell changes and client addons live in their own folder under <code>packages/</code>, apart
+            from the core files. Write scripts in TypeScript or Lua, or hooks in Rust.
           </p>
-          <h3><a href={packages}>Official collection</a></h3>
-          <dl class="packages">
-            <div><dt>playerbots</dt><dd>Fills a small realm with bots you can group with.</dd></div>
-            <div><dt>dungeons</dt><dd>Scripted encounters for the Deadmines.</dd></div>
-            <div><dt>example-script</dt><dd>One chat line from TypeScript and one from Lua.</dd></div>
-            <div><dt>example-client</dt><dd>An addon and a UI Transform.</dd></div>
-            <div><dt>example-data</dt><dd>Clones one spell.</dd></div>
-            <div><dt>example-rust</dt><dd>A Rust hook with its config and a test.</dd></div>
-            <div><dt>example-all</dt><dd>Rust that asks a script.</dd></div>
-          </dl>
+          <p><code>playerbots</code> gives you a party to test group content with.</p>
+          <p><code>dungeons</code> scripts the Deadmines encounters.</p>
+          <p>
+            The other five in <a href={packages}>the official collection</a> are small examples to copy from.
+          </p>
         </div>
         <div>
           <div class="term">
@@ -212,17 +205,23 @@ events.player.onLogin(welcome);</pre>
         </div>
       </section>
 
-      <div class="wrap pair">
+      <div class="wrap rows ruled">
         <section aria-labelledby="editor-title">
           <h2 id="editor-title">World Editor</h2>
-          <p>
-            <code>lyracore editor</code> opens Meld on your local realm. Move a spawn and watch it move in game.
-          </p>
-          <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
+          <div>
+            <p>
+              <code>lyracore editor</code> opens Meld, the map editor, on your local realm. Move a spawn and watch it
+              move in game.
+            </p>
+            <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
+          </div>
+        </section>
+        <section aria-labelledby="client-title">
+          <h2 id="client-title">Client</h2>
+          <p>Players log in with the client they already have, unpatched.</p>
         </section>
         <section aria-labelledby="data-title">
-          <h2 id="data-title">Client and world data</h2>
-          <p>Players keep the 1.12.1 client they already have, with no patches and no addons.</p>
+          <h2 id="data-title">World data</h2>
           <p>
             A new realm starts with a small seed world. <code>lyracore import</code> loads the full one from vmangos
             data and your client's <code>Data</code> folder.
@@ -230,20 +229,19 @@ events.player.onLogin(welcome);</pre>
         </section>
       </div>
 
-      <section class="wrap how" aria-labelledby="how-title">
+      <section class="wrap how ruled" aria-labelledby="how-title">
         <div>
-          <h2 id="how-title">How it works</h2>
+          <h2 id="how-title">Architecture</h2>
           <p>
-            A reload replaces only the Module. Your Characters and spawns are rows in the Shard and are still there
-            afterwards.
+            Logon, world and database share one process, so <code>lyracore dev up</code> starts all of it.
           </p>
-          <p class="aside"><a href={`${docs}/architecture.md`}>Architecture</a></p>
+          <p class="aside"><a href={`${docs}/architecture.md`}>Full architecture</a></p>
         </div>
         <ol class="flow" aria-label="Path of a client request">
           <li class="star"><b>1.12.1 client</b></li>
           <li class="flow-proc">
             <div class="star"><b>Native Host</b><span>logon :3724, world :8085</span></div>
-            <div class="star"><b>Module</b><span>Rust, as WebAssembly</span></div>
+            <div class="star"><b>Module</b><span>the game rules, in Rust</span></div>
             <div class="star teal last"><b>Shard <code>lyracore</code></b><span>every row of the realm</span></div>
             <div class="flow-proc-name">One SpacetimeDB process</div>
           </li>
@@ -251,7 +249,7 @@ events.player.onLogin(welcome);</pre>
       </section>
     </main>
 
-    <footer class="wrap foot">
+    <footer class="wrap foot ruled">
       <nav aria-label="Links">
         <a href={quickstart}>Quickstart</a>
         <a href={discord}>Discord</a>
