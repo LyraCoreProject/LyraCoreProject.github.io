@@ -11,7 +11,7 @@ const install = "curl -sSfL https://raw.githubusercontent.com/LyraCoreProject/Ly
 const start = ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
 const realmlist = 'set realmlist "127.0.0.1"';
 const description =
-  "A World of Warcraft 1.12.1 server you can change while it runs.";
+  "A World of Warcraft 1.12.1 server written in Rust on SpacetimeDB.";
 ---
 
 <!doctype html>
@@ -135,12 +135,15 @@ const description =
         <div class="stage-head">
           <h2 id="reload-title">Live reload</h2>
           <div>
+            <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
-              Changing server code used to mean a restart and logging back in. Here you save a Rust file with
-              <code>lyracore dev watch</code> running, and about 23 seconds later the realm you are logged in to is
-              running the new code.
+              Leave <code>lyracore dev watch</code> running and stay in the game. Each time you save a Rust file, in
+              the core or in a package, the realm picks up the new code.
             </p>
-            <p>The line saved in this recording turns anyone who emotes into a sheep.</p>
+            <p>
+              The line saved in this recording turns anyone who emotes into a sheep. It was live 23 seconds after the
+              save.
+            </p>
           </div>
         </div>
         <figure class="proof">
@@ -165,29 +168,34 @@ const description =
           </video>
         </figure>
         <p class="stage-aside">
-          Live reload is SpacetimeDB replacing the module that holds the game rules.{" "}
-          <a href={`${docs}/architecture.md`}>Full architecture</a>
+          <a href={`${docs}/architecture.md#development-reload`}>How live reload works</a>
         </p>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
-          <p>Keep your scripts and spell changes in <code>packages/</code>, out of the core.</p>
-          <p>Write them in TypeScript, Lua or Rust.</p>
+          <p>
+            Your scripts and spell changes go in <code>packages/</code> and never touch the core's files. A package can
+            be TypeScript, Lua or Rust.
+          </p>
           <div class="term">
             <pre><span class="c">lyracore</span> packages new my-package
 <span class="c">lyracore</span> packages add playerbots
 <span class="c">lyracore</span> packages apply</pre>
           </div>
           <p>
-            <code>playerbots</code> fills your party so you can test group content alone.{" "}
+            <code>playerbots</code> fills the rest of your party when you test group content alone.{" "}
             <a href={packages}>Official packages</a>
           </p>
         </div>
         <div>
+          <p>
+            Firing the Defias Cannon opens the Iron Clad Door. The hook is from the official <code>dungeons</code>{" "}
+            package.
+          </p>
           <div class="term code">
-            <p class="term-name">dungeons/src/deadmines.rs</p>
+            <p class="term-name">packages/dungeons/src/deadmines.rs</p>
             <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
     if payload.go_entry != DEFIAS_CANNON || payload.instance_id == 0 &#123;
         return;
@@ -212,8 +220,8 @@ const description =
         <section aria-labelledby="data-title">
           <h2 id="data-title">World data</h2>
           <p>
-            You start in a small seed world. For the full one, run <code>lyracore import</code> on vMaNGOS data and
-            your client's <code>Data</code> folder.
+            You log in to a seed world at first. <code>lyracore import</code> builds the full one from vMaNGOS data
+            and your client's <code>Data</code> folder.
           </p>
         </section>
       </div>

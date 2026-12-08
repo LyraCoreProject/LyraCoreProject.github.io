@@ -184,7 +184,7 @@ h1 {
 
 .stage { padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(64px, 11vh, 128px); }
 .stage-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-.stage h2 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; margin: 0; }
+.stage h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .stage-head > div > p { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.55; }
 .stage-head > div > p:last-child { margin-bottom: 0; }
 .proof { margin: clamp(32px, 5vh, 56px) 0 0; border-radius: 12px; overflow: hidden; background: var(--term); }
@@ -192,7 +192,7 @@ h1 {
 .clip { display: block; width: 100%; height: auto; }
 .stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
 .section .term { margin: 18px 0; }
-.section .code { margin: 0; font-size: 0.75rem; }
+.section .code { margin: 14px 0 0; font-size: 0.75rem; }
 .code pre { white-space: pre; overflow-x: auto; }
 
 /* Minor sections are rows of a list. */
