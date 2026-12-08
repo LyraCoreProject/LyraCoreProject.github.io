@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The docs pages are pulled from LyraCore at build time, so rebuild daily to pick up changes.
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read
