@@ -1,5 +1,65 @@
 import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
 
 export default defineConfig({
   site: "https://lyracoreproject.github.io",
+  redirects: { "/docs": "/docs/quickstart/" },
+  integrations: [
+    starlight({
+      title: "LyraCore",
+      logo: { src: "./public/favicon.svg" },
+      favicon: "/favicon.svg",
+      customCss: ["./src/styles/docs.css"],
+      // Code blocks keep the landing page's dark terminal in both themes.
+      expressiveCode: {
+        themes: ["night-owl"],
+        useStarlightUiThemeColors: false,
+        styleOverrides: {
+          codeBackground: "#1c1440",
+          borderColor: "#382c6e",
+          frames: {
+            terminalBackground: "#1c1440",
+            terminalTitlebarBackground: "#1c1440",
+            terminalTitlebarBorderBottomColor: "#382c6e",
+            editorBackground: "#1c1440",
+            editorTabBarBackground: "#1c1440",
+            editorActiveTabBackground: "#1c1440",
+            frameBoxShadowCssValue: "none",
+          },
+        },
+      },
+      social: [
+        { icon: "discord", label: "Discord", href: "https://discord.gg/wxWHS3Tbj" },
+        { icon: "github", label: "GitHub", href: "https://github.com/LyraCoreProject/LyraCore" },
+      ],
+      sidebar: [
+        {
+          label: "Start",
+          items: [
+            { label: "Quickstart", slug: "docs/quickstart" },
+            { label: "Requirements", slug: "docs/requirements" },
+            { label: "Windows", slug: "docs/windows" },
+            { label: "Troubleshooting", slug: "docs/troubleshooting" },
+          ],
+        },
+        {
+          label: "Build",
+          items: [
+            { label: "Live reload", slug: "docs/live-reload" },
+            { label: "Packages", slug: "docs/packages" },
+            { label: "Package API", slug: "docs/package-api" },
+            { label: "World Editor", slug: "docs/world-editor" },
+          ],
+        },
+        {
+          label: "Run",
+          items: [
+            { label: "Importing the world", slug: "docs/importing-the-world" },
+            { label: "Playing from another machine", slug: "docs/lan-play" },
+            { label: "Running a local Realm", slug: "docs/local-realm" },
+          ],
+        },
+      ],
+    }),
+  ],
 });
