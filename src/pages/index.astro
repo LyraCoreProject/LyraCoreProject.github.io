@@ -135,60 +135,66 @@ const description =
         <div class="stage-head">
           <h2 id="reload-title">Live reload</h2>
           <div>
-            <p>Changing server code used to mean a restart and logging back in. Here you stay logged in.</p>
             <p>
-              Leave <code>lyracore dev watch</code> running and save a Rust file. About 23 seconds later the realm is
+              Changing server code used to mean a restart and logging back in. Here you save a Rust file with
+              <code>lyracore dev watch</code> running, and about 23 seconds later the realm you are logged in to is
               running the new code.
             </p>
-            <div class="term">
-              <p class="term-name">module/src/chat.rs</p>
-              <pre>if chat_type == CHAT_EMOTE &#123;
-<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
-&#125;</pre>
-            </div>
+            <p>The line saved in this recording turns anyone who emotes into a sheep.</p>
           </div>
         </div>
-        <video
-          class="clip"
-          width="960"
-          height="600"
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="/media/reload-poster.jpg"
-          aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
-        >
-          <source src="/media/reload.mp4" type="video/mp4" />
-        </video>
+        <figure class="proof">
+          <div class="term">
+            <p class="term-name">module/src/chat.rs</p>
+            <pre>if chat_type == CHAT_EMOTE &#123;
+<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
+&#125;</pre>
+          </div>
+          <video
+            class="clip"
+            width="960"
+            height="600"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/media/reload-poster.jpg"
+            aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
+          >
+            <source src="/media/reload.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <p class="stage-aside">
+          Live reload is SpacetimeDB replacing the module that holds the game rules.{" "}
+          <a href={`${docs}/architecture.md`}>Full architecture</a>
+        </p>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
+          <p>Keep your scripts and spell changes in <code>packages/</code>, out of the core.</p>
+          <p>Write them in TypeScript, Lua or Rust.</p>
+          <div class="term">
+            <pre><span class="c">lyracore</span> packages new my-package
+<span class="c">lyracore</span> packages add playerbots
+<span class="c">lyracore</span> packages apply</pre>
+          </div>
           <p>
-            Put your scripts and spell changes in a package, a folder of its own under <code>packages/</code>, and
-            you never edit the core. Write them in TypeScript or Lua.
-          </p>
-          <p>
-            Add <code>playerbots</code> and you have a party to test group content with. Read how
-            <code>dungeons</code> scripts the Deadmines before you write a boss fight of your own. The other five in{" "}
-            <a href={packages}>the official collection</a> are small examples to copy from.
+            <code>playerbots</code> fills your party so you can test group content alone.{" "}
+            <a href={packages}>Official packages</a>
           </p>
         </div>
         <div>
-          <div class="term">
-            <pre><span class="c">lyracore</span> packages new my-package  <span class="m"># start your own</span>
-<span class="c">lyracore</span> packages add playerbots  <span class="m"># add an official one</span>
-<span class="c">lyracore</span> packages apply           <span class="m"># build and activate</span></pre>
-          </div>
-          <div class="term">
-            <p class="term-name">example-script/scripts/welcome.ts</p>
-            <pre>function welcome(event: PlayerLoginEvent): void &#123;
-  send_chat(event.player, "Welcome from example-script!");
-&#125;
-
-events.player.onLogin(welcome);</pre>
+          <div class="term code">
+            <p class="term-name">dungeons/src/deadmines.rs</p>
+            <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
+    if payload.go_entry != DEFIAS_CANNON || payload.instance_id == 0 &#123;
+        return;
+    &#125;
+    open_door_logged(ctx, IRON_CLAD_DOOR, payload.instance_id);
+    mark_done(ctx, payload.instance_id, ENCOUNTER_CANNON);
+&#125;);</pre>
           </div>
         </div>
       </section>
@@ -198,8 +204,7 @@ events.player.onLogin(welcome);</pre>
           <h2 id="editor-title">World Editor</h2>
           <div>
             <p>
-              Open Meld, the map editor, on your local realm with <code>lyracore editor</code>. Move a spawn and watch
-              it move in game.
+              A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.
             </p>
             <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
           </div>
@@ -210,13 +215,6 @@ events.player.onLogin(welcome);</pre>
             You start in a small seed world. For the full one, run <code>lyracore import</code> on vMaNGOS data and
             your client's <code>Data</code> folder.
           </p>
-        </section>
-        <section aria-labelledby="how-title">
-          <h2 id="how-title">Architecture</h2>
-          <div>
-            <p>A realm is one SpacetimeDB process. The game rules run inside it, next to the data they change.</p>
-            <p class="aside"><a href={`${docs}/architecture.md`}>Full architecture</a></p>
-          </div>
         </section>
       </div>
     </main>
