@@ -69,8 +69,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   side project, and not a pitch). sqlite.org's bare list (too cold for a project whose bet is that
   starting feels easy).
 - **Voice.** Impersonal. No "we" anywhere on the page.
-- **Voice on the page.** The tagline, then: "A World of Warcraft 1.12.1 server for an unmodified
-  client. Add your content as Packages without editing core files." *(proposed wording)*
+- **Voice on the page.** The tagline, then: "A World of Warcraft 1.12.1 server you can change while it
+  runs." *(proposed wording)*
 
 ## Constraints and materials
 
