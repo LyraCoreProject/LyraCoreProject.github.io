@@ -1,0 +1,287 @@
+---
+import "../styles/site.css";
+
+const repo = "https://github.com/LyraCoreProject/LyraCore";
+const docs = `${repo}/blob/main/docs`;
+const quickstart = `${docs}/quickstart.md`;
+const packages = "https://github.com/LyraCoreProject/packages";
+const discord = "https://discord.gg/wxWHS3Tbj";
+
+const install = "curl -sSfL https://raw.githubusercontent.com/LyraCoreProject/LyraCore/main/install.sh | sh";
+const start = ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
+const realmlist = 'set realmlist "127.0.0.1"';
+const description =
+  "A World of Warcraft 1.12.1 server for an unmodified client. Add your content as Packages without editing core files.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LyraCore · A vanilla server built for change</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="LyraCore" />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="mark-line" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7c3aed"></stop>
+          <stop offset="100%" stop-color="#0d9488"></stop>
+        </linearGradient>
+        <linearGradient id="sky-line" gradientUnits="userSpaceOnUse" x1="560" y1="60" x2="120" y2="640">
+          <stop offset="0%" stop-color="#7c3aed"></stop>
+          <stop offset="100%" stop-color="#0d9488"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="wrap top">
+      <a class="brand" href="/">
+        <svg viewBox="110 56 340 370" aria-hidden="true">
+          <g stroke="url(#mark-line)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M 298 92 L 363 135 L 292 188 Z"></path>
+            <path d="M 292 188 L 198 220 L 151 404 L 238 376 Z"></path>
+          </g>
+          <circle cx="292" cy="188" r="12" fill="#06b6d4"></circle>
+          <circle cx="198" cy="220" r="11" fill="#8b5cf6"></circle>
+          <circle cx="151" cy="404" r="12" fill="#14b8a6"></circle>
+          <circle cx="238" cy="376" r="13" fill="#06b6d4"></circle>
+          <circle cx="370" cy="118" r="52" fill="#1c1440" stroke="#8b5cf6" stroke-width="5"></circle>
+          <path
+            d="M 370 84 C 374 106 382 114 404 118 C 382 122 374 130 370 152 C 366 130 358 122 336 118 C 358 114 366 106 370 84 Z"
+            fill="#f5f3ff"></path>
+        </svg>
+        LyraCore
+      </a>
+      <nav aria-label="Site">
+        <a class="wide" href="#packages">Packages</a>
+        <a href={quickstart}>Quickstart</a>
+        <a href={discord}>Discord</a>
+        <a href={repo}>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="sky" aria-hidden="true">
+          <svg viewBox="0 0 700 760">
+            <path class="orbit" pathLength="1" style="--i:7" d="M -420 700 C -80 560, 380 510, 780 620"></path>
+            <line class="line" pathLength="1" style="--i:0" x1="560" y1="150" x2="430" y2="62"></line>
+            <line class="line" pathLength="1" style="--i:1" x1="430" y1="62" x2="417" y2="256"></line>
+            <line class="line" pathLength="1" style="--i:2" x1="417" y1="256" x2="560" y2="150"></line>
+            <line class="line" pathLength="1" style="--i:3" x1="417" y1="256" x2="228" y2="320"></line>
+            <line class="line" pathLength="1" style="--i:4" x1="228" y1="320" x2="134" y2="690"></line>
+            <line class="line" pathLength="1" style="--i:5" x1="134" y1="690" x2="308" y2="634"></line>
+            <line class="line" pathLength="1" style="--i:6" x1="308" y1="634" x2="417" y2="256"></line>
+            <path
+              class="vega"
+              style="--i:0"
+              d="M 560 118 C 564 139 571 146 592 150 C 571 154 564 161 560 182 C 556 161 549 154 528 150 C 549 146 556 139 560 118 Z"
+            ></path>
+            <circle class="node" style="--i:1" cx="430" cy="62" r="6"></circle>
+            <circle class="node teal" style="--i:2" cx="417" cy="256" r="7"></circle>
+            <circle class="node" style="--i:4" cx="228" cy="320" r="6"></circle>
+            <circle class="node teal" style="--i:5" cx="134" cy="690" r="7"></circle>
+            <circle class="node teal" style="--i:6" cx="308" cy="634" r="7"></circle>
+          </svg>
+        </div>
+
+        <div class="wrap hero-grid">
+          <div>
+            <h1>A vanilla server built for change</h1>
+            <p class="lede">{description}</p>
+          </div>
+
+          <div>
+            <section class="term start" aria-labelledby="start-title">
+              <h2 id="start-title">Try the alpha</h2>
+              <ol>
+                <li>
+                  <h3>Install</h3>
+                  <button class="copy main" type="button" data-copy={install}>Copy</button>
+                  <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
+                </li>
+                <li>
+                  <h3>Start a realm</h3>
+                  <button class="copy" type="button" data-copy={start.join("\n")}>Copy</button>
+                  <pre><span class="c">cd</span> LyraCore
+<span class="c">lyracore</span> doctor
+<span class="c">lyracore</span> dev up
+<span class="c">lyracore</span> account create admin</pre>
+                </li>
+                <li>
+                  <h3>Put this in your client's <code>realmlist.wtf</code> and log in</h3>
+                  <button class="copy" type="button" data-copy={realmlist}>Copy</button>
+                  <pre>set realmlist "127.0.0.1"</pre>
+                </li>
+              </ol>
+              <p class="start-note">
+                Runs on Linux, macOS or WSL2. Bring your own 1.12.1 client, build 5875.{" "}
+                <a href={quickstart}>Full quickstart</a>
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="wrap section first" id="packages" aria-labelledby="packages-title">
+        <div>
+          <h2 id="packages-title">Packages</h2>
+          <p>
+            Put your content in a folder under <code>packages/</code>. Write scripts in TypeScript or Lua, or hooks in
+            Rust. Data changes and client addons go in the same folder.
+          </p>
+          <p class="aside">
+            Start from one of the five examples in <a href={packages}>the official collection</a>.
+          </p>
+        </div>
+        <div>
+          <div class="term">
+            <pre><span class="c">lyracore</span> packages new my-package  <span class="m"># start your own</span>
+<span class="c">lyracore</span> packages add playerbots  <span class="m"># add an official one</span>
+<span class="c">lyracore</span> packages apply           <span class="m"># build and activate</span></pre>
+          </div>
+          <div class="term">
+            <p class="term-name">example-script/scripts/welcome.ts</p>
+            <pre>function welcome(event: PlayerLoginEvent): void &#123;
+  send_chat(event.player, "Welcome from example-script!");
+&#125;
+
+events.player.onLogin(welcome);</pre>
+          </div>
+          <ul class="packages">
+            <li><code>playerbots</code>Fills a small realm with bots you can group with.</li>
+            <li><code>dungeons</code>Scripted encounters for the Deadmines.</li>
+            <li><code>example-script</code>Sends one chat line from TypeScript and one from Lua.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap stage" aria-labelledby="reload-title">
+        <div class="stage-head">
+          <div>
+            <h2 id="reload-title">Development reload</h2>
+            <p>
+              Changing server code used to mean a restart and logging back in. Here you run
+              <code>lyracore dev watch</code> and save a Rust file. The realm reloads with you still logged in.
+            </p>
+            <p>A build that fails leaves the old code running, so you fix the error and save again.</p>
+          </div>
+          <p class="stat"><b>25 s</b> from save to sheep</p>
+        </div>
+        <div class="stage-code">
+          <div class="term">
+            <p class="term-name">module/src/chat.rs</p>
+            <pre>if chat_type == CHAT_EMOTE &#123;
+<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
+&#125;</pre>
+          </div>
+          <div class="term">
+            <p class="term-name">lyracore dev watch</p>
+            <pre>Building development Module...
+    Finished `dev-reload` profile [optimized] target(s) in 13.06s
+Publishing development Module to the local Native Host...
+Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
+          </div>
+        </div>
+        <video
+          class="clip"
+          width="960"
+          height="600"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/media/reload-poster.jpg"
+          aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
+        >
+          <source src="/media/reload.mp4" type="video/mp4" />
+        </video>
+        <p class="stage-note">We recorded this at normal speed. The one highlighted line is the whole change.</p>
+      </section>
+
+      <div class="wrap pair">
+        <section aria-labelledby="editor-title">
+          <h2 id="editor-title">World Editor</h2>
+          <p>
+            <code>lyracore editor</code> opens Meld on your local realm. Move a spawn and watch it move in game.
+          </p>
+          <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
+        </section>
+        <section aria-labelledby="data-title">
+          <h2 id="data-title">Client and world data</h2>
+          <p>Players keep the client they already have. No patches, no addons.</p>
+          <p>
+            A new realm starts with a small seed world. <code>lyracore import</code> loads the full one from vmangos
+            data and your client's <code>Data</code> folder.
+          </p>
+        </section>
+      </div>
+
+      <section class="wrap how" aria-labelledby="how-title">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p>
+            The Module is the only part a reload replaces. Your Characters and spawns are rows in the database, so
+            they are still there afterwards.
+          </p>
+          <p class="aside"><a href={`${docs}/architecture.md`}>Architecture</a></p>
+        </div>
+        <ol class="flow" aria-label="Path of a client request">
+          <li class="star"><b>1.12.1 client</b></li>
+          <li class="flow-proc">
+            <div class="star"><b>Native Host</b><span>sockets, ciphers</span></div>
+            <div class="star"><b>Module</b><span>gameplay, in Rust</span></div>
+            <div class="star teal last"><b>Database</b><span>the realm's state</span></div>
+            <div class="flow-proc-name">One SpacetimeDB process</div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <nav aria-label="Links">
+        <a href={quickstart}>Quickstart</a>
+        <a href={discord}>Discord</a>
+        <a href={repo}>GitHub</a>
+      </nav>
+      <div>
+        <p>
+          LyraCore is an independent implementation. We rely on knowledge and data from{" "}
+          <a href="https://wowdev.wiki">wowdev.wiki</a>, <a href="https://github.com/vmangos/core">vMaNGOS</a>,{" "}
+          <a href="https://github.com/cmangos">cMaNGOS</a> and <a href="https://github.com/mangoszero">mangoszero</a>.
+        </p>
+        <p>
+          Licensed under MIT or Apache 2.0. World of Warcraft is a trademark of Blizzard Entertainment. Blizzard is not
+          affiliated with LyraCore.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = "Copy"), 1600);
+        });
+      }
+
+      const clip = document.querySelector<HTMLVideoElement>("video.clip");
+      if (clip) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          clip.controls = true;
+        } else {
+          new IntersectionObserver(
+            ([entry]) => (entry.isIntersecting ? clip.play() : clip.pause()),
+            { threshold: 0.5 },
+          ).observe(clip);
+        }
+      }
+    </script>
+  </body>
+</html>
