@@ -198,6 +198,57 @@ h1 {
 .section .wide { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; }
 .code pre { white-space: pre; overflow-x: auto; }
 
+.term .ran { border-top: 1px solid var(--term-rule); padding-top: 12px; }
+.code .ran + pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Client: four frames from the original client, in the order a player sees them. */
+
+.client, .world, .how { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(56px, 9vh, 104px); }
+.client h2, .world h2, .how h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 18px; }
+.client-head { max-width: 34em; }
+.client-head p { margin: 0; }
+.strip { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.strip img, .pair img, .more img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--term); }
+
+/* World data: the same valley before and after the import. */
+
+.world-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; }
+.world-head p { margin: 0 0 12px; }
+.world-head p:last-child { margin-bottom: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.pair figure { margin: 0; position: relative; }
+.pair figcaption { position: absolute; left: 10px; bottom: 10px; }
+.pair figcaption code { background: var(--term); color: var(--term-ink); padding: 4px 9px; border-radius: 6px; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; align-items: center; }
+.more > div { padding-left: clamp(14px, 2.5vw, 30px); }
+.more p { margin: 0 0 12px; }
+.more p:last-child { margin-bottom: 0; }
+
+/* How it works: the parts of a running realm, by their real names. */
+
+.say { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; max-width: 22em; margin: 0 0 36px; }
+.arch { margin: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 9fr); align-items: start; }
+.arch-box { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; background: rgba(255, 255, 255, 0.45); }
+.arch-box b, .arch-feeds b { display: block; }
+.arch-box span, .arch-feeds span { display: block; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; }
+.arch-box em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 0.8125rem; font-weight: 600; color: #fff; background: var(--violet); padding: 2px 8px; border-radius: 999px; }
+.arch-box.hot { border-color: var(--violet); border-width: 2px; }
+.client-box { margin-top: 44px; }
+.arch-wire { margin-top: 56px; padding: 0 10px; text-align: center; font: 400 0.8125rem/1.5 var(--font-mono); color: var(--ink-soft); border-bottom: 2px solid var(--violet-line); }
+.arch-wire span { display: block; }
+.arch-proc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 1px dashed #a99bdc; border-radius: 14px; padding: 12px; }
+.arch-proc p { grid-column: 1 / -1; margin: 0 4px 2px; font-size: 0.875rem; color: var(--ink-soft); }
+.arch-feeds { grid-column: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 12px; }
+.arch-feeds > div { border-left: 2px solid var(--violet-line); padding: 14px 0 0 14px; margin-left: 18px; }
+.feed-module { grid-column: 2; }
+.feed-shard { grid-column: 3; }
+.how .aside { margin: 28px 0 0; display: flex; gap: 24px; }
+
+/* Measured */
+
+.measured { align-items: center; }
+.chart { display: block; width: 100%; height: auto; border-radius: 12px; }
+
 /* Minor sections are rows of a list. */
 
 .rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
@@ -223,7 +274,17 @@ h1 {
   .hero-grid, .section, .foot, .stage-head, .rows { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { padding-top: 28px; padding-bottom: 72px; }
   .stage { padding-top: 24px; padding-bottom: 48px; }
-  .section, .rows { padding-top: 48px; padding-bottom: 48px; }
+  .section, .rows, .client, .world, .how { padding-top: 48px; padding-bottom: 48px; }
+  .world-head, .pair { grid-template-columns: minmax(0, 1fr); }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more > div { grid-column: 1 / -1; margin-top: 12px; padding-left: 0; }
+  .arch { grid-template-columns: minmax(0, 1fr); }
+  .client-box { margin-top: 0; }
+  .arch-wire { margin: 0 0 0 28px; padding: 10px 12px; text-align: left; border-bottom: 0; border-left: 2px solid var(--violet-line); }
+  .arch-proc { grid-template-columns: minmax(0, 1fr); }
+  .arch-feeds { grid-column: 1; grid-template-columns: minmax(0, 1fr); padding: 0 12px; }
+  .feed-module, .feed-shard { grid-column: 1; }
   .rows { gap: 0; }
   .rows > div { display: contents; }
   .rows .term { margin: 14px 0; }
