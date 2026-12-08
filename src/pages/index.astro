@@ -122,7 +122,7 @@ const description =
               <div class="start-note">
                 <ul aria-label="Requirements">
                   <li>Linux, macOS or WSL2</li>
-                  <li>Your own 1.12.1 client, build 5875</li>
+                  <li>Your own unpatched 1.12.1 client, build 5875</li>
                 </ul>
                 <a href={quickstart}>Full quickstart</a>
               </div>
@@ -135,29 +135,17 @@ const description =
         <div class="stage-head">
           <h2 id="reload-title">Live reload</h2>
           <div>
+            <p>Changing server code used to mean a restart and logging back in. Here you stay logged in.</p>
             <p>
-              Changing server code used to mean a restart and logging back in. Here you run
-              <code>lyracore dev watch</code> and save a Rust file. The realm swaps in the new code while you stay
-              logged in.
+              Leave <code>lyracore dev watch</code> running and save a Rust file. About 23 seconds later the realm is
+              running the new code.
             </p>
-            <p>
-              The line saved in this recording sets the character's display id to 856, a sheep. A build that fails
-              leaves the old code running.
-            </p>
-          </div>
-        </div>
-        <div class="stage-code">
-          <div class="term">
-            <p class="term-name">module/src/chat.rs</p>
-            <pre>if chat_type == CHAT_EMOTE &#123;
+            <div class="term">
+              <p class="term-name">module/src/chat.rs</p>
+              <pre>if chat_type == CHAT_EMOTE &#123;
 <span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
 &#125;</pre>
-          </div>
-          <div class="term">
-            <p class="term-name">lyracore dev watch</p>
-            <pre>Building development Module...
-Publishing development Module to the local Native Host...
-Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
+            </div>
           </div>
         </div>
         <video
@@ -179,13 +167,13 @@ Module updated. Build 13.13s, publish 9.71s, total 23.15s.</pre>
         <div>
           <h2 id="packages-title">Packages</h2>
           <p>
-            Your scripts, spell changes and client addons live in their own folder under <code>packages/</code>, apart
-            from the core files. Write scripts in TypeScript or Lua, or hooks in Rust.
+            Put your scripts and spell changes in a package, a folder of its own under <code>packages/</code>, and
+            you never edit the core. Write them in TypeScript or Lua.
           </p>
-          <p><code>playerbots</code> gives you a party to test group content with.</p>
-          <p><code>dungeons</code> scripts the Deadmines encounters.</p>
           <p>
-            The other five in <a href={packages}>the official collection</a> are small examples to copy from.
+            Add <code>playerbots</code> and you have a party to test group content with. Read how
+            <code>dungeons</code> scripts the Deadmines before you write a boss fight of your own. The other five in{" "}
+            <a href={packages}>the official collection</a> are small examples to copy from.
           </p>
         </div>
         <div>
@@ -210,43 +198,27 @@ events.player.onLogin(welcome);</pre>
           <h2 id="editor-title">World Editor</h2>
           <div>
             <p>
-              <code>lyracore editor</code> opens Meld, the map editor, on your local realm. Move a spawn and watch it
-              move in game.
+              Open Meld, the map editor, on your local realm with <code>lyracore editor</code>. Move a spawn and watch
+              it move in game.
             </p>
             <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
           </div>
         </section>
-        <section aria-labelledby="client-title">
-          <h2 id="client-title">Client</h2>
-          <p>Players log in with the client they already have, unpatched.</p>
-        </section>
         <section aria-labelledby="data-title">
           <h2 id="data-title">World data</h2>
           <p>
-            A new realm starts with a small seed world. <code>lyracore import</code> loads the full one from vmangos
-            data and your client's <code>Data</code> folder.
+            You start in a small seed world. For the full one, run <code>lyracore import</code> on vMaNGOS data and
+            your client's <code>Data</code> folder.
           </p>
         </section>
-      </div>
-
-      <section class="wrap how ruled" aria-labelledby="how-title">
-        <div>
+        <section aria-labelledby="how-title">
           <h2 id="how-title">Architecture</h2>
-          <p>
-            Logon, world and database share one process, so <code>lyracore dev up</code> starts all of it.
-          </p>
-          <p class="aside"><a href={`${docs}/architecture.md`}>Full architecture</a></p>
-        </div>
-        <ol class="flow" aria-label="Path of a client request">
-          <li class="star"><b>1.12.1 client</b></li>
-          <li class="flow-proc">
-            <div class="star"><b>Native Host</b><span>logon :3724, world :8085</span></div>
-            <div class="star"><b>Module</b><span>the game rules, in Rust</span></div>
-            <div class="star teal last"><b>Shard <code>lyracore</code></b><span>every row of the realm</span></div>
-            <div class="flow-proc-name">One SpacetimeDB process</div>
-          </li>
-        </ol>
-      </section>
+          <div>
+            <p>A realm is one SpacetimeDB process. The game rules run inside it, next to the data they change.</p>
+            <p class="aside"><a href={`${docs}/architecture.md`}>Full architecture</a></p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="wrap foot ruled">
