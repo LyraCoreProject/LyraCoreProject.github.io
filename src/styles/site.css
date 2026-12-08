@@ -108,13 +108,14 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   .sky .line, .sky .orbit { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease-out forwards; animation-delay: calc(var(--i) * 0.32s + 0.2s); }
   .sky .orbit { animation-duration: 2.4s; }
-  .sky .node, .sky .vega { opacity: 0; animation: appear 0.5s ease-out forwards; animation-delay: calc(var(--i) * 0.32s + 0.2s); }
+  .sky .node, .sky .vega { opacity: 0; transform-box: fill-box; transform-origin: center; animation: appear 0.5s ease-out forwards, twinkle 4.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 0.32s + 0.2s), calc(var(--i) * 0.7s + 3.5s); }
   .sky .vega { --to: 0.7; }
-  .sky svg { animation: drift 80s ease-in-out 3.5s infinite alternate; transform-origin: 68% 18%; }
+  .sky svg { animation: drift 16s ease-in-out 3.5s infinite alternate; transform-origin: 68% 18%; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { to { opacity: var(--to, 0.5); } }
-@keyframes drift { from { transform: rotate(0deg); } to { transform: rotate(2.5deg) translateY(-8px); } }
+@keyframes drift { from { transform: rotate(0deg) translateY(0); } to { transform: rotate(4deg) translateY(-12px); } }
+@keyframes twinkle { from { transform: scale(1); } to { transform: scale(1.45); } }
 
 /* Terminal and code blocks */
 
@@ -201,14 +202,9 @@ h1 {
 .term .ran { border-top: 1px solid var(--term-rule); padding-top: 12px; }
 .code .ran + pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Client: four frames from the original client, in the order a player sees them. */
-
-.client, .world, .how { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(56px, 9vh, 104px); }
-.client h2, .world h2, .how h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 18px; }
-.client-head { max-width: 34em; }
-.client-head p { margin: 0; }
-.strip { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.strip img, .pair img, .more img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--term); }
+.world, .how { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(56px, 9vh, 104px); }
+.world h2, .how h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 18px; }
+.pair img, .more img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--term); }
 
 /* World data: the same valley before and after the import. */
 
@@ -244,11 +240,6 @@ h1 {
 .feed-shard { grid-column: 3; }
 .how .aside { margin: 28px 0 0; display: flex; gap: 24px; }
 
-/* Measured */
-
-.measured { align-items: center; }
-.chart { display: block; width: 100%; height: auto; border-radius: 12px; }
-
 /* Minor sections are rows of a list. */
 
 .rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
@@ -274,9 +265,8 @@ h1 {
   .hero-grid, .section, .foot, .stage-head, .rows { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { padding-top: 28px; padding-bottom: 72px; }
   .stage { padding-top: 24px; padding-bottom: 48px; }
-  .section, .rows, .client, .world, .how { padding-top: 48px; padding-bottom: 48px; }
+  .section, .rows, .world, .how { padding-top: 48px; padding-bottom: 48px; }
   .world-head, .pair { grid-template-columns: minmax(0, 1fr); }
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more > div { grid-column: 1 / -1; margin-top: 12px; padding-left: 0; }
   .arch { grid-template-columns: minmax(0, 1fr); }
