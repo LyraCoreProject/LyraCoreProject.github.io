@@ -4,7 +4,7 @@ Date: 2026-08-12
 
 ## Status
 
-Accepted
+Superseded by [2. Astro for the public site](0002-astro-for-the-public-site.md)
 
 ## Context
 
