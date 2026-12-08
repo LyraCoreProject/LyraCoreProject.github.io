@@ -174,41 +174,35 @@ const description =
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
+          <p>Your boss scripts and spell changes go in <code>packages/</code> instead of the core.</p>
           <div class="term">
-            <p class="term-name">packages/my-package/</p>
-            <pre>scripts/      <span class="m">TypeScript or Lua</span>
-datascripts/  <span class="m">data, like a cloned spell</span>
-src/          <span class="m">Rust hooks</span>
-client/       <span class="m">an addon for the client</span></pre>
-          </div>
-          <div class="term">
-            <pre><span class="m"># start your own</span>
-<span class="c">lyracore</span> packages new my-package
-<span class="m"># add an official one</span>
+            <pre><span class="c">lyracore</span> packages new my-package
 <span class="c">lyracore</span> packages add playerbots
-<span class="m"># apply to the running realm</span>
+<span class="m"># the running realm picks them up</span>
 <span class="c">lyracore</span> packages apply</pre>
           </div>
         </div>
         <div>
-          <h3><a href={packages}>Official packages</a></h3>
+          <h3>Official packages</h3>
           <dl class="pkgs">
             <dt><code>playerbots</code></dt>
             <dd>Fills the rest of your party when you test group content alone.</dd>
             <dt><code>example-script</code></dt>
-            <dd>What <code>packages new</code> copies.</dd>
-            <dt class="solo"><code>dungeons</code></dt>
+            <dd>Copy it to start a script in TypeScript or Lua.</dd>
+            <dt><code>dungeons</code></dt>
+            <dd>Read it before you script a dungeon of your own.</dd>
           </dl>
-          <div class="term code">
-            <p class="term-name">packages/dungeons/src/deadmines.rs</p>
-            <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
+          <p class="aside"><a href={packages}>All official packages</a></p>
+        </div>
+        <div class="term code wide">
+          <p class="term-name">packages/dungeons/src/deadmines.rs</p>
+          <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
     if payload.go_entry != DEFIAS_CANNON || payload.instance_id == 0 &#123;
         return;
     &#125;
     open_door_logged(ctx, IRON_CLAD_DOOR, payload.instance_id);
     mark_done(ctx, payload.instance_id, ENCOUNTER_CANNON);
 &#125;);</pre>
-          </div>
         </div>
       </section>
 

@@ -167,7 +167,7 @@ h1 {
 .section {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 72px);
+  gap: 32px clamp(28px, 5vw, 72px);
   align-items: start;
   padding-top: clamp(56px, 9vh, 104px);
   padding-bottom: clamp(56px, 9vh, 104px);
@@ -193,9 +193,9 @@ h1 {
 .stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
 .section .term { margin: 18px 0; }
 .section h3 { font-size: 1rem; margin: 6px 0 12px; }
-.pkgs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; margin: 0; }
+.pkgs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; margin: 0 0 14px; }
 .pkgs dt, .pkgs dd { margin: 0; }
-.section .code { margin: 8px 0 0; font-size: 0.75rem; }
+.section .wide { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; }
 .code pre { white-space: pre; overflow-x: auto; }
 
 /* Minor sections are rows of a list. */
@@ -203,7 +203,7 @@ h1 {
 .rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
 .rows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 72px); }
 .rows .term { margin: 0; }
-.pkgs .solo { grid-column: 1 / -1; }
+
 .rows h2 { font-size: 1.375rem; line-height: 1.2; margin: 0 0 10px; }
 .rows p { margin: 0 0 8px; }
 .rows p:last-child { margin-bottom: 0; }
