@@ -1,0 +1,30 @@
+# 2. Astro for the public site
+
+Date: 2026-12-08
+
+## Status
+
+Accepted. Supersedes [1. React and TypeScript for the public site](0001-react-for-the-public-site.md).
+
+## Context
+
+ADR 0001 chose Vite, React and MDX for a landing page and a quickstart guide, with a realm status
+widget in mind. The 2026-12-08 design brief changed the scope: one landing page now, no status
+widget, and an official documentation section later under the same site and look.
+
+A documentation section needs navigation, search and Markdown pages. In React those are built by
+hand.
+
+## Decision
+
+Build the site with Astro. The landing page is one `.astro` file that builds to static HTML and CSS.
+When the documentation comes, add Starlight under `/docs` and give it the colour and type tokens in
+`src/styles/site.css`.
+
+## Consequences
+
+The page ships about twenty lines of JavaScript, for the copy buttons and the reload clip. Astro
+still accepts React components, so the reason ADR 0001 gave for React, the maintainer's daily
+familiarity, is kept for any interactive part added later.
+
+GitHub Pages must build from GitHub Actions, not from the branch.
