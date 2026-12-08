@@ -183,8 +183,8 @@ h1 {
 /* Development reload: the page's proof, so it gets the full width and the most room. */
 
 .stage { padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(64px, 11vh, 128px); }
-.stage-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-.stage h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.stage-head { max-width: 40em; }
+.stage h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; }
 .stage-head > div > p { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.55; }
 .stage-head > div > p:last-child { margin-bottom: 0; }
 .proof { margin: clamp(32px, 5vh, 56px) 0 0; border-radius: 12px; overflow: hidden; background: var(--term); }
@@ -202,7 +202,7 @@ h1 {
 
 .rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
 .rows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 72px); }
-.rows ul { margin: 0; padding-left: 1.1em; }
+.rows .term { margin-top: 12px; }
 .rows h2 { font-size: 1.375rem; line-height: 1.2; margin: 0 0 10px; }
 .rows p { margin: 0 0 8px; }
 .rows p:last-child { margin-bottom: 0; }

@@ -138,10 +138,10 @@ const description =
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
               Leave <code>lyracore dev watch</code> running and stay in the game. Each time you save a Rust file, the
-              realm picks up the new code.
+              realm picks up the new code about 23 seconds later.
             </p>
             <p>
-              The line saved in this recording turns anyone who emotes into a sheep, 23 seconds after the save.
+              The line saved in this recording turns anyone who emotes into a sheep.
             </p>
           </div>
         </div>
@@ -174,7 +174,7 @@ const description =
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
-          <p>Your scripts and spell changes go in <code>packages/</code>, not in the core.</p>
+          <p>Your scripts and spell changes go in <code>packages/</code> instead of the core.</p>
           <div class="term">
             <pre><span class="m"># start your own</span>
 <span class="c">lyracore</span> packages new my-package
@@ -190,9 +190,9 @@ const description =
             <dt><code>playerbots</code></dt>
             <dd>Fills the rest of your party when you test group content alone.</dd>
             <dt><code>example-script</code></dt>
-            <dd>A login welcome in TypeScript and a level-up one in Lua, to copy from.</dd>
+            <dd>Copy its two short scripts to start your own in TypeScript or Lua.</dd>
             <dt><code>dungeons</code></dt>
-            <dd>The Deadmines doors and cannon, as Rust hooks.</dd>
+            <dd>Shows how the Deadmines cannon is hooked in Rust.</dd>
           </dl>
           <div class="term code">
             <p class="term-name">packages/dungeons/src/deadmines.rs</p>
@@ -215,11 +215,12 @@ const description =
         </section>
         <section aria-labelledby="data-title">
           <h2 id="data-title">World data</h2>
-          <p>A new realm is nearly empty until <code>lyracore import</code> builds the world from:</p>
-          <ul>
-            <li>vMaNGOS data</li>
-            <li>your client's <code>Data</code> folder</li>
-          </ul>
+          <p>The first realm you log in to has a few demo creatures and one questgiver.</p>
+          <div class="term">
+            <p class="term-name">Import the real zones</p>
+            <pre><span class="c">lyracore</span> config set client-data &lt;path-to-client-Data-folder&gt;
+<span class="c">lyracore</span> import</pre>
+          </div>
         </section>
       </div>
     </main>
