@@ -137,12 +137,11 @@ const description =
           <div>
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
-              Leave <code>lyracore dev watch</code> running and stay in the game. Each time you save a Rust file, in
-              the core or in a package, the realm picks up the new code.
+              Leave <code>lyracore dev watch</code> running and stay in the game. Each time you save a Rust file, the
+              realm picks up the new code.
             </p>
             <p>
-              The line saved in this recording turns anyone who emotes into a sheep. It was live 23 seconds after the
-              save.
+              The line saved in this recording turns anyone who emotes into a sheep, 23 seconds after the save.
             </p>
           </div>
         </div>
@@ -175,25 +174,26 @@ const description =
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
-          <p>
-            Your scripts and spell changes go in <code>packages/</code> and never touch the core's files. A package can
-            be TypeScript, Lua or Rust.
-          </p>
+          <p>Your scripts and spell changes go in <code>packages/</code>, not in the core.</p>
           <div class="term">
-            <pre><span class="c">lyracore</span> packages new my-package
+            <pre><span class="m"># start your own</span>
+<span class="c">lyracore</span> packages new my-package
+<span class="m"># add an official one</span>
 <span class="c">lyracore</span> packages add playerbots
+<span class="m"># apply to the running realm</span>
 <span class="c">lyracore</span> packages apply</pre>
           </div>
-          <p>
-            <code>playerbots</code> fills the rest of your party when you test group content alone.{" "}
-            <a href={packages}>Official packages</a>
-          </p>
         </div>
         <div>
-          <p>
-            Firing the Defias Cannon opens the Iron Clad Door. The hook is from the official <code>dungeons</code>{" "}
-            package.
-          </p>
+          <h3><a href={packages}>Official packages</a></h3>
+          <dl class="pkgs">
+            <dt><code>playerbots</code></dt>
+            <dd>Fills the rest of your party when you test group content alone.</dd>
+            <dt><code>example-script</code></dt>
+            <dd>A login welcome in TypeScript and a level-up one in Lua, to copy from.</dd>
+            <dt><code>dungeons</code></dt>
+            <dd>The Deadmines doors and cannon, as Rust hooks.</dd>
+          </dl>
           <div class="term code">
             <p class="term-name">packages/dungeons/src/deadmines.rs</p>
             <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
@@ -210,19 +210,16 @@ const description =
       <div class="wrap rows ruled">
         <section aria-labelledby="editor-title">
           <h2 id="editor-title">World Editor</h2>
-          <div>
-            <p>
-              A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.
-            </p>
-            <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
-          </div>
+          <p>A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.</p>
+          <p class="aside"><a href={`${docs}/world-editor.md`}>World Editor guide</a></p>
         </section>
         <section aria-labelledby="data-title">
           <h2 id="data-title">World data</h2>
-          <p>
-            You log in to a seed world at first. <code>lyracore import</code> builds the full one from vMaNGOS data
-            and your client's <code>Data</code> folder.
-          </p>
+          <p>A new realm is nearly empty until <code>lyracore import</code> builds the world from:</p>
+          <ul>
+            <li>vMaNGOS data</li>
+            <li>your client's <code>Data</code> folder</li>
+          </ul>
         </section>
       </div>
     </main>

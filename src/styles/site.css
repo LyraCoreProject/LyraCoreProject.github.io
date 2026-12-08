@@ -192,15 +192,18 @@ h1 {
 .clip { display: block; width: 100%; height: auto; }
 .stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
 .section .term { margin: 18px 0; }
+.section h3 { font-size: 1rem; margin: 6px 0 12px; }
+.pkgs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; margin: 0 0 18px; }
+.pkgs dt, .pkgs dd { margin: 0; }
 .section .code { margin: 14px 0 0; font-size: 0.75rem; }
 .code pre { white-space: pre; overflow-x: auto; }
 
 /* Minor sections are rows of a list. */
 
-.rows { padding-top: clamp(20px, 3vh, 32px); padding-bottom: clamp(20px, 3vh, 32px); }
-.rows > section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(28px, 5vw, 72px); padding: 22px 0; }
-.rows > section + section { border-top: 1px solid var(--rule); }
-.rows h2 { font-size: 1.375rem; line-height: 1.2; margin: 0; }
+.rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
+.rows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 72px); }
+.rows ul { margin: 0; padding-left: 1.1em; }
+.rows h2 { font-size: 1.375rem; line-height: 1.2; margin: 0 0 10px; }
 .rows p { margin: 0 0 8px; }
 .rows p:last-child { margin-bottom: 0; }
 .rows .aside { color: var(--ink-soft); }
@@ -216,15 +219,16 @@ h1 {
 .foot p { margin: 0 0 10px; max-width: 44em; }
 
 @media (max-width: 860px) {
-  .hero-grid, .section, .foot, .stage-head, .rows > section { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .section, .foot, .stage-head, .rows { grid-template-columns: minmax(0, 1fr); }
   .stage h2 { margin-bottom: 4px; }
   .hero-grid { padding-top: 28px; }
   .sky { top: auto; bottom: -24px; right: -4%; width: 80vw; }
-  .term .m { display: none; }
   .top nav { gap: 18px; }
   .term, .start { font-size: 0.78rem; }
 }
 @media (max-width: 520px) {
+  .pkgs { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pkgs dd { margin-bottom: 10px; }
   .top { flex-wrap: wrap; row-gap: 10px; }
   .top nav { width: 100%; justify-content: space-between; gap: 12px; }
 }
