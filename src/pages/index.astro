@@ -164,26 +164,26 @@ const description =
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
               Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm is
-              running the new code a few seconds later.
+              running the new code a quarter of a second later.
             </p>
-            <p>The two lines saved in this recording throw anyone who emotes into the air.</p>
+            <p>Each save in this recording multiplies sword damage by ten. The next swing already uses it.</p>
           </div>
         </div>
         <figure class="proof ide">
           <div class="ide-side">
             <div class="ide-pane ide-editor">
-              <p class="ide-tab">chat.rs <span class="unsaved" data-unsaved="0.45 2.990" title="Unsaved">●</span><span class="ide-path">module/src</span></p>
-              <div class="code"><span class="ln">        grid_y,</span><span class="ln">    &#125;);</span><span class="ln">    <span class="k">crate</span>::native::chat::<span class="f">text_emote</span>(ctx, &amp;sender, &amp;event);</span><span class="ln" data-type="0.45 1.4">    <span class="m">// Launch whoever emotes straight up, at 30 yards per second.</span></span><span class="ln" data-type="1.5 2.8">    <span class="k">crate</span>::spell::knock_back::<span class="f">knock_back</span>(ctx, sender.guid, sender.guid, <span class="n">0</span>, <span class="n">300</span>);</span><span class="ln">    <span class="k">if</span> sender.<span class="f">is_player</span>() &amp;&amp; target_guid != <span class="n">0</span> &#123;</span><span class="ln">        <span class="k">crate</span>::creatures::<span class="f">eventai_on_receive_emote</span>(ctx, target_guid, sender.guid, text_emote);</span><span class="ln">    &#125;</span><span class="ln">    <span class="f">Ok</span>(())</span><span class="ln">&#125;</span></div>
+              <p class="ide-tab">swing.rs <span class="unsaved" data-during="5.433 5.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="9.433 9.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="11.4 11.7" hidden title="Unsaved">●</span><span class="ide-path">module/src/combat</span></p>
+              <div class="code"><span class="ln">    <span class="k">let</span> (<span class="k">mut</span> rolled, hit_info, blocked) =</span><span class="ln">        <span class="f">roll_swing</span>(ctx, attacker, target, strike, target_faces_attacker);</span><span class="ln">    <span class="m">// Multiply the damage of every melee swing.</span></span><span class="ln edited">    rolled *= <span class="n"><span data-during="0 5.433" hidden>1</span><span data-during="5.433 9.433" hidden>10</span><span data-during="9.433 11.4" hidden>100</span><span data-during="11.4 Infinity">1000</span></span>;</span><span class="ln">    <span class="k">let</span> fired = swing_is_spell.<span class="f">then_some</span>(FiredStrike &#123;</span><span class="ln">        spell_id: queued_spell,</span><span class="ln">        header: queued_header.<span class="f">as_ref</span>(),</span><span class="ln">        paid_cost: paid_cost.<span class="f">unwrap_or</span>(<span class="n">0</span>),</span><span class="ln">    &#125;);</span></div>
             </div>
             <div class="ide-pane ide-terminal">
               <p class="ide-tab">Terminal</p>
-              <div class="code"><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="3.115">Building 1 changed function(s)...</span><span class="tl" data-at="3.921">Publishing development Module to the local Native Host...</span><span class="tl" data-at="5.108">Module updated with 1 function(s) patched. Build 0.81s, publish 1.19s, total 2.00s.</span></div>
+              <div class="code"><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div>
             </div>
           </div>
           <video
             class="clip"
-            width="1920"
-            height="1080"
+            width="1200"
+            height="674"
             muted
             loop
             playsinline
@@ -192,7 +192,7 @@ const description =
             disableremoteplayback
             preload="metadata"
             poster="/media/reload-demo-poster.jpg"
-            aria-label="A character cheers in front of Northshire Abbey. After the reload, each cheer throws him into the air."
+            aria-label="A character fights a boar with a sword and hits for 3. After each of three saves the next hit does 40, then 200, then 2000, and the boar dies."
           >
             <source src="/media/reload-demo.webm" type="video/webm" />
             <source src="/media/reload-demo.mp4" type="video/mp4" />
@@ -311,62 +311,21 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
         });
       }
 
-      // The typing, the save and the terminal lines follow the recording's own clock, so they stay
+      // The edits, the saves and the terminal lines follow the recording's own clock, so they stay
       // in step with it when it loops or stalls.
-      //   data-at="t"          appears at that second
-      //   data-type="from to"  a line typed out between two moments, ahead of the save
-      //   data-unsaved="from to"  the editor's unsaved mark
+      //   data-at="t"            appears at that second
+      //   data-during="from to"  is there only between two moments: a value, the unsaved mark
       const proof = document.querySelector<HTMLElement>(".proof");
       const clip = proof?.querySelector<HTMLVideoElement>("video.clip");
       if (proof && clip) {
         const timed = [...proof.querySelectorAll<HTMLElement>("[data-at]")];
-        const unsaved = proof.querySelector<HTMLElement>("[data-unsaved]");
-        const caret = document.createElement("i");
-        caret.className = "caret";
-
-        // Each character of a typed line gets its own element, inside whatever colours it.
-        const typed = [...proof.querySelectorAll<HTMLElement>("[data-type]")].map((line) => {
-          const [from, to] = (line.dataset.type ?? "").split(" ").map(Number);
-          const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
-          const texts: Text[] = [];
-          while (walker.nextNode()) texts.push(walker.currentNode as Text);
-          const chars: HTMLElement[] = [];
-          for (const text of texts) {
-            const pieces = [...(text.data ?? "")].map((letter) => {
-              const piece = document.createElement("span");
-              piece.textContent = letter;
-              chars.push(piece);
-              return piece;
-            });
-            text.replaceWith(...pieces);
-          }
-          return { line, from, to, chars, shown: -1 };
+        const during = [...proof.querySelectorAll<HTMLElement>("[data-during]")].map((element) => {
+          const [from, to] = (element.dataset.during ?? "").split(" ").map(Number);
+          return { element, from, to };
         });
-
         let show = (seconds: number) => {
           for (const element of timed) element.classList.toggle("on", seconds >= Number(element.dataset.at));
-          let typing = false;
-          for (const entry of typed) {
-            const done = Math.min(1, Math.max(0, (seconds - entry.from) / (entry.to - entry.from)));
-            // The indent is there as soon as the line opens.
-            const count = seconds < entry.from ? 0 : done < 1 ? 4 + Math.floor(done * (entry.chars.length - 4)) : entry.chars.length;
-            const active = seconds >= entry.from && done < 1;
-            if (count !== entry.shown) {
-              entry.shown = count;
-              entry.line.hidden = seconds < entry.from;
-              entry.chars.forEach((piece, index) => (piece.hidden = index >= count));
-              if (active) entry.line.insertBefore(caret, entry.chars[count]?.parentNode === entry.line ? entry.chars[count] : null);
-            }
-            if (active) {
-              typing = true;
-              if (!entry.line.contains(caret)) entry.chars[count - 1]?.after(caret);
-            }
-          }
-          if (!typing) caret.remove();
-          if (unsaved) {
-            const [from, to] = (unsaved.dataset.unsaved ?? "").split(" ").map(Number);
-            unsaved.classList.toggle("on", seconds >= from && seconds < to);
-          }
+          for (const { element, from, to } of during) element.hidden = seconds < from || (seconds >= to && to !== Infinity);
         };
         proof.classList.add("synced");
         // Phones play inline only when these are set before play() is called.
