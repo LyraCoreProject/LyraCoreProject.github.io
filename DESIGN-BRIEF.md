@@ -142,8 +142,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   the step where someone goes from local to public. Off the landing page as decided.
 - *Proposed:* dark mode absent from the landing page and left possible for the docs.
 - *Proposed:* the one-sentence description under the tagline.
-- The reload section uses nine seconds cut from the 2026-10-24 human-to-sheep recording, beside its
-  real source line and watch output. A clip recorded for the page would replace it.
+- The reload section uses a recording made on 2026-12-09: three saves in a sword fight, beside
+  the real source line and watch output of that take, at the times they have in the recording.
 - The typeface is being chosen with the maintainer. The page is built with Atkinson Hyperlegible
   Next and Mono until then.
 - The World Editor section has no capture yet.
