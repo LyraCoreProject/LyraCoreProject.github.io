@@ -9,7 +9,6 @@ const discord = "https://discord.gg/wxWHS3Tbj";
 
 const install = "curl -sSfL https://raw.githubusercontent.com/LyraCoreProject/LyraCore/main/install.sh | sh";
 const start = ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
-const realmlist = 'set realmlist "127.0.0.1"';
 const description =
   "A World of Warcraft 1.12.1 server written in Rust on SpacetimeDB.";
 ---
@@ -35,6 +34,15 @@ const description =
         <linearGradient id="sky-line" gradientUnits="userSpaceOnUse" x1="560" y1="60" x2="120" y2="640">
           <stop offset="0%" stop-color="#7c3aed"></stop>
           <stop offset="100%" stop-color="#0d9488"></stop>
+        </linearGradient>
+        <linearGradient id="sky-ribbon" gradientUnits="userSpaceOnUse" x1="-300" x2="780">
+          <stop offset="0" stop-color="#22d3ee"></stop>
+          <stop offset="0.5" stop-color="#6366f1"></stop>
+          <stop offset="1" stop-color="#a855f7"></stop>
+        </linearGradient>
+        <linearGradient id="sky-tail" x1="0" x2="1">
+          <stop offset="0" stop-color="#7c3aed" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="#7c3aed" stop-opacity="0.9"></stop>
         </linearGradient>
       </defs>
     </svg>
@@ -69,24 +77,47 @@ const description =
       <div class="hero">
         <div class="sky" aria-hidden="true">
           <svg viewBox="0 0 700 760">
-            <path class="orbit" pathLength="1" style="--i:7" d="M -420 700 C -80 560, 380 510, 780 620"></path>
-            <line class="line" pathLength="1" style="--i:0" x1="560" y1="150" x2="430" y2="62"></line>
-            <line class="line" pathLength="1" style="--i:1" x1="430" y1="62" x2="417" y2="256"></line>
-            <line class="line" pathLength="1" style="--i:2" x1="417" y1="256" x2="560" y2="150"></line>
-            <line class="line" pathLength="1" style="--i:3" x1="417" y1="256" x2="228" y2="320"></line>
-            <line class="line" pathLength="1" style="--i:4" x1="228" y1="320" x2="134" y2="690"></line>
-            <line class="line" pathLength="1" style="--i:5" x1="134" y1="690" x2="308" y2="634"></line>
-            <line class="line" pathLength="1" style="--i:6" x1="308" y1="634" x2="417" y2="256"></line>
-            <path
-              class="vega"
-              style="--i:0"
-              d="M 560 118 C 564 139 571 146 592 150 C 571 154 564 161 560 182 C 556 161 549 154 528 150 C 549 146 556 139 560 118 Z"
-            ></path>
-            <circle class="node" style="--i:1" cx="430" cy="62" r="6"></circle>
-            <circle class="node teal" style="--i:2" cx="417" cy="256" r="7"></circle>
-            <circle class="node" style="--i:4" cx="228" cy="320" r="6"></circle>
-            <circle class="node teal" style="--i:5" cx="134" cy="690" r="7"></circle>
-            <circle class="node teal" style="--i:6" cx="308" cy="634" r="7"></circle>
+            <g class="stars">
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(20 120) scale(15)" style="animation-duration:7s;animation-delay:-2s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(690 330) scale(19)" style="animation-duration:9.5s;animation-delay:-6s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(-10 420) scale(12)" style="animation-duration:11s;animation-delay:-1s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(250 560) scale(10)" style="animation-duration:8s;animation-delay:-9s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(640 600) scale(14)" style="animation-duration:10s;animation-delay:-4s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(330 130) scale(9)" style="animation-duration:6.5s;animation-delay:-7s"></path>
+              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(760 60) scale(11)" style="animation-duration:12s;animation-delay:-11s"></path>
+              <circle cx="150" cy="170" r="5"></circle>
+              <circle cx="640" cy="20" r="4"></circle>
+              <circle cx="20" cy="250" r="4"></circle>
+              <circle cx="470" cy="470" r="5"></circle>
+              <circle cx="720" cy="470" r="4"></circle>
+              <circle cx="90" cy="610" r="5"></circle>
+            </g>
+            <g class="satellite">
+              <path class="ribbon" d="M -300 590 C -20 481, 380 431, 780 530 C 380 449, -20 499, -300 590 Z"></path>
+              <g class="body teal"><circle r="9"></circle><animateMotion dur="34s" begin="0s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
+              <g class="body"><circle r="6"></circle><animateMotion dur="34s" begin="-11s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
+              <g class="body"><circle r="4.5"></circle><animateMotion dur="34s" begin="-24s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
+            </g>
+            <g class="comets"></g>
+            <g class="figure">
+              <line class="line" pathLength="1" style="--i:0" x1="560" y1="150" x2="430" y2="62"></line>
+              <line class="line" pathLength="1" style="--i:1" x1="430" y1="62" x2="417" y2="256"></line>
+              <line class="line" pathLength="1" style="--i:2" x1="417" y1="256" x2="560" y2="150"></line>
+              <line class="line" pathLength="1" style="--i:3" x1="417" y1="256" x2="228" y2="320"></line>
+              <line class="line" pathLength="1" style="--i:4" x1="228" y1="320" x2="134" y2="690"></line>
+              <line class="line" pathLength="1" style="--i:5" x1="134" y1="690" x2="308" y2="634"></line>
+              <line class="line" pathLength="1" style="--i:6" x1="308" y1="634" x2="417" y2="256"></line>
+              <path
+                class="vega"
+                style="--i:0"
+                d="M 560 118 C 564 139 571 146 592 150 C 571 154 564 161 560 182 C 556 161 549 154 528 150 C 549 146 556 139 560 118 Z"
+              ></path>
+              <circle class="node" style="--i:1" cx="430" cy="62" r="9"></circle>
+              <circle class="node teal" style="--i:2" cx="417" cy="256" r="9"></circle>
+              <circle class="node" style="--i:4" cx="228" cy="320" r="9"></circle>
+              <circle class="node teal" style="--i:5" cx="134" cy="690" r="9"></circle>
+              <circle class="node teal" style="--i:6" cx="308" cy="634" r="9"></circle>
+            </g>
           </svg>
         </div>
 
@@ -113,14 +144,9 @@ const description =
 <span class="c">lyracore</span> dev up
 <span class="c">lyracore</span> account create admin</pre>
                 </li>
-                <li>
-                  <h3>Put this in your client's <code>realmlist.wtf</code> and log in</h3>
-                  <button class="copy" type="button" data-copy={realmlist}>Copy</button>
-                  <pre>set realmlist "127.0.0.1"</pre>
-                </li>
               </ol>
               <div class="start-note">
-                <ul aria-label="Requirements">
+                <ul aria-label="What you need">
                   <li>Linux, macOS or WSL2</li>
                   <li>Your own unpatched 1.12.1 client, build 5875</li>
                 </ul>
@@ -137,38 +163,62 @@ const description =
           <div>
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
-              Leave <code>lyracore dev watch</code> running and stay in the game. Each time you save a Rust file, the
-              realm picks up the new code about 23 seconds later.
+              Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm is
+              running the new code a few seconds later.
             </p>
-            <p>
-              The line saved in this recording turns anyone who emotes into a sheep.
-            </p>
+            <p>The two lines saved in this recording throw anyone who emotes into the air.</p>
           </div>
         </div>
-        <figure class="proof">
-          <div class="term">
-            <p class="term-name">module/src/chat.rs</p>
-            <pre>if chat_type == CHAT_EMOTE &#123;
-<span class="add">    sender.display_id = 856;</span>    sender = sender.update(ctx);
-&#125;</pre>
+        <figure class="proof ide">
+          <div class="ide-side">
+            <div class="ide-pane ide-editor">
+              <p class="ide-tab">chat.rs <span class="unsaved" data-unsaved="0.45 2.990" title="Unsaved">●</span><span class="ide-path">module/src</span></p>
+              <div class="code"><span class="ln">        grid_y,</span><span class="ln">    &#125;);</span><span class="ln">    <span class="k">crate</span>::native::chat::<span class="f">text_emote</span>(ctx, &amp;sender, &amp;event);</span><span class="ln" data-type="0.45 1.4">    <span class="m">// Launch whoever emotes straight up, at 30 yards per second.</span></span><span class="ln" data-type="1.5 2.8">    <span class="k">crate</span>::spell::knock_back::<span class="f">knock_back</span>(ctx, sender.guid, sender.guid, <span class="n">0</span>, <span class="n">300</span>);</span><span class="ln">    <span class="k">if</span> sender.<span class="f">is_player</span>() &amp;&amp; target_guid != <span class="n">0</span> &#123;</span><span class="ln">        <span class="k">crate</span>::creatures::<span class="f">eventai_on_receive_emote</span>(ctx, target_guid, sender.guid, text_emote);</span><span class="ln">    &#125;</span><span class="ln">    <span class="f">Ok</span>(())</span><span class="ln">&#125;</span></div>
+            </div>
+            <div class="ide-pane ide-terminal">
+              <p class="ide-tab">Terminal</p>
+              <div class="code"><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="3.115">Building 1 changed function(s)...</span><span class="tl" data-at="3.921">Publishing development Module to the local Native Host...</span><span class="tl" data-at="5.108">Module updated with 1 function(s) patched. Build 0.81s, publish 1.19s, total 2.00s.</span></div>
+            </div>
           </div>
           <video
             class="clip"
-            width="960"
-            height="600"
+            width="1920"
+            height="1080"
             muted
             loop
             playsinline
+            webkit-playsinline
+            disablepictureinpicture
+            disableremoteplayback
             preload="metadata"
-            poster="/media/reload-poster.jpg"
-            aria-label="A human character in Northshire Valley turns into a sheep when the reloaded code runs."
+            poster="/media/reload-demo-poster.jpg"
+            aria-label="A character cheers in front of Northshire Abbey. After the reload, each cheer throws him into the air."
           >
-            <source src="/media/reload.mp4" type="video/mp4" />
+            <source src="/media/reload-demo.webm" type="video/webm" />
+            <source src="/media/reload-demo.mp4" type="video/mp4" />
           </video>
         </figure>
         <p class="stage-aside">
           <a href="/docs/live-reload/">How live reload works</a>
         </p>
+      </section>
+
+      <section class="wrap world ruled" aria-labelledby="editor-title">
+        <div class="world-head">
+          <div>
+            <h2 id="editor-title">World Editor</h2>
+            <p>Move a spawn on the map and it moves in the running realm.</p>
+            <p><a href="/docs/world-editor/">World Editor guide</a></p>
+          </div>
+          <div class="term">
+            <p class="term-name">Open the editor</p>
+            <pre><span class="c">lyracore</span> editor</pre>
+          </div>
+        </div>
+        <video class="clip editor-clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
+          <source src="/media/editor-demo.webm" type="video/webm" />
+          <source src="/media/editor-demo.mp4" type="video/mp4" />
+        </video>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
@@ -196,57 +246,16 @@ const description =
         </div>
         <div class="term code wide">
           <p class="term-name">packages/dungeons/src/deadmines.rs</p>
-          <pre>crate::game_hook!(on_go_used, fn defias_cannon_fired(ctx, payload) &#123;
-    if payload.go_entry != DEFIAS_CANNON || payload.instance_id == 0 &#123;
-        return;
+          <pre><span class="k">crate</span>::<span class="f">game_hook!</span>(on_go_used, <span class="k">fn</span> <span class="f">defias_cannon_fired</span>(ctx, payload) &#123;
+    <span class="k">if</span> payload.go_entry != <span class="n">DEFIAS_CANNON</span> || payload.instance_id == <span class="n">0</span> &#123;
+        <span class="k">return</span>;
     &#125;
-    open_door_logged(ctx, IRON_CLAD_DOOR, payload.instance_id);
-    mark_done(ctx, payload.instance_id, ENCOUNTER_CANNON);
+    <span class="f">open_door_logged</span>(ctx, <span class="n">IRON_CLAD_DOOR</span>, payload.instance_id);
+    <span class="f">mark_done</span>(ctx, payload.instance_id, <span class="n">ENCOUNTER_CANNON</span>);
 &#125;);</pre>
           <p class="term-name ran">packages/dungeons/testsuite</p>
           <pre>running 1 test
 test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c">ok</span></pre>
-        </div>
-      </section>
-
-      <section class="wrap world ruled" aria-labelledby="data-title">
-        <div class="world-head">
-          <div>
-            <h2 id="data-title">World data</h2>
-            <p>The first realm you log in to has a few demo creatures and one questgiver.</p>
-            <p>
-              The import adds the Alliance early game: Elwynn, Westfall and Redridge, Dun Morogh and Loch Modan,
-              Teldrassil and Darkshore, and the Deadmines.
-            </p>
-          </div>
-          <div class="term">
-            <p class="term-name">Import the real zones</p>
-            <pre><span class="c">lyracore</span> config set client-data &lt;path-to-client-Data-folder&gt;
-<span class="c">lyracore</span> import</pre>
-          </div>
-        </div>
-        <div class="pair">
-          <figure>
-            <img src="/media/world-seed.jpg" width="800" height="600" loading="lazy" alt="Northshire Valley after dev up: a wolf, a chest and a flight master on empty grass." />
-            <figcaption><code>lyracore dev up</code></figcaption>
-          </figure>
-          <figure>
-            <img src="/media/world-northshire-quest-details.jpg" width="800" height="600" loading="lazy" alt="Northshire Valley after the import: Deputy Willem offering the quest A Threat Within." />
-            <figcaption><code>lyracore import</code></figcaption>
-          </figure>
-        </div>
-        <div class="more">
-          <img src="/media/world-coldridge.jpg" width="800" height="600" loading="lazy" alt="Coldridge Valley with its dwarves and trolls after the import." />
-          <img src="/media/world-shadowglen.jpg" width="800" height="600" loading="lazy" alt="Shadowglen with its night elf questgivers after the import." />
-          <div>
-            <p>
-              A <code>full-world</code> import loaded 34 maps, 71,141 creature spawns and 4,253 quests.
-            </p>
-            <p>
-              A spawn you move on the map in <code>lyracore editor</code> moves in game while you watch.{" "}
-              <a href="/docs/world-editor/">World Editor guide</a>
-            </p>
-          </div>
         </div>
       </section>
 
@@ -302,15 +311,143 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
         });
       }
 
-      const clip = document.querySelector<HTMLVideoElement>("video.clip");
-      if (clip) {
+      // The typing, the save and the terminal lines follow the recording's own clock, so they stay
+      // in step with it when it loops or stalls.
+      //   data-at="t"          appears at that second
+      //   data-type="from to"  a line typed out between two moments, ahead of the save
+      //   data-unsaved="from to"  the editor's unsaved mark
+      const proof = document.querySelector<HTMLElement>(".proof");
+      const clip = proof?.querySelector<HTMLVideoElement>("video.clip");
+      if (proof && clip) {
+        const timed = [...proof.querySelectorAll<HTMLElement>("[data-at]")];
+        const unsaved = proof.querySelector<HTMLElement>("[data-unsaved]");
+        const caret = document.createElement("i");
+        caret.className = "caret";
+
+        // Each character of a typed line gets its own element, inside whatever colours it.
+        const typed = [...proof.querySelectorAll<HTMLElement>("[data-type]")].map((line) => {
+          const [from, to] = (line.dataset.type ?? "").split(" ").map(Number);
+          const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+          const texts: Text[] = [];
+          while (walker.nextNode()) texts.push(walker.currentNode as Text);
+          const chars: HTMLElement[] = [];
+          for (const text of texts) {
+            const pieces = [...(text.data ?? "")].map((letter) => {
+              const piece = document.createElement("span");
+              piece.textContent = letter;
+              chars.push(piece);
+              return piece;
+            });
+            text.replaceWith(...pieces);
+          }
+          return { line, from, to, chars, shown: -1 };
+        });
+
+        let show = (seconds: number) => {
+          for (const element of timed) element.classList.toggle("on", seconds >= Number(element.dataset.at));
+          let typing = false;
+          for (const entry of typed) {
+            const done = Math.min(1, Math.max(0, (seconds - entry.from) / (entry.to - entry.from)));
+            // The indent is there as soon as the line opens.
+            const count = seconds < entry.from ? 0 : done < 1 ? 4 + Math.floor(done * (entry.chars.length - 4)) : entry.chars.length;
+            const active = seconds >= entry.from && done < 1;
+            if (count !== entry.shown) {
+              entry.shown = count;
+              entry.line.hidden = seconds < entry.from;
+              entry.chars.forEach((piece, index) => (piece.hidden = index >= count));
+              if (active) entry.line.insertBefore(caret, entry.chars[count]?.parentNode === entry.line ? entry.chars[count] : null);
+            }
+            if (active) {
+              typing = true;
+              if (!entry.line.contains(caret)) entry.chars[count - 1]?.after(caret);
+            }
+          }
+          if (!typing) caret.remove();
+          if (unsaved) {
+            const [from, to] = (unsaved.dataset.unsaved ?? "").split(" ").map(Number);
+            unsaved.classList.toggle("on", seconds >= from && seconds < to);
+          }
+        };
+        proof.classList.add("synced");
+        // Phones play inline only when these are set before play() is called.
+        clip.muted = true;
+        clip.playsInline = true;
+
+        // A recording that cannot load leaves the editor and terminal in their end state.
+        const unavailable = () => {
+          clip.hidden = true;
+          show(Infinity);
+          show = () => {};
+        };
+        if (clip.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable();
+        clip.querySelector("source:last-of-type")?.addEventListener("error", unavailable);
+
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
           clip.controls = true;
+          show(Infinity);
         } else {
+          show(0);
+          let following = false;
+          const follow = () => {
+            show(clip.currentTime);
+            following = !clip.paused;
+            if (following) requestAnimationFrame(follow);
+          };
+          clip.addEventListener("play", () => following || follow());
+          clip.addEventListener("seeked", () => show(clip.currentTime));
           new IntersectionObserver(
             ([entry]) => (entry.isIntersecting ? clip.play() : clip.pause()),
             { threshold: 0.5 },
           ).observe(clip);
+        }
+      }
+
+      // The sky: comets fall from one side, a few seconds apart. Reduced motion holds the sky still.
+      const skySvg = document.querySelector<SVGSVGElement>(".sky svg");
+      const comets = skySvg?.querySelector<SVGGElement>(".comets");
+      if (skySvg && comets && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        skySvg.pauseAnimations();
+      } else if (comets) {
+        const spark = "M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z";
+        const comet = () => {
+          if (!document.hidden) {
+            const big = Math.random() < 0.25;
+            const length = big ? 190 : 90;
+            const travel = big ? 760 : 420;
+            const half = big ? 2 : 1.2;
+            const x = 250 + Math.random() * 650;
+            const y = -140 + Math.random() * 330;
+            const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            g.innerHTML = `<polygon points="0,-${half} 0,${half} -${length},0" fill="url(#sky-tail)"/><path d="${spark}" transform="rotate(-152) scale(${big ? 11 : 7})"/>`;
+            comets.append(g);
+            const at = `translate(${x}px, ${y}px) rotate(152deg)`;
+            g.animate(
+              [
+                { transform: `${at} translateX(0)`, opacity: 0 },
+                { opacity: 1, offset: 0.15 },
+                { opacity: 1, offset: 0.7 },
+                { transform: `${at} translateX(${travel}px)`, opacity: 0 },
+              ],
+              { duration: big ? 2600 : 1100, easing: "ease-in" },
+            ).onfinish = () => g.remove();
+          }
+          setTimeout(comet, 2500 + Math.random() * 5500);
+        };
+        setTimeout(comet, 1500);
+      }
+
+      // The World Editor recording has nothing to sync: it plays while on screen.
+      const editorClip = document.querySelector<HTMLVideoElement>("video.editor-clip");
+      if (editorClip) {
+        editorClip.muted = true;
+        editorClip.playsInline = true;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          editorClip.controls = true;
+        } else {
+          new IntersectionObserver(
+            ([entry]) => (entry.isIntersecting ? editorClip.play().catch(() => {}) : editorClip.pause()),
+            { threshold: 0.5 },
+          ).observe(editorClip);
         }
       }
     </script>

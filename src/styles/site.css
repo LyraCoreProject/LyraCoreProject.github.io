@@ -99,23 +99,29 @@ h1 {
   pointer-events: none;
 }
 .sky svg { display: block; width: 100%; height: auto; overflow: visible; }
-.sky .line { fill: none; stroke: url(#sky-line); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
-.sky .orbit { fill: none; stroke: var(--violet-line); stroke-width: 1.2; opacity: 0.22; }
-.sky .node { fill: var(--violet-line); opacity: 0.5; }
+/* The figure sits right of the hero card on a wide screen, so Vega and four stars clear it. */
+@media (min-width: 861px) { .sky { translate: clamp(0px, calc((100vw - 1210px) / 2), 115px) 34px; } }
+.sky .line { fill: none; stroke: url(#sky-line); stroke-width: 4; stroke-linecap: round; opacity: 0.85; }
+.sky .node { fill: var(--violet-line); stroke: var(--ground); stroke-width: 3.5; }
 .sky .node.teal { fill: var(--teal-line); }
-.sky .vega { fill: var(--violet-line); opacity: 0.7; }
+.sky .vega { fill: var(--violet-line); }
+.sky .stars path { fill: #3b2a8c; opacity: 0.8; }
+.sky .stars circle { fill: var(--violet-line); opacity: 0.75; }
+.sky .ribbon { fill: url(#sky-ribbon); opacity: 0.6; }
+.sky .body circle { fill: var(--violet-line); stroke: var(--ground); stroke-width: 3; }
+.sky .body.teal circle { fill: #06b6d4; }
+.sky .comets path { fill: var(--violet-line); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sky .line, .sky .orbit { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease-out forwards; animation-delay: calc(var(--i) * 0.32s + 0.2s); }
-  .sky .orbit { animation-duration: 2.4s; }
-  .sky .node, .sky .vega { opacity: 0; transform-box: fill-box; transform-origin: center; animation: appear 0.5s ease-out forwards, twinkle 4.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 0.32s + 0.2s), calc(var(--i) * 0.7s + 3.5s); }
-  .sky .vega { --to: 0.7; }
-  .sky svg { animation: drift 16s ease-in-out 3.5s infinite alternate; transform-origin: 68% 18%; }
+  .sky .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.3s ease-out forwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
+  .sky .node, .sky .vega { animation: appear 0.25s ease-out backwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
+  .sky .ribbon { animation: appear 0.5s 0.3s backwards; }
+  .sky .body { animation: appear 0.5s 0.6s backwards; }
+  .sky .stars path { animation: glint ease-in-out infinite; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes appear { to { opacity: var(--to, 0.5); } }
-@keyframes drift { from { transform: rotate(0deg) translateY(0); } to { transform: rotate(4deg) translateY(-12px); } }
-@keyframes twinkle { from { transform: scale(1); } to { transform: scale(1.45); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes glint { 0%, 80%, 100% { opacity: 0.8; } 90% { opacity: 0.3; } }
 
 /* Terminal and code blocks */
 
@@ -132,6 +138,10 @@ h1 {
 .term pre { margin: 0; padding: 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: inherit; }
 .term .c { color: var(--term-teal); }
 .term .m { color: var(--term-soft); }
+/* Rust in code blocks: keywords, function names, and constants and numbers. */
+.term .k { color: #c4b5fd; }
+.term .f { color: var(--term-teal); }
+.term .n { color: #f5c2e7; }
 .term .add { display: block; margin: 0 -20px; padding: 0 20px; background: rgba(94, 234, 212, 0.14); }
 .term-name { margin: 0; padding: 10px 20px 0; font: 400 0.8125rem/1.4 var(--font-mono); color: var(--term-soft); }
 .term-name + pre { padding-top: 6px; }
@@ -190,7 +200,43 @@ h1 {
 .stage-head > div > p:last-child { margin-bottom: 0; }
 .proof { margin: clamp(32px, 5vh, 56px) 0 0; border-radius: 12px; overflow: hidden; background: var(--term); }
 .proof .term { border-radius: 0; }
+/* The recording, laid out like a development setup: an editor above a terminal on the left, the
+   game on the right. The figure is wider than the text column so the game stays large, and the
+   game's height sets the height of the whole figure. */
+.ide {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(1320px, calc(100vw - 48px));
+  display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+}
+.ide-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 0; min-height: 100%; border-right: 1px solid var(--term-rule); }
+.ide-pane { min-height: 0; overflow: hidden; color: var(--term-ink); font: 400 0.75rem/1.6 var(--font-mono); letter-spacing: -0.01em; }
+.ide-pane + .ide-pane { border-top: 1px solid var(--term-rule); }
+.ide-tab { margin: 0; padding: 8px 14px; font: 400 0.75rem/1.4 var(--font-sans); color: var(--term-ink); border-bottom: 1px solid var(--term-rule); }
+.ide-path { margin-left: 10px; color: var(--term-soft); }
+.ide .code { padding: 8px 0 10px; }
+.ide-editor .code { counter-reset: line 217; }
+.ln { display: block; position: relative; padding: 0 12px 0 calc(4ch + 22px); white-space: pre-wrap; overflow-wrap: anywhere; counter-increment: line; }
+.ln::before { content: counter(line); position: absolute; left: 0; width: calc(4ch + 8px); text-align: right; color: var(--term-soft); opacity: 0.6; }
+.ln[hidden], .ln [hidden] { display: none; }
+.ln[data-type] { background: rgba(94, 234, 212, 0.14); }
+.ln .k { color: #c4b5fd; }
+.ln .f, .tl .c { color: var(--term-teal); }
+.ln .n { color: #f5c2e7; }
+.ln .m, .tl .m { color: var(--term-soft); }
+.tl { display: block; padding: 0 14px; white-space: pre-wrap; }
+.caret { display: inline-block; width: 2px; height: 1.15em; margin-right: -2px; vertical-align: text-bottom; background: var(--term-teal); }
+.unsaved { display: none; color: var(--term-teal); }
+.unsaved.on { display: inline; }
+.ide .clip { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+@media (max-width: 860px) {
+  .ide { left: 0; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); }
+  .ide-side { height: auto; min-height: 0; border-right: 0; }
+}
+/* Timed lines keep their space and appear at their moment. */
+.proof.synced [data-at] { visibility: hidden; }
+.proof.synced [data-at].on { visibility: visible; }
 .clip { display: block; width: 100%; height: auto; }
+.clip[hidden] { display: none; }
 .stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
 .section .term { margin: 18px 0; }
 .section h3 { font-size: 1rem; margin: 6px 0 12px; }
@@ -204,21 +250,14 @@ h1 {
 
 .world, .how { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(56px, 9vh, 104px); }
 .world h2, .how h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 18px; }
-.pair img, .more img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--term); }
 
-/* World data: the same valley before and after the import. */
+/* World Editor: text beside its command, the recording below. */
 
 .world-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; }
 .world-head p { margin: 0 0 12px; }
 .world-head p:last-child { margin-bottom: 0; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
-.pair figure { margin: 0; position: relative; }
-.pair figcaption { position: absolute; left: 10px; bottom: 10px; }
-.pair figcaption code { background: var(--term); color: var(--term-ink); padding: 4px 9px; border-radius: 6px; }
-.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; align-items: center; }
-.more > div { padding-left: clamp(14px, 2.5vw, 30px); }
-.more p { margin: 0 0 12px; }
-.more p:last-child { margin-bottom: 0; }
+/* Placeholder until the World Editor screenshot exists. Remove before this section ships. */
+.editor-clip { margin-top: 28px; border-radius: 12px; background: var(--term); }
 
 /* How it works: the parts of a running realm, by their real names. */
 
@@ -251,8 +290,35 @@ h1 {
 .rows p:last-child { margin-bottom: 0; }
 .rows .aside { color: var(--ink-soft); }
 
+/* Glass. It is for chrome only: the header, the hero card and the boxes of the diagram. Code, the
+   recordings and commands stay on a solid dark surface, inside a glass bezel. */
 
-
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 32% at 88% 18%, rgb(34 211 238 / 0.16), transparent 70%),
+    radial-gradient(46% 36% at 6% 58%, rgb(168 85 247 / 0.16), transparent 70%),
+    radial-gradient(40% 30% at 72% 92%, rgb(99 102 241 / 0.15), transparent 70%);
+}
+.term.start, .top, .arch-box, .arch-proc {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.26));
+  -webkit-backdrop-filter: blur(6px) saturate(1.8); backdrop-filter: blur(6px) saturate(1.8);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 22px rgb(255 255 255 / 0.35), 0 24px 48px -28px rgb(28 20 64 / 0.4);
+}
+.term.start { --term-ink: #1c1440; --term-soft: #4a4270; --term-rule: rgb(109 40 217 / 0.18); color: var(--term-ink); }
+.term.start .copy:not(.main) { color: var(--term-ink); border-color: rgb(28 20 64 / 0.3); }
+.term.start pre { --term-ink: #ece7fb; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: #1c1440; color: var(--term-ink); }
+/* The header is nearly opaque: it passes over the recordings, and its links must stay readable there. */
+.top {
+  position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding-top: 12px; padding-bottom: 12px; border-radius: 18px;
+  background: rgb(244 240 255 / 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+}
+.arch-proc { border-style: solid; }
+.arch-box.hot { border-color: var(--violet); }
+.term:not(.start), .proof, .editor-clip { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 7px rgb(255 255 255 / 0.34), 0 22px 44px -24px rgb(28 20 64 / 0.5); }
+.proof .term { box-shadow: none; }
 
 /* Footer */
 
@@ -266,9 +332,7 @@ h1 {
   .hero-grid { padding-top: 28px; padding-bottom: 72px; }
   .stage { padding-top: 24px; padding-bottom: 48px; }
   .section, .rows, .world, .how { padding-top: 48px; padding-bottom: 48px; }
-  .world-head, .pair { grid-template-columns: minmax(0, 1fr); }
-  .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more > div { grid-column: 1 / -1; margin-top: 12px; padding-left: 0; }
+  .world-head { grid-template-columns: minmax(0, 1fr); }
   .arch { grid-template-columns: minmax(0, 1fr); }
   .client-box { margin-top: 0; }
   .arch-wire { margin: 0 0 0 28px; padding: 10px 12px; text-align: left; border-bottom: 0; border-left: 2px solid var(--violet-line); }
