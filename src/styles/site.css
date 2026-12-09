@@ -84,7 +84,6 @@ h1 {
 .lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; max-width: 30em; }
 
 .start-note { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin: 0; padding: 14px 20px 16px; border-top: 1px solid var(--term-rule); font: 400 0.875rem/1.5 var(--font-sans); color: var(--term-soft); }
-.start-note ul { margin: 0; padding-left: 1.1em; }
 .start-note a { color: var(--term-ink); }
 .start-note a:hover { color: var(--term-teal); }
 
