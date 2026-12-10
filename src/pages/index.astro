@@ -1,5 +1,8 @@
 ---
 import "../styles/site.css";
+import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+
 
 const repo = "https://github.com/LyraCoreProject/LyraCore";
 const docs = `${repo}/blob/main/docs`;
@@ -22,7 +25,16 @@ const description =
     <meta name="description" content={description} />
     <meta property="og:title" content="LyraCore" />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="canonical" href={Astro.site} />
+    <meta name="theme-color" content="#efeafc" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The first screen's text and its picture, fetched before the stylesheet asks for them. -->
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/media/reload-demo-poster.jpg" as="image" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -178,8 +190,8 @@ const description =
         </div>
         <div class="clip-frame editor-clip">
         <video class="clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
-          <source src="/media/editor-demo.webm" type="video/webm" />
           <source src="/media/editor-demo.mp4" type="video/mp4" />
+          <source src="/media/editor-demo.webm" type="video/webm" />
         </video>
         </div>
       </section>
