@@ -87,7 +87,7 @@ h1 {
 .start-note a { color: var(--term-ink); }
 .start-note a:hover { color: var(--term-teal); }
 
-/* The sky: Lyra, drawn once behind the first screen. */
+/* The sky behind the first screen: still stars, a small Lyra, an orbit with bodies on it, comets. */
 
 .sky {
   position: absolute;
@@ -98,22 +98,27 @@ h1 {
   pointer-events: none;
 }
 .sky svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* The figure sits right of the hero card on a wide screen, so Vega and four stars clear it. */
+/* On a wide screen the sky sits a little right and down, so the orbit clears the next heading. */
 @media (min-width: 861px) { .sky { translate: clamp(0px, calc((100vw - 1210px) / 2), 115px) 34px; } }
-.sky .line { fill: none; stroke: url(#sky-line); stroke-width: 4; stroke-linecap: round; opacity: 0.85; }
-.sky .node { fill: var(--violet-line); stroke: var(--ground); stroke-width: 3.5; }
-.sky .node.teal { fill: var(--teal-line); }
-.sky .vega { fill: var(--violet-line); }
 .sky .stars path { fill: #3b2a8c; opacity: 0.8; }
 .sky .stars circle { fill: var(--violet-line); opacity: 0.75; }
 .sky .ribbon { fill: url(#sky-ribbon); opacity: 0.6; }
 .sky .body circle { fill: var(--violet-line); stroke: var(--ground); stroke-width: 3; }
 .sky .body.teal circle { fill: #06b6d4; }
 .sky .comets path { fill: var(--violet-line); }
+.lyra .line { fill: none; stroke: url(#sky-line); stroke-width: var(--lyra-line, 7); stroke-linecap: round; opacity: 0.7; }
+.lyra .node { fill: var(--violet-line); }
+.lyra .node.teal { fill: var(--teal-line); }
+.lyra .vega { fill: var(--violet-line); }
+/* Lyra sits where the first screen has room: under the text, or right of the card when the
+   screen is wide enough to have a margin there. */
+.lyra { position: absolute; z-index: 0; pointer-events: none; overflow: visible; width: 118px; height: auto; left: max(var(--gutter), calc(50% - 512px)); bottom: 8px; }
+@media (min-width: 1440px) { .lyra { --lyra-line: 4.4; width: 188px; left: calc(50% + 518px); top: 108px; bottom: auto; } }
+@media (max-width: 860px) { .lyra { --lyra-line: 11; width: 64px; left: auto; right: var(--gutter); bottom: -18px; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sky .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.3s ease-out forwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
-  .sky .node, .sky .vega { animation: appear 0.25s ease-out backwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
+  .lyra .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.3s ease-out forwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
+  .lyra .node, .lyra .vega { animation: appear 0.25s ease-out backwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
   .sky .ribbon { animation: appear 0.5s 0.3s backwards; }
   .sky .body { animation: appear 0.5s 0.6s backwards; }
   .sky .stars path { animation: glint ease-in-out infinite; }
@@ -229,6 +234,8 @@ h1 {
 @media (max-width: 860px) {
   .ide { left: 0; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); }
   .ide-side { height: auto; min-height: 0; border-right: 0; }
+  /* On a phone the game comes first: it is what changes, and the code below explains it. */
+  .ide .clip { order: -1; }
 }
 /* Timed lines keep their space and appear at their moment. */
 .proof.synced [data-at] { visibility: hidden; }
@@ -289,7 +296,7 @@ h1 {
 .rows .aside { color: var(--ink-soft); }
 
 /* Glass. It is for chrome only: the header, the hero card and the boxes of the diagram. Code, the
-   recordings and commands stay on a solid dark surface, inside a glass bezel. */
+   recordings and commands stay on a solid dark surface; only the two recordings get a glass bezel. */
 
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -315,8 +322,18 @@ body::before {
 }
 .arch-proc { border-style: solid; }
 .arch-box.hot { border-color: var(--violet); }
-.term:not(.start), .proof, .editor-clip { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 7px rgb(255 255 255 / 0.34), 0 22px 44px -24px rgb(28 20 64 / 0.5); }
-.proof .term { box-shadow: none; }
+.proof, .editor-clip { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 7px rgb(255 255 255 / 0.34), 0 22px 44px -24px rgb(28 20 64 / 0.5); }
+
+/* Where the browser can bend the backdrop, a script adds a layer behind the surface that does it,
+   and the surface itself goes clear. */
+.bends { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: 0 24px 48px -28px rgb(28 20 64 / 0.4); isolation: isolate; overflow: visible; }
+.term.start.bends { position: relative; }
+.glass-layer {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: rgb(250 247 255 / 0.62);
+  box-shadow: inset 1px 1px 1px 0 rgb(255 255 255 / 0.6), inset -1px -1px 1px 0 rgb(255 255 255 / 0.6), 0 0 16px 0 rgb(0 0 0 / 0.04);
+}
+.top > .glass-layer { background: rgb(244 240 255 / 0.84); }
 
 /* Footer */
 
