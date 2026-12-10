@@ -31,18 +31,9 @@ const description =
           <stop offset="0%" stop-color="#7c3aed"></stop>
           <stop offset="100%" stop-color="#0d9488"></stop>
         </linearGradient>
-        <linearGradient id="sky-line" gradientUnits="userSpaceOnUse" x1="560" y1="60" x2="120" y2="640">
+        <linearGradient id="lyra-line" gradientUnits="userSpaceOnUse" x1="560" y1="60" x2="120" y2="640">
           <stop offset="0%" stop-color="#7c3aed"></stop>
           <stop offset="100%" stop-color="#0d9488"></stop>
-        </linearGradient>
-        <linearGradient id="sky-ribbon" gradientUnits="userSpaceOnUse" x1="-300" x2="780">
-          <stop offset="0" stop-color="#22d3ee"></stop>
-          <stop offset="0.5" stop-color="#6366f1"></stop>
-          <stop offset="1" stop-color="#a855f7"></stop>
-        </linearGradient>
-        <linearGradient id="sky-tail" x1="0" x2="1">
-          <stop offset="0" stop-color="#7c3aed" stop-opacity="0"></stop>
-          <stop offset="1" stop-color="#7c3aed" stop-opacity="0.9"></stop>
         </linearGradient>
       </defs>
     </svg>
@@ -75,34 +66,7 @@ const description =
 
     <main>
       <div class="hero">
-        <div class="sky" aria-hidden="true">
-          <svg viewBox="0 0 700 760">
-            <g class="stars">
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(20 120) scale(15)" style="animation-duration:7s;animation-delay:-2s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(690 330) scale(19)" style="animation-duration:9.5s;animation-delay:-6s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(-10 420) scale(12)" style="animation-duration:11s;animation-delay:-1s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(250 560) scale(10)" style="animation-duration:8s;animation-delay:-9s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(640 600) scale(14)" style="animation-duration:10s;animation-delay:-4s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(330 130) scale(9)" style="animation-duration:6.5s;animation-delay:-7s"></path>
-              <path d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z" transform="translate(760 60) scale(11)" style="animation-duration:12s;animation-delay:-11s"></path>
-              <circle cx="150" cy="170" r="5"></circle>
-              <circle cx="640" cy="20" r="4"></circle>
-              <circle cx="20" cy="250" r="4"></circle>
-              <circle cx="470" cy="470" r="5"></circle>
-              <circle cx="720" cy="470" r="4"></circle>
-              <circle cx="90" cy="610" r="5"></circle>
-            </g>
-            <g class="satellite">
-              <path class="ribbon" d="M -300 590 C -20 481, 380 431, 780 530 C 380 449, -20 499, -300 590 Z"></path>
-              <g class="body teal"><circle r="9"></circle><animateMotion dur="34s" begin="0s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
-              <g class="body"><circle r="6"></circle><animateMotion dur="34s" begin="-11s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
-              <g class="body"><circle r="4.5"></circle><animateMotion dur="34s" begin="-24s" repeatCount="indefinite" path="M -300 590 C -20 489, 380 439, 780 530"></animateMotion></g>
-            </g>
-            <g class="comets"></g>
-          </svg>
-        </div>
-
-        <!-- Lyra, small. Right of the card on a wide screen, under the text on a narrower one. -->
+        <!-- Lyra, small, at the right end of the headline. -->
         <svg class="lyra" viewBox="115 40 510 670" aria-hidden="true">
             <line class="line" pathLength="1" style="--i:0" x1="560" y1="150" x2="430" y2="62"></line>
             <line class="line" pathLength="1" style="--i:1" x1="430" y1="62" x2="417" y2="256"></line>
@@ -119,50 +83,12 @@ const description =
             <path class="vega" style="--i:0" transform="translate(560 150) scale(54)" d="M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z"></path>
         </svg>
 
-        <div class="wrap hero-grid">
-          <div>
-            <h1>A vanilla server built for change</h1>
-            <p class="lede">{description}</p>
-          </div>
-
-          <div>
-            <section class="term start" aria-labelledby="start-title">
-              <h2 id="start-title">Try the alpha</h2>
-              <ol>
-                <li>
-                  <h3>Install</h3>
-                  <button class="copy main" type="button" data-copy={install}>Copy</button>
-                  <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
-                </li>
-                <li>
-                  <h3>Start a realm</h3>
-                  <button class="copy" type="button" data-copy={start.join("\n")}>Copy</button>
-                  <pre><span class="c">cd</span> LyraCore
-<span class="c">lyracore</span> doctor
-<span class="c">lyracore</span> dev up
-<span class="c">lyracore</span> account create admin</pre>
-                </li>
-              </ol>
-              <div class="start-note">
-                <a href={quickstart}>Full quickstart</a>
-              </div>
-            </section>
-          </div>
+        <div class="wrap hero-head">
+          <h1>A vanilla server built for change</h1>
+          <p class="lede">{description}</p>
         </div>
-      </div>
 
-      <section class="wrap stage" aria-labelledby="reload-title">
-        <div class="stage-head">
-          <h2 id="reload-title">Live reload</h2>
-          <div>
-            <p>Changing server code used to mean a restart and logging back in.</p>
-            <p>
-              Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm runs
-              the new code.
-            </p>
-            <p>Each save in this recording multiplies sword damage by ten.</p>
-          </div>
-        </div>
+        <!-- The page's proof is its first picture: three saves change a fight that never stops. -->
         <figure class="proof ide">
           <div class="ide-side">
             <div class="ide-pane ide-editor">
@@ -171,9 +97,10 @@ const description =
             </div>
             <div class="ide-pane ide-terminal">
               <p class="ide-tab">Terminal</p>
-              <div class="code"><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div>
+              <div class="code"><div><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div></div>
             </div>
           </div>
+          <div class="clip-frame">
           <video
             class="clip"
             width="1200"
@@ -191,10 +118,50 @@ const description =
             <source src="/media/reload-demo.webm" type="video/webm" />
             <source src="/media/reload-demo.mp4" type="video/mp4" />
           </video>
+          </div>
         </figure>
-        <p class="stage-aside">
+        <p class="wrap proof-note">
+          Each save in this recording multiplies sword damage by ten.
           <a href="/docs/live-reload/">How live reload works</a>
         </p>
+      </div>
+
+      <section class="wrap start-section" aria-labelledby="start-title">
+        <div class="term start">
+          <h2 id="start-title">Try the alpha</h2>
+          <ol>
+            <li>
+              <h3>Install</h3>
+              <button class="copy main" type="button" aria-label="Copy install command" data-copy={install}>Copy</button>
+              <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
+            </li>
+            <li>
+              <h3>Start a realm</h3>
+              <button class="copy" type="button" aria-label="Copy start commands" data-copy={start.join("\n")}>Copy</button>
+              <pre><span class="c">cd</span> LyraCore
+<span class="c">lyracore</span> doctor
+<span class="c">lyracore</span> dev up
+<span class="c">lyracore</span> account create admin</pre>
+            </li>
+          </ol>
+          <p class="sr" role="status" id="copy-status"></p>
+          <div class="start-note">
+            <a href={quickstart}>Full quickstart</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap stage" aria-labelledby="reload-title">
+        <div class="stage-head">
+          <h2 id="reload-title">Live reload</h2>
+          <div>
+            <p>Changing server code used to mean a restart and logging back in.</p>
+            <p>
+              Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm runs
+              the new code.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="wrap world ruled" aria-labelledby="editor-title">
@@ -209,10 +176,12 @@ const description =
             <pre><span class="c">lyracore</span> editor</pre>
           </div>
         </div>
-        <video class="clip editor-clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
+        <div class="clip-frame editor-clip">
+        <video class="clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
           <source src="/media/editor-demo.webm" type="video/webm" />
           <source src="/media/editor-demo.mp4" type="video/mp4" />
         </video>
+        </div>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
@@ -299,11 +268,64 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
     <script>
       for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
         button.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(button.dataset.copy ?? "");
-          button.textContent = "Copied";
-          setTimeout(() => (button.textContent = "Copy"), 1600);
+          const status = document.querySelector("#copy-status");
+          let said = "Copied";
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          } catch {
+            // The browser refused the clipboard: select the command so the visitor can copy it.
+            const command = button.parentElement?.querySelector("pre");
+            if (command) getSelection()?.selectAllChildren(command);
+            said = "Selected";
+          }
+          button.textContent = said;
+          if (status) status.textContent = said;
+          setTimeout(() => {
+            button.textContent = "Copy";
+            if (status) status.textContent = "";
+          }, 1600);
         });
       }
+
+      // A recording plays while it is on screen and has a button to stop it. When the browser
+      // refuses to start it (a phone saving power), it gets the browser's own controls instead.
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const playOnScreen = (clip: HTMLVideoElement) => {
+        // Phones play inline only when these are set before play() is called.
+        clip.muted = true;
+        clip.playsInline = true;
+        if (still) {
+          clip.controls = true;
+          return;
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "clip-toggle";
+        let stopped = false;
+        const native = () => {
+          clip.controls = true;
+          button.remove();
+        };
+        const label = () => (button.textContent = clip.paused ? "Play" : "Pause");
+        button.addEventListener("click", () => {
+          stopped = !clip.paused;
+          if (clip.paused) clip.play().catch(native);
+          else clip.pause();
+        });
+        clip.addEventListener("click", () => button.isConnected && button.click());
+        clip.addEventListener("play", label);
+        clip.addEventListener("pause", label);
+        label();
+        clip.after(button);
+        new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) clip.pause();
+            else if (!stopped) clip.play().catch(native);
+          },
+          { threshold: 0.5 },
+        ).observe(clip);
+        return button;
+      };
 
       // The edits, the saves and the terminal lines follow the recording's own clock, so they stay
       // in step with it when it loops or stalls.
@@ -322,21 +344,19 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           for (const { element, from, to } of during) element.hidden = seconds < from || (seconds >= to && to !== Infinity);
         };
         proof.classList.add("synced");
-        // Phones play inline only when these are set before play() is called.
-        clip.muted = true;
-        clip.playsInline = true;
+        const toggle = playOnScreen(clip);
 
         // A recording that cannot load leaves the editor and terminal in their end state.
         const unavailable = () => {
           clip.hidden = true;
+          toggle?.remove();
           show(Infinity);
           show = () => {};
         };
         if (clip.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable();
         clip.querySelector("source:last-of-type")?.addEventListener("error", unavailable);
 
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          clip.controls = true;
+        if (still) {
           show(Infinity);
         } else {
           show(0);
@@ -348,116 +368,12 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           };
           clip.addEventListener("play", () => following || follow());
           clip.addEventListener("seeked", () => show(clip.currentTime));
-          new IntersectionObserver(
-            ([entry]) => (entry.isIntersecting ? clip.play() : clip.pause()),
-            { threshold: 0.5 },
-          ).observe(clip);
         }
       }
 
-      // The sky: comets fall from one side, a few seconds apart. Reduced motion holds the sky still.
-      const skySvg = document.querySelector<SVGSVGElement>(".sky svg");
-      const comets = skySvg?.querySelector<SVGGElement>(".comets");
-      if (skySvg && comets && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        skySvg.pauseAnimations();
-      } else if (comets) {
-        const spark = "M0,-1 C.1,-.3 .3,-.1 1,0 C.3,.1 .1,.3 0,1 C-.1,.3 -.3,.1 -1,0 C-.3,-.1 -.1,-.3 0,-1Z";
-        const comet = () => {
-          if (!document.hidden) {
-            const big = Math.random() < 0.25;
-            const length = big ? 190 : 90;
-            const travel = big ? 760 : 420;
-            const half = big ? 2 : 1.2;
-            const x = 250 + Math.random() * 650;
-            const y = -140 + Math.random() * 330;
-            const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-            g.innerHTML = `<polygon points="0,-${half} 0,${half} -${length},0" fill="url(#sky-tail)"/><path d="${spark}" transform="rotate(-152) scale(${big ? 11 : 7})"/>`;
-            comets.append(g);
-            const at = `translate(${x}px, ${y}px) rotate(152deg)`;
-            g.animate(
-              [
-                { transform: `${at} translateX(0)`, opacity: 0 },
-                { opacity: 1, offset: 0.15 },
-                { opacity: 1, offset: 0.7 },
-                { transform: `${at} translateX(${travel}px)`, opacity: 0 },
-              ],
-              { duration: big ? 2600 : 1100, easing: "ease-in" },
-            ).onfinish = () => g.remove();
-          }
-          setTimeout(comet, 2500 + Math.random() * 5500);
-        };
-        setTimeout(comet, 1500);
-      }
-
-      // Glass that bends what is behind it, on the header and the first card. The displacement map
-      // is adapted from @real-human/liquid-glass 1.2.0 (MIT). Only Chromium accepts an SVG filter
-      // in backdrop-filter; every other browser keeps the frosted glass from the stylesheet.
-      const bends = /chrome|chromium|crios|edg/i.test(navigator.userAgent) && !/firefox|fxios/i.test(navigator.userAgent);
-      if (bends && CSS.supports("backdrop-filter", "blur(1px)")) {
-        const uri = (svg: string) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-        const filter = (w: number, h: number, radius: number, depth: number, strength: number) => {
-          const map = uri(`<svg height="${h}" width="${w}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
-            <style>.mix { mix-blend-mode: screen; }</style>
-            <defs>
-              <linearGradient id="Y" x1="0" x2="0" y1="${Math.ceil((radius / h) * 15)}%" y2="${Math.floor(100 - (radius / h) * 15)}%"><stop offset="0%" stop-color="#0F0"/><stop offset="100%" stop-color="#000"/></linearGradient>
-              <linearGradient id="X" x1="${Math.ceil((radius / w) * 15)}%" x2="${Math.floor(100 - (radius / w) * 15)}%" y1="0" y2="0"><stop offset="0%" stop-color="#F00"/><stop offset="100%" stop-color="#000"/></linearGradient>
-            </defs>
-            <rect height="${h}" width="${w}" fill="#808080"/>
-            <g filter="blur(2px)">
-              <rect height="${h}" width="${w}" fill="#000080"/>
-              <rect height="${h}" width="${w}" fill="url(#Y)" class="mix"/>
-              <rect height="${h}" width="${w}" fill="url(#X)" class="mix"/>
-              <rect x="${depth}" y="${depth}" height="${h - 2 * depth}" width="${w - 2 * depth}" fill="#808080" rx="${radius}" ry="${radius}" filter="blur(${depth}px)"/>
-            </g>
-          </svg>`);
-          return (
-            uri(`<svg height="${h}" width="${w}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><defs>
-              <filter id="displace" color-interpolation-filters="sRGB">
-                <feImage x="0" y="0" height="${h}" width="${w}" href="${map}" result="map"/>
-                <feDisplacementMap in="SourceGraphic" in2="map" scale="${strength}" xChannelSelector="R" yChannelSelector="G"/>
-              </filter>
-            </defs></svg>`) + "#displace"
-          );
-        };
-        const surfaces: [string, { radius: number; blur: number; strength: number; depth: number }][] = [
-          [".term.start", { radius: 12, blur: 8, strength: 45, depth: 10 }],
-          [".top", { radius: 18, blur: 12, strength: 30, depth: 8 }],
-        ];
-        for (const [selector, glass] of surfaces) {
-          const target = document.querySelector<HTMLElement>(selector);
-          if (!target) continue;
-          const layer = document.createElement("div");
-          layer.className = "glass-layer";
-          layer.setAttribute("aria-hidden", "true");
-          target.prepend(layer);
-          target.classList.add("bends");
-          let size = "";
-          const fit = () => {
-            const w = Math.round(target.offsetWidth);
-            const h = Math.round(target.offsetHeight);
-            if (!w || !h || size === `${w}x${h}`) return;
-            size = `${w}x${h}`;
-            layer.style.backdropFilter = `blur(${glass.blur / 2}px) url('${filter(w, h, glass.radius, glass.depth, glass.strength)}') blur(${glass.blur}px) brightness(1.1) saturate(1.5)`;
-          };
-          fit();
-          new ResizeObserver(fit).observe(target);
-        }
-      }
-
-      // The World Editor recording has nothing to sync: it plays while on screen.
-      const editorClip = document.querySelector<HTMLVideoElement>("video.editor-clip");
-      if (editorClip) {
-        editorClip.muted = true;
-        editorClip.playsInline = true;
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          editorClip.controls = true;
-        } else {
-          new IntersectionObserver(
-            ([entry]) => (entry.isIntersecting ? editorClip.play().catch(() => {}) : editorClip.pause()),
-            { threshold: 0.5 },
-          ).observe(editorClip);
-        }
-      }
+      // The World Editor recording has nothing to sync.
+      const editorClip = document.querySelector<HTMLVideoElement>(".editor-clip video");
+      if (editorClip) playOnScreen(editorClip);
     </script>
   </body>
 </html>

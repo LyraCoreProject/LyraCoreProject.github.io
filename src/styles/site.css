@@ -5,6 +5,7 @@
 :root {
   color-scheme: light;
   --ground: #efeafc;
+  --surface: #fbf9ff;
   --ink: #1c1440;
   --ink-soft: #4a4270;
   --rule: #d5ccf2;
@@ -24,7 +25,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* An in-page link stops below the sticky header. */
+html { scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -35,7 +38,7 @@ body {
 }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--violet); }
+@media (hover: hover) { a:hover { color: var(--violet); } }
 
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
 
@@ -52,80 +55,47 @@ p code {
 
 /* Header */
 
-.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; padding-top: 20px; padding-bottom: 20px; }
+.top { display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; }
 .top nav { display: flex; gap: 28px; font-size: 0.975rem; }
+/* Links in the header and footer are 44px tall, the smallest target a finger hits reliably. */
+.top nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .top nav a { text-decoration: none; color: var(--ink-soft); }
-.top nav a:hover { color: var(--violet); }
+@media (hover: hover) { .top nav a:hover { color: var(--violet); } }
 
-/* First screen */
+/* First screen: the headline, then the recording. */
 
 .hero { position: relative; }
-.hero-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-  padding-top: clamp(40px, 8vh, 96px);
-  padding-bottom: clamp(72px, 12vh, 144px);
-}
-
+.hero-head { padding-top: clamp(28px, 5vh, 56px); padding-bottom: clamp(24px, 4vh, 40px); }
 h1 {
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   line-height: 1.02;
   letter-spacing: -0.025em;
   font-weight: 700;
-  margin: 0 0 24px;
+  margin: 0 0 14px;
+  max-width: 16em;
   text-wrap: balance;
 }
-.lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; max-width: 30em; }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.proof-note { margin-top: 16px; color: var(--ink-soft); }
+.proof-note a { margin-left: 12px; white-space: nowrap; }
 
-.start-note { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin: 0; padding: 14px 20px 16px; border-top: 1px solid var(--term-rule); font: 400 0.875rem/1.5 var(--font-sans); color: var(--term-soft); }
-.start-note a { color: var(--term-ink); }
-.start-note a:hover { color: var(--term-teal); }
-
-/* The sky behind the first screen: still stars, a small Lyra, an orbit with bodies on it, comets. */
-
-.sky {
-  position: absolute;
-  z-index: 0;
-  top: -70px;
-  right: max(calc((100vw - var(--page)) / 2 - 150px), -150px);
-  width: min(58vw, 720px);
-  pointer-events: none;
-}
-.sky svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* On a wide screen the sky sits a little right and down, so the orbit clears the next heading. */
-@media (min-width: 861px) { .sky { translate: clamp(0px, calc((100vw - 1210px) / 2), 115px) 34px; } }
-.sky .stars path { fill: #3b2a8c; opacity: 0.8; }
-.sky .stars circle { fill: var(--violet-line); opacity: 0.75; }
-.sky .ribbon { fill: url(#sky-ribbon); opacity: 0.6; }
-.sky .body circle { fill: var(--violet-line); stroke: var(--ground); stroke-width: 3; }
-.sky .body.teal circle { fill: #06b6d4; }
-.sky .comets path { fill: var(--violet-line); }
-.lyra .line { fill: none; stroke: url(#sky-line); stroke-width: var(--lyra-line, 7); stroke-linecap: round; opacity: 0.7; }
-.lyra .node { fill: var(--violet-line); }
+/* Lyra is the page's one decoration. It sits at the right end of the headline. */
+.lyra { position: absolute; pointer-events: none; overflow: visible; --lyra-line: 9; width: 84px; height: auto; right: max(var(--gutter), calc(50% - 512px)); top: clamp(20px, 4vh, 44px); }
+.lyra .line { fill: none; stroke: url(#lyra-line); stroke-width: var(--lyra-line); stroke-linecap: round; opacity: 0.7; }
+.lyra .node, .lyra .vega { fill: var(--violet-line); }
 .lyra .node.teal { fill: var(--teal-line); }
-.lyra .vega { fill: var(--violet-line); }
-/* Lyra sits where the first screen has room: under the text, or right of the card when the
-   screen is wide enough to have a margin there. */
-.lyra { position: absolute; z-index: 0; pointer-events: none; overflow: visible; width: 118px; height: auto; left: max(var(--gutter), calc(50% - 512px)); bottom: 8px; }
-@media (min-width: 1440px) { .lyra { --lyra-line: 4.4; width: 188px; left: calc(50% + 518px); top: 108px; bottom: auto; } }
-@media (max-width: 860px) { .lyra { --lyra-line: 11; width: 64px; left: auto; right: var(--gutter); bottom: -18px; } }
-
+@media (max-width: 860px) {
+  .lyra { --lyra-line: 12; width: 44px; top: 26px; }
+  h1 { padding-right: 60px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .lyra .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.3s ease-out forwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
   .lyra .node, .lyra .vega { animation: appear 0.25s ease-out backwards; animation-delay: calc(var(--i) * 0.08s + 0.05s); }
-  .sky .ribbon { animation: appear 0.5s 0.3s backwards; }
-  .sky .body { animation: appear 0.5s 0.6s backwards; }
-  .sky .stars path { animation: glint ease-in-out infinite; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { from { opacity: 0; } }
-@keyframes glint { 0%, 80%, 100% { opacity: 0.8; } 90% { opacity: 0.3; } }
 
 /* Terminal and code blocks */
 
@@ -146,36 +116,43 @@ h1 {
 .term .k { color: #c4b5fd; }
 .term .f { color: var(--term-teal); }
 .term .n { color: #f5c2e7; }
-.term .add { display: block; margin: 0 -20px; padding: 0 20px; background: rgba(94, 234, 212, 0.14); }
 .term-name { margin: 0; padding: 10px 20px 0; font: 400 0.8125rem/1.4 var(--font-mono); color: var(--term-soft); }
 .term-name + pre { padding-top: 6px; }
 .term + .term { margin-top: 12px; }
 
-/* The start card */
+/* Try the alpha: the two steps side by side, each command on its own dark block. */
 
-.start { box-shadow: 0 24px 48px -24px rgba(28, 20, 64, 0.45); }
-.start h2 { margin: 0; padding: 18px 20px 14px; font: 700 1.125rem/1.3 var(--font-sans); border-bottom: 1px solid var(--term-rule); }
-.start ol { list-style: none; margin: 0; padding: 0; }
-.start ol > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 12px 20px 16px; }
-.start ol > li + li { border-top: 1px solid var(--term-rule); }
-.start h3 { margin: 0; font: 400 0.8125rem/1.4 var(--font-sans); color: var(--term-soft); }
-.start h3 code { font-size: 1em; color: var(--term-ink); }
-.start pre { grid-column: 1 / -1; padding: 8px 0 0; overflow-wrap: normal; }
+.start-section { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(40px, 6vh, 72px); }
+.start { background: none; color: var(--ink); border-radius: 0; font-size: 0.875rem; }
+.start h2 { margin: 0 0 18px; font: 700 clamp(1.75rem, 3vw, 2.25rem)/1.1 var(--font-sans); letter-spacing: -0.015em; }
+.start ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 24px; align-items: start; }
+.start ol > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.start h3 { margin: 0; font: 400 0.8125rem/1.4 var(--font-sans); color: var(--ink-soft); }
+.start pre { grid-column: 1 / -1; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--term); color: var(--term-ink); overflow-wrap: normal; }
+.start-note { margin: 0; padding-top: 16px; font: 400 1.0625rem/1.6 var(--font-sans); }
+@media (max-width: 860px) { .start ol { grid-template-columns: minmax(0, 1fr); } }
 
 .copy {
   font: 600 0.8125rem/1 var(--font-sans);
-  color: var(--term-ink);
+  color: var(--ink);
   background: transparent;
-  border: 1px solid var(--term-rule);
+  border: 1px solid rgb(28 20 64 / 0.3);
   border-radius: 6px;
   padding: 7px 10px;
   min-width: 64px;
   cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease-out;
 }
-.copy:hover { border-color: var(--term-soft); }
-.copy:focus-visible { outline-color: var(--term-teal); }
+/* The button looks 29px tall; this makes the area that takes a tap 45px. */
+.copy::after { content: ""; position: absolute; inset: -8px -4px; }
+.copy:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .copy:hover { border-color: var(--ink); }
+  .copy.main:hover { background: #8b5cf6; border-color: #8b5cf6; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .copy.main { background: var(--violet-line); border-color: var(--violet-line); color: #fff; }
-.copy.main:hover { background: #8b5cf6; border-color: #8b5cf6; }
 
 /* Sections */
 
@@ -186,7 +163,6 @@ h1 {
   align-items: start;
   padding-top: clamp(56px, 9vh, 104px);
   padding-bottom: clamp(56px, 9vh, 104px);
-  scroll-margin-top: 12px;
 }
 .ruled { position: relative; }
 .ruled::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--rule); }
@@ -195,14 +171,14 @@ h1 {
 .section p:last-child { margin-bottom: 0; }
 .section .aside { color: var(--ink-soft); }
 
-/* Development reload: the page's proof, so it gets the full width and the most room. */
+/* Live reload: the recording is in the first screen; this section says what it showed. */
 
-.stage { padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(64px, 11vh, 128px); }
+.stage { padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(56px, 9vh, 104px); }
 .stage-head { max-width: 40em; }
 .stage h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; }
 .stage-head > div > p { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.55; }
 .stage-head > div > p:last-child { margin-bottom: 0; }
-.proof { margin: clamp(32px, 5vh, 56px) 0 0; border-radius: 12px; overflow: hidden; background: var(--term); }
+.proof { margin: 0; border-radius: 12px; overflow: hidden; background: var(--term); }
 .proof .term { border-radius: 0; }
 /* The recording, laid out like a development setup: an editor above a terminal on the left, the
    game on the right. The figure is wider than the text column so the game stays large, and the
@@ -212,7 +188,7 @@ h1 {
   width: min(1320px, calc(100vw - 48px));
   display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
 }
-.ide-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 0; min-height: 100%; border-right: 1px solid var(--term-rule); }
+.ide-side { display: grid; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); height: 0; min-height: 100%; border-right: 1px solid var(--term-rule); }
 .ide-pane { min-height: 0; overflow: hidden; color: var(--term-ink); font: 400 0.75rem/1.6 var(--font-mono); letter-spacing: -0.01em; }
 .ide-pane + .ide-pane { border-top: 1px solid var(--term-rule); }
 .ide-tab { margin: 0; padding: 8px 14px; font: 400 0.75rem/1.4 var(--font-sans); color: var(--term-ink); border-bottom: 1px solid var(--term-rule); }
@@ -231,18 +207,39 @@ h1 {
 .unsaved { color: var(--term-teal); }
 .unsaved[hidden] { display: none; }
 .ide .clip { width: 100%; height: auto; aspect-ratio: 1200 / 674; }
-@media (max-width: 860px) {
+/* Below this width the code beside the game is too narrow to show the edited line, so they stack. */
+@media (max-width: 1100px) {
   .ide { left: 0; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); }
-  .ide-side { height: auto; min-height: 0; border-right: 0; }
+  .ide-side { height: auto; min-height: 0; border-right: 0; grid-template-rows: auto auto; }
   /* On a phone the game comes first: it is what changes, and the code below explains it. */
-  .ide .clip { order: -1; }
+  .ide .clip-frame { order: -1; }
+  .hero .proof { margin-left: var(--gutter); margin-right: var(--gutter); }
 }
-/* Timed lines keep their space and appear at their moment. */
+/* Stacked, timed lines keep their space and appear at their moment, so nothing below moves. */
 .proof.synced [data-at] { visibility: hidden; }
 .proof.synced [data-at].on { visibility: visible; }
+/* Beside the game the terminal has a fixed height. It fills from the top and, once full, keeps
+   its newest lines in view like a real one. */
+@media (min-width: 1101px) {
+  .ide-terminal { display: flex; flex-direction: column; }
+  .ide-terminal .code { flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; }
+  .ide-terminal .code > div { margin-bottom: auto; }
+  .proof.synced [data-at] { display: none; }
+  .proof.synced [data-at].on { display: block; visibility: visible; }
+}
 .clip { display: block; width: 100%; height: auto; }
 .clip[hidden] { display: none; }
-.stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
+/* Each recording has a button to stop and start it. */
+.clip-frame { position: relative; }
+.clip-toggle {
+  position: absolute; right: 12px; bottom: 12px; min-width: 72px; min-height: 44px; padding: 0 14px;
+  font: 600 0.8125rem/1 var(--font-sans); color: #fff; background: rgb(28 20 64 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.35); border-radius: 8px; cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease-out;
+}
+.clip-toggle:active { transform: scale(0.97); }
+.clip-toggle:focus-visible { outline-color: var(--term-teal); }
+@media (hover: hover) { .clip-toggle:hover { background: rgb(28 20 64 / 0.95); } }
 .section .term { margin: 18px 0; }
 .section h3 { font-size: 1rem; margin: 6px 0 12px; }
 .pkgs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; margin: 0 0 14px; }
@@ -261,14 +258,13 @@ h1 {
 .world-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; }
 .world-head p { margin: 0 0 12px; }
 .world-head p:last-child { margin-bottom: 0; }
-/* Placeholder until the World Editor screenshot exists. Remove before this section ships. */
-.editor-clip { margin-top: 28px; border-radius: 12px; background: var(--term); }
+.editor-clip { margin-top: 28px; border-radius: 12px; overflow: hidden; background: var(--term); }
 
 /* How it works: the parts of a running realm, by their real names. */
 
 .say { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; max-width: 22em; margin: 0 0 36px; }
 .arch { margin: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 9fr); align-items: start; }
-.arch-box { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; background: rgba(255, 255, 255, 0.45); }
+.arch-box { border: 1px solid rgb(28 20 64 / 0.1); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
 .arch-box b, .arch-feeds b { display: block; }
 .arch-box span, .arch-feeds span { display: block; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; }
 .arch-box em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 0.8125rem; font-weight: 600; color: #fff; background: var(--violet); padding: 2px 8px; border-radius: 999px; }
@@ -276,7 +272,7 @@ h1 {
 .client-box { margin-top: 44px; }
 .arch-wire { margin-top: 56px; padding: 0 10px; text-align: center; font: 400 0.8125rem/1.5 var(--font-mono); color: var(--ink-soft); border-bottom: 2px solid var(--violet-line); }
 .arch-wire span { display: block; }
-.arch-proc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 1px dashed #a99bdc; border-radius: 14px; padding: 12px; }
+.arch-proc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 1px solid rgb(28 20 64 / 0.1); border-radius: 14px; padding: 12px; }
 .arch-proc p { grid-column: 1 / -1; margin: 0 4px 2px; font-size: 0.875rem; color: var(--ink-soft); }
 .arch-feeds { grid-column: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 12px; }
 .arch-feeds > div { border-left: 2px solid var(--violet-line); padding: 14px 0 0 14px; margin-left: 18px; }
@@ -284,56 +280,14 @@ h1 {
 .feed-shard { grid-column: 3; }
 .how .aside { margin: 28px 0 0; display: flex; gap: 24px; }
 
-/* Minor sections are rows of a list. */
+/* The header floats over the page while it scrolls, so it is the one surface with a shadow.
+   Everything else is flat: a hairline border or a solid dark block, never both with a shadow. */
 
-.rows { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 9vh, 104px); }
-.rows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 72px); }
-.rows .term { margin: 0; }
-
-.rows h2 { font-size: 1.375rem; line-height: 1.2; margin: 0 0 10px; }
-.rows p { margin: 0 0 8px; }
-.rows p:last-child { margin-bottom: 0; }
-.rows .aside { color: var(--ink-soft); }
-
-/* Glass. It is for chrome only: the header, the hero card and the boxes of the diagram. Code, the
-   recordings and commands stay on a solid dark surface; only the two recordings get a glass bezel. */
-
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(42% 32% at 88% 18%, rgb(34 211 238 / 0.16), transparent 70%),
-    radial-gradient(46% 36% at 6% 58%, rgb(168 85 247 / 0.16), transparent 70%),
-    radial-gradient(40% 30% at 72% 92%, rgb(99 102 241 / 0.15), transparent 70%);
-}
-.term.start, .top, .arch-box, .arch-proc {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.26));
-  -webkit-backdrop-filter: blur(6px) saturate(1.8); backdrop-filter: blur(6px) saturate(1.8);
-  border: 1px solid rgb(255 255 255 / 0.8);
-  box-shadow: inset 0 1px 0 #fff, inset 0 0 22px rgb(255 255 255 / 0.35), 0 24px 48px -28px rgb(28 20 64 / 0.4);
-}
-.term.start { --term-ink: #1c1440; --term-soft: #4a4270; --term-rule: rgb(109 40 217 / 0.18); color: var(--term-ink); }
-.term.start .copy:not(.main) { color: var(--term-ink); border-color: rgb(28 20 64 / 0.3); }
-.term.start pre { --term-ink: #ece7fb; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: #1c1440; color: var(--term-ink); }
-/* The header is nearly opaque: it passes over the recordings, and its links must stay readable there. */
 .top {
-  position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding-top: 12px; padding-bottom: 12px; border-radius: 18px;
-  background: rgb(244 240 255 / 0.82);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding-top: 8px; padding-bottom: 8px; border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgb(28 20 64 / 0.06), 0 1px 2px rgb(28 20 64 / 0.06), 0 10px 24px -14px rgb(28 20 64 / 0.22);
 }
-.arch-proc { border-style: solid; }
-.arch-box.hot { border-color: var(--violet); }
-.proof, .editor-clip { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 7px rgb(255 255 255 / 0.34), 0 22px 44px -24px rgb(28 20 64 / 0.5); }
-
-/* Where the browser can bend the backdrop, a script adds a layer behind the surface that does it,
-   and the surface itself goes clear. */
-.bends { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: 0 24px 48px -28px rgb(28 20 64 / 0.4); isolation: isolate; overflow: visible; }
-.term.start.bends { position: relative; }
-.glass-layer {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-  background: rgb(250 247 255 / 0.62);
-  box-shadow: inset 1px 1px 1px 0 rgb(255 255 255 / 0.6), inset -1px -1px 1px 0 rgb(255 255 255 / 0.6), 0 0 16px 0 rgb(0 0 0 / 0.04);
-}
-.top > .glass-layer { background: rgb(244 240 255 / 0.84); }
 
 /* Footer */
 
@@ -343,10 +297,9 @@ body::before {
 .foot p { margin: 0 0 10px; max-width: 44em; }
 
 @media (max-width: 860px) {
-  .hero-grid, .section, .foot, .stage-head, .rows { grid-template-columns: minmax(0, 1fr); }
-  .hero-grid { padding-top: 28px; padding-bottom: 72px; }
+  .section, .foot { grid-template-columns: minmax(0, 1fr); }
   .stage { padding-top: 24px; padding-bottom: 48px; }
-  .section, .rows, .world, .how { padding-top: 48px; padding-bottom: 48px; }
+  .section, .world, .how, .start-section { padding-top: 48px; padding-bottom: 48px; }
   .world-head { grid-template-columns: minmax(0, 1fr); }
   .arch { grid-template-columns: minmax(0, 1fr); }
   .client-box { margin-top: 0; }
@@ -354,17 +307,14 @@ body::before {
   .arch-proc { grid-template-columns: minmax(0, 1fr); }
   .arch-feeds { grid-column: 1; grid-template-columns: minmax(0, 1fr); padding: 0 12px; }
   .feed-module, .feed-shard { grid-column: 1; }
-  .rows { gap: 0; }
-  .rows > div { display: contents; }
-  .rows .term { margin: 14px 0; }
-  .rows .ed { order: 3; }
-  .sky { top: auto; bottom: -24px; right: -4%; width: 80vw; }
   .top nav { gap: 18px; }
   .term, .start { font-size: 0.78rem; }
 }
 @media (max-width: 520px) {
   .pkgs { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pkgs dd { margin-bottom: 10px; }
-  .top { flex-wrap: wrap; row-gap: 10px; }
+  /* Two rows of header are too much to keep on a phone screen, so here it scrolls away. */
+  html { scroll-padding-top: 12px; }
+  .top { position: relative; top: 0; flex-wrap: wrap; row-gap: 0; }
   .top nav { width: 100%; justify-content: space-between; gap: 12px; }
 }
