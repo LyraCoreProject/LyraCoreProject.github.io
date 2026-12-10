@@ -37,13 +37,15 @@ Packages added with one command (yes, it shows "content without core edits").
 - **First screen.** Icon and name. Tagline: "A vanilla server built for change". One sentence
   saying what it is. A command card with the install line and `lyracore doctor`, `dev up`,
   `account create admin`, each with a copy button. "Try the alpha" is the card's title, grouped
-  with the commands; there is no separate button. A small GitHub link. The `realmlist.wtf` →
-  `127.0.0.1` step sits in the card, because Success 2 needs it.
+  with the commands; there is no separate button. A small GitHub link. The card ends with a link
+  to the full quickstart. The realmlist step and the requirements were taken out of the card on
+  2026-12-09; they live in the quickstart. Success 2 now depends on that link.
 - **The proud part.** Live reload. It carries the argument, gets the most room and goes straight
   under the first screen.
-- **Below, in order.** Live reload with `lyracore dev watch`. Packages (`new` / `add` / `apply`,
-  with a row of official Packages). The World Editor. Unmodified 1.12.1 client. Importing the real
-  world. Requirements. A short "how it works" with one diagram. Link to the full quickstart. Discord.
+- **Below, in order.** Live reload with `lyracore dev watch`. The World Editor, with its recording.
+  Packages (`new` / `add` / `apply`, with a row of official Packages). A short "how it works" with
+  one diagram. Discord. Importing the real world and the requirements were moved to the docs on
+  2026-12-09: neither is a reason to choose LyraCore.
 - **Footer.** Credits (vmangos, cmangos, mangoszero, wowdev.wiki) and licence.
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
   `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. News. Comparison
@@ -95,8 +97,10 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 ## Look and feel
 
-- **Direction picked:** light lavender page, the Lyra constellation drawn once, large and faint,
-  behind the first screen, plain lavender below. Reason: it is LyraCore's own colour world, and the
+- **Direction picked:** light lavender page with a night sky behind the first screen, drawn like
+  the brand art: a ribbon orbit with bodies on it, a few still four-point stars, comets. The Lyra
+  constellation was found too large and noisy behind the card (2026-12-10); its size and place are
+  being settled. Plain lavender below. Reason: it is LyraCore's own colour world, and the
   sections and future docs stay easy to read.
 - **Direction turned down:** the dark indigo page. Reason: every developer tool has it, and it is
   the closest to SpacetimeDB.
@@ -108,10 +112,12 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 - **Type.** A well-made tool manual: one plain sans, one monospace, no display or fantasy lettering.
   The same type must carry the docs.
 - **Pictures.** Real captures only: terminal, World Editor, game client on a LyraCore realm.
-- **Movement.** Two things move. The constellation: its lines draw star to star once on load, then
-  it drifts very slowly, and it holds still for visitors who ask for reduced motion. It never moves
-  behind text being read. And a short reload clip (save a file, the game changes), which is "built
-  for change" shown.
+- **Movement.** The sky: bodies ride the orbit slowly and a comet falls every few seconds; the
+  drift and twinkle were dropped as directionless. It holds still for visitors who ask for reduced
+  motion. And two recordings, each playing only while on screen: the reload clip (save a file, the
+  game changes) and the World Editor clip (move a spawn, it moves in the game).
+- **Glass.** The header, the first card and the diagram boxes are glass. Code, commands and
+  recordings always sit on solid dark.
 - **Density.** One idea per screen-height, about six short sections.
 - **Not to be mistaken for:** a private-server portal with fantasy art, gold lettering, a "Play
   now" button and vote links.
@@ -146,4 +152,5 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   the real source line and watch output of that take, at the times they have in the recording.
 - The typeface is being chosen with the maintainer. The page is built with Atkinson Hyperlegible
   Next and Mono until then.
-- The World Editor section has no capture yet.
+- The World Editor recording shows Meld's old "Restart the world server" dialog text and clips the
+  editor window. A retake waits on a fix in Meld.
