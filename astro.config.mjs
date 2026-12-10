@@ -9,6 +9,7 @@ export default defineConfig({
       title: "LyraCore",
       logo: { src: "./public/favicon.svg" },
       favicon: "/favicon.svg",
+      head: [{ tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } }],
       customCss: ["./src/styles/docs.css"],
       // Code blocks keep the landing page's dark terminal in both themes.
       expressiveCode: {
@@ -37,6 +38,8 @@ export default defineConfig({
           label: "Start",
           items: [
             { label: "Quickstart", slug: "docs/quickstart" },
+            { label: "Run the Official Release", slug: "docs/quickstart-release" },
+            { label: "Build from source", slug: "docs/quickstart-source" },
             { label: "Requirements", slug: "docs/requirements" },
             { label: "Windows", slug: "docs/windows" },
             { label: "Troubleshooting", slug: "docs/troubleshooting" },
