@@ -131,18 +131,19 @@ const description =
               <ol>
                 <li>
                   <h3>Install</h3>
-                  <button class="copy main" type="button" data-copy={install}>Copy</button>
+                  <button class="copy main" type="button" aria-label="Copy install command" data-copy={install}>Copy</button>
                   <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
                 </li>
                 <li>
                   <h3>Start a realm</h3>
-                  <button class="copy" type="button" data-copy={start.join("\n")}>Copy</button>
+                  <button class="copy" type="button" aria-label="Copy start commands" data-copy={start.join("\n")}>Copy</button>
                   <pre><span class="c">cd</span> LyraCore
 <span class="c">lyracore</span> doctor
 <span class="c">lyracore</span> dev up
 <span class="c">lyracore</span> account create admin</pre>
                 </li>
               </ol>
+              <p class="sr" role="status" id="copy-status"></p>
               <div class="start-note">
                 <a href={quickstart}>Full quickstart</a>
               </div>
@@ -171,9 +172,10 @@ const description =
             </div>
             <div class="ide-pane ide-terminal">
               <p class="ide-tab">Terminal</p>
-              <div class="code"><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div>
+              <div class="code"><div><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div></div>
             </div>
           </div>
+          <div class="clip-frame">
           <video
             class="clip"
             width="1200"
@@ -191,6 +193,7 @@ const description =
             <source src="/media/reload-demo.webm" type="video/webm" />
             <source src="/media/reload-demo.mp4" type="video/mp4" />
           </video>
+          </div>
         </figure>
         <p class="stage-aside">
           <a href="/docs/live-reload/">How live reload works</a>
@@ -209,10 +212,12 @@ const description =
             <pre><span class="c">lyracore</span> editor</pre>
           </div>
         </div>
-        <video class="clip editor-clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
+        <div class="clip-frame editor-clip">
+        <video class="clip" width="1920" height="1080" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/media/editor-demo-poster.jpg" aria-label="The World Editor on the left and the game on the right. A flight master is dragged across the map and saved, and it appears at the new place in the game.">
           <source src="/media/editor-demo.webm" type="video/webm" />
           <source src="/media/editor-demo.mp4" type="video/mp4" />
         </video>
+        </div>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
@@ -299,11 +304,64 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
     <script>
       for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
         button.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(button.dataset.copy ?? "");
-          button.textContent = "Copied";
-          setTimeout(() => (button.textContent = "Copy"), 1600);
+          const status = document.querySelector("#copy-status");
+          let said = "Copied";
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          } catch {
+            // The browser refused the clipboard: select the command so the visitor can copy it.
+            const command = button.parentElement?.querySelector("pre");
+            if (command) getSelection()?.selectAllChildren(command);
+            said = "Selected";
+          }
+          button.textContent = said;
+          if (status) status.textContent = said;
+          setTimeout(() => {
+            button.textContent = "Copy";
+            if (status) status.textContent = "";
+          }, 1600);
         });
       }
+
+      // A recording plays while it is on screen and has a button to stop it. When the browser
+      // refuses to start it (a phone saving power), it gets the browser's own controls instead.
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const playOnScreen = (clip: HTMLVideoElement) => {
+        // Phones play inline only when these are set before play() is called.
+        clip.muted = true;
+        clip.playsInline = true;
+        if (still) {
+          clip.controls = true;
+          return;
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "clip-toggle";
+        let stopped = false;
+        const native = () => {
+          clip.controls = true;
+          button.remove();
+        };
+        const label = () => (button.textContent = clip.paused ? "Play" : "Pause");
+        button.addEventListener("click", () => {
+          stopped = !clip.paused;
+          if (clip.paused) clip.play().catch(native);
+          else clip.pause();
+        });
+        clip.addEventListener("click", () => button.isConnected && button.click());
+        clip.addEventListener("play", label);
+        clip.addEventListener("pause", label);
+        label();
+        clip.after(button);
+        new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) clip.pause();
+            else if (!stopped) clip.play().catch(native);
+          },
+          { threshold: 0.5 },
+        ).observe(clip);
+        return button;
+      };
 
       // The edits, the saves and the terminal lines follow the recording's own clock, so they stay
       // in step with it when it loops or stalls.
@@ -322,21 +380,19 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           for (const { element, from, to } of during) element.hidden = seconds < from || (seconds >= to && to !== Infinity);
         };
         proof.classList.add("synced");
-        // Phones play inline only when these are set before play() is called.
-        clip.muted = true;
-        clip.playsInline = true;
+        const toggle = playOnScreen(clip);
 
         // A recording that cannot load leaves the editor and terminal in their end state.
         const unavailable = () => {
           clip.hidden = true;
+          toggle?.remove();
           show(Infinity);
           show = () => {};
         };
         if (clip.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable();
         clip.querySelector("source:last-of-type")?.addEventListener("error", unavailable);
 
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          clip.controls = true;
+        if (still) {
           show(Infinity);
         } else {
           show(0);
@@ -348,10 +404,6 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           };
           clip.addEventListener("play", () => following || follow());
           clip.addEventListener("seeked", () => show(clip.currentTime));
-          new IntersectionObserver(
-            ([entry]) => (entry.isIntersecting ? clip.play() : clip.pause()),
-            { threshold: 0.5 },
-          ).observe(clip);
         }
       }
 
@@ -444,20 +496,9 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
         }
       }
 
-      // The World Editor recording has nothing to sync: it plays while on screen.
-      const editorClip = document.querySelector<HTMLVideoElement>("video.editor-clip");
-      if (editorClip) {
-        editorClip.muted = true;
-        editorClip.playsInline = true;
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          editorClip.controls = true;
-        } else {
-          new IntersectionObserver(
-            ([entry]) => (entry.isIntersecting ? editorClip.play().catch(() => {}) : editorClip.pause()),
-            { threshold: 0.5 },
-          ).observe(editorClip);
-        }
-      }
+      // The World Editor recording has nothing to sync.
+      const editorClip = document.querySelector<HTMLVideoElement>(".editor-clip video");
+      if (editorClip) playOnScreen(editorClip);
     </script>
   </body>
 </html>

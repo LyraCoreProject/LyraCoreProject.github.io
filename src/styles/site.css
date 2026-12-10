@@ -24,7 +24,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* An in-page link stops below the sticky header. */
+html { scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -35,7 +37,7 @@ body {
 }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--violet); }
+@media (hover: hover) { a:hover { color: var(--violet); } }
 
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
 
@@ -56,8 +58,10 @@ p code {
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; }
 .top nav { display: flex; gap: 28px; font-size: 0.975rem; }
+/* Links in the header and footer are 44px tall, the smallest target a finger hits reliably. */
+.top nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .top nav a { text-decoration: none; color: var(--ink-soft); }
-.top nav a:hover { color: var(--violet); }
+@media (hover: hover) { .top nav a:hover { color: var(--violet); } }
 
 /* First screen */
 
@@ -85,7 +89,7 @@ h1 {
 
 .start-note { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin: 0; padding: 14px 20px 16px; border-top: 1px solid var(--term-rule); font: 400 0.875rem/1.5 var(--font-sans); color: var(--term-soft); }
 .start-note a { color: var(--term-ink); }
-.start-note a:hover { color: var(--term-teal); }
+@media (hover: hover) { .start-note a:hover { color: var(--term-teal); } }
 
 /* The sky behind the first screen: still stars, a small Lyra, an orbit with bodies on it, comets. */
 
@@ -171,11 +175,19 @@ h1 {
   padding: 7px 10px;
   min-width: 64px;
   cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease-out;
 }
-.copy:hover { border-color: var(--term-soft); }
+/* The button looks 29px tall; this makes the area that takes a tap 45px. */
+.copy::after { content: ""; position: absolute; inset: -8px -4px; }
+.copy:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .copy:hover { border-color: var(--term-soft); }
+  .copy.main:hover { background: #8b5cf6; border-color: #8b5cf6; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .copy:focus-visible { outline-color: var(--term-teal); }
 .copy.main { background: var(--violet-line); border-color: var(--violet-line); color: #fff; }
-.copy.main:hover { background: #8b5cf6; border-color: #8b5cf6; }
 
 /* Sections */
 
@@ -186,7 +198,6 @@ h1 {
   align-items: start;
   padding-top: clamp(56px, 9vh, 104px);
   padding-bottom: clamp(56px, 9vh, 104px);
-  scroll-margin-top: 12px;
 }
 .ruled { position: relative; }
 .ruled::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--rule); }
@@ -212,7 +223,7 @@ h1 {
   width: min(1320px, calc(100vw - 48px));
   display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
 }
-.ide-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 0; min-height: 100%; border-right: 1px solid var(--term-rule); }
+.ide-side { display: grid; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); height: 0; min-height: 100%; border-right: 1px solid var(--term-rule); }
 .ide-pane { min-height: 0; overflow: hidden; color: var(--term-ink); font: 400 0.75rem/1.6 var(--font-mono); letter-spacing: -0.01em; }
 .ide-pane + .ide-pane { border-top: 1px solid var(--term-rule); }
 .ide-tab { margin: 0; padding: 8px 14px; font: 400 0.75rem/1.4 var(--font-sans); color: var(--term-ink); border-bottom: 1px solid var(--term-rule); }
@@ -231,17 +242,38 @@ h1 {
 .unsaved { color: var(--term-teal); }
 .unsaved[hidden] { display: none; }
 .ide .clip { width: 100%; height: auto; aspect-ratio: 1200 / 674; }
-@media (max-width: 860px) {
+/* Below this width the code beside the game is too narrow to show the edited line, so they stack. */
+@media (max-width: 1100px) {
   .ide { left: 0; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); }
-  .ide-side { height: auto; min-height: 0; border-right: 0; }
+  .ide-side { height: auto; min-height: 0; border-right: 0; grid-template-rows: auto auto; }
   /* On a phone the game comes first: it is what changes, and the code below explains it. */
-  .ide .clip { order: -1; }
+  .ide .clip-frame { order: -1; }
 }
-/* Timed lines keep their space and appear at their moment. */
+/* Stacked, timed lines keep their space and appear at their moment, so nothing below moves. */
 .proof.synced [data-at] { visibility: hidden; }
 .proof.synced [data-at].on { visibility: visible; }
+/* Beside the game the terminal has a fixed height. It fills from the top and, once full, keeps
+   its newest lines in view like a real one. */
+@media (min-width: 1101px) {
+  .ide-terminal { display: flex; flex-direction: column; }
+  .ide-terminal .code { flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; }
+  .ide-terminal .code > div { margin-bottom: auto; }
+  .proof.synced [data-at] { display: none; }
+  .proof.synced [data-at].on { display: block; visibility: visible; }
+}
 .clip { display: block; width: 100%; height: auto; }
 .clip[hidden] { display: none; }
+/* Each recording has a button to stop and start it. */
+.clip-frame { position: relative; }
+.clip-toggle {
+  position: absolute; right: 12px; bottom: 12px; min-width: 72px; min-height: 44px; padding: 0 14px;
+  font: 600 0.8125rem/1 var(--font-sans); color: #fff; background: rgb(28 20 64 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.35); border-radius: 8px; cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease-out;
+}
+.clip-toggle:active { transform: scale(0.97); }
+.clip-toggle:focus-visible { outline-color: var(--term-teal); }
+@media (hover: hover) { .clip-toggle:hover { background: rgb(28 20 64 / 0.95); } }
 .stage-aside { margin: 18px 0 0; color: var(--ink-soft); }
 .section .term { margin: 18px 0; }
 .section h3 { font-size: 1rem; margin: 6px 0 12px; }
@@ -261,8 +293,7 @@ h1 {
 .world-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; }
 .world-head p { margin: 0 0 12px; }
 .world-head p:last-child { margin-bottom: 0; }
-/* Placeholder until the World Editor screenshot exists. Remove before this section ships. */
-.editor-clip { margin-top: 28px; border-radius: 12px; background: var(--term); }
+.editor-clip { margin-top: 28px; border-radius: 12px; overflow: hidden; background: var(--term); }
 
 /* How it works: the parts of a running realm, by their real names. */
 
@@ -316,7 +347,7 @@ body::before {
 .term.start pre { --term-ink: #ece7fb; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: #1c1440; color: var(--term-ink); }
 /* The header is nearly opaque: it passes over the recordings, and its links must stay readable there. */
 .top {
-  position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding-top: 12px; padding-bottom: 12px; border-radius: 18px;
+  position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding-top: 8px; padding-bottom: 8px; border-radius: 18px;
   background: rgb(244 240 255 / 0.82);
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
 }
@@ -365,6 +396,8 @@ body::before {
 @media (max-width: 520px) {
   .pkgs { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pkgs dd { margin-bottom: 10px; }
-  .top { flex-wrap: wrap; row-gap: 10px; }
+  /* Two rows of header are too much to keep on a phone screen, so here it scrolls away. */
+  html { scroll-padding-top: 12px; }
+  .top { position: relative; top: 0; flex-wrap: wrap; row-gap: 0; }
   .top nav { width: 100%; justify-content: space-between; gap: 12px; }
 }
