@@ -28,21 +28,24 @@ Packages added with one command (yes, it shows "content without core edits").
 
 ## Jobs
 
-1. Get a realm running on my machine. Top task; it owns the first screen and the one action.
+1. Get a realm running on my machine. Top task; it owns the one action. Since 2026-12-10 it sits
+   on the second screen, under the recording that gives a reason to do it.
 2. See how I would build my project on it: Packages, live reload, the World Editor.
 3. Find the Discord.
 
 ## Content and priority
 
 - **First screen.** Icon and name. Tagline: "A vanilla server built for change". One sentence
-  saying what it is. A command card with the install line and `lyracore doctor`, `dev up`,
-  `account create admin`, each with a copy button. "Try the alpha" is the card's title, grouped
-  with the commands; there is no separate button. A small GitHub link. The card ends with a link
-  to the full quickstart. The realmlist step and the requirements were taken out of the card on
-  2026-12-09; they live in the quickstart. Success 2 now depends on that link.
-- **The proud part.** Live reload. It carries the argument, gets the most room and goes straight
-  under the first screen.
-- **Below, in order.** Live reload with `lyracore dev watch`. The World Editor, with its recording.
+  saying what it is. Then the live reload recording at full width: the source line and the watch
+  output beside the game. One line under it says what the recording shows and links to how live
+  reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
+- **Second screen.** "Try the alpha": the install line and `lyracore doctor`, `dev up`,
+  `account create admin` side by side, each with a copy button, then a link to the full
+  quickstart. The realmlist step and the requirements live in the quickstart.
+- **The proud part.** Live reload. It carries the argument, so its recording is the first picture
+  a visitor sees.
+- **Below, in order.** Live reload in two sentences, with `lyracore dev watch`. The World Editor,
+  with its recording.
   Packages (`new` / `add` / `apply`, with a row of official Packages). A short "how it works" with
   one diagram. Discord. Importing the real world and the requirements were moved to the docs on
   2026-12-09: neither is a reason to choose LyraCore.
@@ -97,27 +100,27 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 ## Look and feel
 
-- **Direction picked:** light lavender page with a night sky behind the first screen, drawn like
-  the brand art: a ribbon orbit with bodies on it, a few still four-point stars, comets. The Lyra
-  constellation was found too large and noisy behind the card (2026-12-10); its size and place are
-  being settled. Plain lavender below. Reason: it is LyraCore's own colour world, and the
-  sections and future docs stay easy to read.
-- **Direction turned down:** the dark indigo page. Reason: every developer tool has it, and it is
-  the closest to SpacetimeDB.
+- **Direction picked (2026-12-10):** proof first. A flat lavender page whose first picture is the
+  reload recording. No sky, no glass, no colour washes. Surfaces are flat: a hairline border or a
+  solid dark block. Only the header, which floats while the page scrolls, has a shadow.
+- **Directions turned down.**
+  - The night sky with glass (live until 2026-12-10): a ribbon orbit, stars, comets, a glass
+    card and header, colour washes. Reason: the decoration was the part that looked generated,
+    and it kept the recording a scroll away.
+  - The same layout with the decoration removed. Reason: the first screen still showed no product.
+  - The dark indigo page. Reason: every developer tool has it, and it is the closest to
+    SpacetimeDB.
 - **Colour.** Lavender ground, deep indigo ink, violet and teal lines, all from the icon and the
   art. Violet marks the one action. Teal marks commands. The command card stays dark indigo: it
   reads as a terminal and echoes the Vega disc.
-- **Star theme.** The constellation, four-point stars and orbit arcs: Lyra as the "space" in
-  SpacetimeDB.
+- **Star theme.** The Lyra constellation, small, at the right end of the headline. It is the
+  page's one decoration and its one gradient.
 - **Type.** A well-made tool manual: one plain sans, one monospace, no display or fantasy lettering.
   The same type must carry the docs.
 - **Pictures.** Real captures only: terminal, World Editor, game client on a LyraCore realm.
-- **Movement.** The sky: bodies ride the orbit slowly and a comet falls every few seconds; the
-  drift and twinkle were dropped as directionless. It holds still for visitors who ask for reduced
-  motion. And two recordings, each playing only while on screen: the reload clip (save a file, the
-  game changes) and the World Editor clip (move a spawn, it moves in the game).
-- **Glass.** The header, the first card and the diagram boxes are glass. Code, commands and
-  recordings always sit on solid dark.
+- **Movement.** Lyra draws itself once on load. Two recordings, each playing only while on screen
+  and each with a Pause button: the reload clip (save a file, the game changes) and the World
+  Editor clip (move a spawn, it moves in the game). Nothing else moves.
 - **Density.** One idea per screen-height, about six short sections.
 - **Not to be mistaken for:** a private-server portal with fantasy art, gold lettering, a "Play
   now" button and vote links.
@@ -126,8 +129,10 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 1. New people in Discord arrive with a realm already running, and their first question is about
    building something, not "how do I install this" or "what is this".
-2. A builder who has never seen the project pastes the commands from the first screen and logs in
-   with their client without opening another page. Test it by handing one person the link.
+2. A builder who has never seen the project pastes the commands from the page and logs in with
+   their client. Since 2026-12-10 the commands are on the second screen, and the realmlist step
+   is in the quickstart, so this takes one scroll and one link. Test it by handing one person the
+   link.
 
 ## Principles
 
@@ -137,7 +142,7 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
    and adjectives standing alone. From *Tone* and *Pictures*.
 3. **The builder's project is the subject, not LyraCore's.** Rules out contributor calls, player
    signals and technology as a headline. From *Logline* and *What loses*.
-4. **Its own sky, not SpacetimeDB's.** Rules out the dark page, starfields and their green. From
+4. **Its own look, not SpacetimeDB's.** Rules out the dark page, starfields and their green. From
    *Look and feel: direction turned down* and *Tone: rejected*.
 5. **Whatever the landing page does, a docs page must be able to do too.** Rules out a look that
    only works for one short page. From *Constraints: fixed*.
