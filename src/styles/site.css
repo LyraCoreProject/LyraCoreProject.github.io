@@ -25,6 +25,14 @@
 
 * { box-sizing: border-box; }
 
+/* No font inflation in landscape, and a weight that failed to load is not faked. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; }
+/* No wait for a double tap on controls; a button's label is not selectable text. */
+button, a { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
 /* An in-page link stops below the sticky header. */
 html { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -196,7 +204,7 @@ h1 {
 .ide .code { padding: 8px 0 10px; }
 .ide-editor .code { counter-reset: line 832; }
 .ln { display: block; position: relative; padding: 0 12px 0 calc(4ch + 22px); white-space: pre-wrap; overflow-wrap: anywhere; counter-increment: line; }
-.ln::before { content: counter(line); position: absolute; left: 0; width: calc(4ch + 8px); text-align: right; color: var(--term-soft); opacity: 0.6; }
+.ln::before { content: counter(line); position: absolute; left: 0; width: calc(4ch + 8px); text-align: right; color: var(--term-soft); opacity: 0.8; }
 .ln[hidden], .ln [hidden] { display: none; }
 .ln.edited { background: rgba(94, 234, 212, 0.14); }
 .ln .k { color: #c4b5fd; }
