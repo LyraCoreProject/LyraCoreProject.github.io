@@ -9,6 +9,20 @@
   --sl-content-width: 46rem;
 }
 
+/* The names that the top bar's own components use for these colours. */
+:root {
+  --ink: var(--sl-color-white);
+  --ink-soft: var(--sl-color-gray-2);
+  --violet: var(--sl-color-text-accent);
+  --violet-line: #a78bfa;
+  --teal-line: #5eead4;
+}
+:root[data-theme="light"] {
+  --ink-soft: var(--sl-color-gray-3);
+  --violet-line: #7c3aed;
+  --teal-line: #0d9488;
+}
+
 /* Dark: the indigo of the landing page's terminal blocks. */
 :root {
   --sl-color-accent-low: #2a1d63;
@@ -39,3 +53,11 @@
   --sl-color-gray-7: #e9e3fa;
   --sl-color-black: #efeafc;
 }
+
+/* The landing page's focus ring, and a phone menu button that takes a tap on 44px. */
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
+.sl-menu-button::after { content: ""; position: absolute; inset: -6px -12px -6px 0; }
+
+/* The foot of the phone menu: the icons and the theme choice on one line. */
+.mobile-preferences { align-items: center; }
+.mobile-preferences .social-icons { gap: 4px; margin-inline-start: -4px; padding-block: 0.5rem; }

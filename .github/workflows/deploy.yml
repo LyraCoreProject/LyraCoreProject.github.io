@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # The docs pages are pulled from LyraCore at build time, so rebuild daily to pick up changes.
+  # The docs pages and the releases are pulled from LyraCore at build time, so rebuild daily to pick
+  # up changes.
   schedule:
     - cron: "17 4 * * *"
 
@@ -23,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+        env:
+          # GitHub's rate limit for the runner's shared address is low without a token.
+          GITHUB_TOKEN: ${{ github.token }}
   deploy:
     needs: build
     runs-on: ubuntu-latest

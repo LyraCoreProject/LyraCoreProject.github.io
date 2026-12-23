@@ -1,0 +1,16 @@
+---
+import { sections } from "../lib/site";
+
+// "page" marks the section's own page, "true" a page below it.
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const current = (href: string, under: string) => (here === href ? "page" : here.startsWith(under) ? "true" : undefined);
+---
+
+{sections.map(({ label, href, under }) => <a href={href} aria-current={current(href, under)}>{label}</a>)}
+
+<style>
+  a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--link-pad, 10px); font-size: 0.975rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+  a[aria-current] { color: var(--ink); }
+  a[aria-current]::after { content: ""; position: absolute; bottom: 8px; left: var(--link-pad, 10px); right: var(--link-pad, 10px); height: 2px; border-radius: 1px; background: var(--violet); }
+  @media (hover: hover) { a:hover { color: var(--violet); } }
+</style>

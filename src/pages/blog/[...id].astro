@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { getPosts, getReleases, releaseHref, type Post } from "../../lib/content";
+import { formatDate } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, date, author, summary, release: tag, draft } = post.data;
+const { Content } = await render(post);
+
+// A post can be written before its release is out. The link appears once it is.
+const { lead, others } = await getReleases();
+const release = tag && [lead, ...others].find((entry) => entry?.data.tag === tag);
+---
+
+<Page title={title} description={summary} type="article">
+  <article>
+    <header class="post-head">
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+    </header>
+    <div class="split ruled">
+      <div class="post-facts">
+        <p class="meta">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {draft && <span class="badge">Draft</span>}
+        </p>
+        <p>{author}</p>
+        {release && <p><a href={releaseHref(release)}>{release.data.name}: notes and downloads</a></p>}
+      </div>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</Page>

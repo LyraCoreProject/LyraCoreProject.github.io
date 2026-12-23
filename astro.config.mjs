@@ -7,7 +7,6 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "LyraCore",
-      logo: { src: "./public/favicon.svg" },
       favicon: "/favicon.svg",
       head: [{ tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } }],
       customCss: ["./src/styles/docs.css"],
@@ -29,10 +28,11 @@ export default defineConfig({
           },
         },
       },
-      social: [
-        { icon: "discord", label: "Discord", href: "https://discord.gg/wxWHS3Tbj" },
-        { icon: "github", label: "GitHub", href: "https://github.com/LyraCoreProject/LyraCore" },
-      ],
+      components: {
+        Header: "./src/components/DocsHeader.astro",
+        // Starlight shows these in the phone menu.
+        SocialIcons: "./src/components/IconLinks.astro",
+      },
       sidebar: [
         {
           label: "Start",
