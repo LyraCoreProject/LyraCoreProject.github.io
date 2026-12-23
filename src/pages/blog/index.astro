@@ -1,0 +1,48 @@
+---
+import PostCover from "../../components/PostCover.astro";
+import PostRow from "../../components/PostRow.astro";
+import Page from "../../layouts/Page.astro";
+import { getPosts } from "../../lib/content";
+import { quickstart } from "../../lib/site";
+
+const posts = await getPosts();
+---
+
+<Page title="Blog" description="Posts about LyraCore and its releases.">
+  <div class="blog">
+    <div class="blog-side">
+      <h1>Blog</h1>
+      <p>What changed in LyraCore, and how it was done. <a href="/blog/rss.xml">RSS feed</a></p>
+      {posts.length > 1 && (
+        <div class="preview" aria-hidden="true">
+          {posts.map((post, i) => <div data-cover={post.id} data-shown={i === 0 ? "" : undefined}><PostCover post={post} /></div>)}
+        </div>
+      )}
+    </div>
+    {posts.length > 0 ? (
+      <ol class="post-list">{posts.map((post, i) => <PostRow post={post} lead={i === 0} />)}</ol>
+    ) : (
+      <div class="blog-empty">
+        <h2>No posts yet</h2>
+        <p>New posts appear here and in the RSS feed. Until then, the <a href={quickstart}>quickstart</a> gets a realm running.</p>
+      </div>
+    )}
+  </div>
+</Page>
+
+<script>
+  // The row under the pointer, or the one the keyboard is on, shows its cover beside the list.
+  const preview = document.querySelector<HTMLElement>(".preview");
+  const list = document.querySelector(".post-list");
+
+  function show({ target }: Event) {
+    const id = (target as Element).closest<HTMLElement>("[data-post]")?.dataset.post;
+    if (!preview || !id) return;
+    for (const cover of preview.querySelectorAll<HTMLElement>("[data-cover]")) {
+      cover.toggleAttribute("data-shown", cover.dataset.cover === id);
+    }
+  }
+
+  list?.addEventListener("pointerover", show);
+  list?.addEventListener("focusin", show);
+</script>

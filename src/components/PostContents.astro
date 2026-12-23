@@ -1,0 +1,52 @@
+---
+// The sections of a post, with a line beside them that fills as they are read.
+interface Props { headings: { slug: string; text: string }[] }
+const { headings } = Astro.props;
+---
+
+<nav class="contents" aria-labelledby="contents">
+  <h2 id="contents">On this page</h2>
+  <ul>
+    {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+  </ul>
+</nav>
+
+<script>
+  const contents = document.querySelector<HTMLElement>(".contents")!;
+  const links = [...contents.querySelectorAll("a")];
+  const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+  const text = sections[0].closest(".prose")!;
+
+  // The section being read is the last one whose heading has passed this line, just below the header.
+  const LINE = 150;
+
+  function mark() {
+    const tops = [...sections.map((section) => section.getBoundingClientRect().top), text.getBoundingClientRect().bottom];
+    const ended = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+    const at = ended ? links.length - 1 : tops.slice(0, -1).findLastIndex((top) => top <= LINE);
+    links.forEach((link, i) => (i === at ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+
+    // The line ends beside that section's name, as far down it as the section has been read.
+    const part = ended ? 1 : at < 0 ? 0 : Math.min((LINE - tops[at]) / (tops[at + 1] - tops[at]), 1);
+    const row = links[Math.max(at, 0)].parentElement!;
+    const filled = at < 0 ? 0 : row.offsetTop + part * row.offsetHeight;
+    contents.style.setProperty("--read", String(filled / row.parentElement!.offsetHeight));
+  }
+
+  mark();
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+</script>
+
+<style>
+  .contents { font-size: 0.9375rem; line-height: 1.35; }
+  h2 { margin: 0 0 6px; font-size: inherit; font-weight: 650; }
+  ul { position: relative; list-style: none; margin: 0; padding: 0 0 0 18px; }
+  ul::before, ul::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; border-radius: 2px; background: var(--rule); }
+  ul::after { background: var(--violet-line); transform-origin: top; transform: scaleY(var(--read, 0)); }
+  a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; color: var(--ink-soft); text-decoration: none; transition: color 150ms ease; }
+  /* The column scrolls when it is long, which would cut off a ring outside the link. */
+  a:focus-visible { outline-offset: -2px; }
+  a[aria-current] { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { a:hover { color: var(--ink); text-decoration: underline; } }
+</style>

@@ -1,0 +1,32 @@
+---
+// How to get one release: the commands from LyraCore's README and "Run the Official Release", for
+// exactly this version, and its files.
+import { installable, formatSize } from "../lib/release-notes";
+import type { Release } from "../lib/content";
+
+interface Props { release: Release }
+const { tag, assets } = Astro.props.release.data;
+const version = installable({ tag, assets });
+const script = `https://raw.githubusercontent.com/LyraCoreProject/LyraCore/${tag}/install.sh`;
+const commands = `curl -sSfLO ${script}\nsh install.sh --version ${version}`;
+---
+
+{version && (
+  <div class="install">
+    <p class="label" id="install-label">Install on Linux x86_64</p>
+    <button class="copy-button" type="button" aria-label="Copy install commands" data-copy={commands}>Copy</button>
+    <div class="term"><pre><span class="c">curl</span> -sSfLO https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />{tag}/<wbr />install.sh
+<span class="c">sh</span> install.sh --version {version}</pre></div>
+    <p class="sr" role="status" id="copy-status"></p>
+    <p class="after"><a href="/docs/quickstart-release/">Run the Official Release</a></p>
+  </div>
+)}
+{assets.length > 0 && (
+  <ul class="files" aria-label="Downloads">
+    {assets.map(({ name, size, url }) => <li><a href={url}>{name}</a> <span>{formatSize(size)}</span></li>)}
+  </ul>
+)}
+
+<script>
+  import "../scripts/copy-buttons";
+</script>

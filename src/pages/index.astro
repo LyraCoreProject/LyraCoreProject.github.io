@@ -2,16 +2,31 @@
 import "../styles/site.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+import Commands from "../components/Commands.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getReleases } from "../lib/content";
+import { installable } from "../lib/release-notes";
+import { quickstart, repo } from "../lib/site";
 
-
-const repo = "https://github.com/LyraCoreProject/LyraCore";
-const docs = `${repo}/blob/main/docs`;
-const quickstart = "/docs/quickstart/";
+// The commands are the ones in LyraCore's README at the newest release. Until there is a release to
+// download, they are the ones in the README on main.
+const { lead } = await getReleases();
+const released = lead && installable(lead.data) ? lead.data.tag : undefined;
+const docs = `${repo}/blob/${released ?? "main"}/docs`;
 const packages = "https://github.com/LyraCoreProject/packages";
-const discord = "https://discord.gg/wxWHS3Tbj";
 
-const install = "curl -sSfL https://raw.githubusercontent.com/LyraCoreProject/LyraCore/main/install.sh | sh";
-const start = ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
+const script = `https://raw.githubusercontent.com/LyraCoreProject/LyraCore/${released ?? "main"}/install.sh`;
+const install = released ? [`curl -sSfLO ${script}`, "sh install.sh --release"] : [`curl -sSfL ${script} | sh`];
+// The README leaves the client folder's placeholder unquoted. A shell would read it as a redirection.
+const start = released
+  ? [
+      "lyracore init my-realm && cd my-realm",
+      "lyracore start",
+      'lyracore import --client-data "<client Data folder>"',
+      "lyracore account create admin",
+    ]
+  : ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
 const description =
   "A World of Warcraft 1.12.1 server written in Rust on SpacetimeDB.";
 ---
@@ -39,10 +54,6 @@ const description =
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="mark-line" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#7c3aed"></stop>
-          <stop offset="100%" stop-color="#0d9488"></stop>
-        </linearGradient>
         <linearGradient id="lyra-line" gradientUnits="userSpaceOnUse" x1="560" y1="60" x2="120" y2="640">
           <stop offset="0%" stop-color="#7c3aed"></stop>
           <stop offset="100%" stop-color="#0d9488"></stop>
@@ -50,33 +61,9 @@ const description =
       </defs>
     </svg>
 
-    <header class="wrap top">
-      <a class="brand" href="/">
-        <svg viewBox="110 56 340 370" aria-hidden="true">
-          <g stroke="url(#mark-line)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path d="M 298 92 L 363 135 L 292 188 Z"></path>
-            <path d="M 292 188 L 198 220 L 151 404 L 238 376 Z"></path>
-          </g>
-          <circle cx="292" cy="188" r="12" fill="#06b6d4"></circle>
-          <circle cx="198" cy="220" r="11" fill="#8b5cf6"></circle>
-          <circle cx="151" cy="404" r="12" fill="#14b8a6"></circle>
-          <circle cx="238" cy="376" r="13" fill="#06b6d4"></circle>
-          <circle cx="370" cy="118" r="52" fill="#1c1440" stroke="#8b5cf6" stroke-width="5"></circle>
-          <path
-            d="M 370 84 C 374 106 382 114 404 118 C 382 122 374 130 370 152 C 366 130 358 122 336 118 C 358 114 366 106 370 84 Z"
-            fill="#f5f3ff"></path>
-        </svg>
-        LyraCore
-      </a>
-      <nav aria-label="Site">
-        <a href="#packages">Packages</a>
-        <a href={quickstart}>Quickstart</a>
-        <a href={discord}>Discord</a>
-        <a href={repo}>GitHub</a>
-      </nav>
-    </header>
+    <SiteHeader />
 
-    <main>
+    <main id="main">
       <div class="hero">
         <!-- Lyra, small, at the right end of the headline. -->
         <svg class="lyra" viewBox="115 40 510 670" aria-hidden="true">
@@ -144,21 +131,19 @@ const description =
           <ol>
             <li>
               <h3>Install</h3>
-              <button class="copy main" type="button" aria-label="Copy install command" data-copy={install}>Copy</button>
-              <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
+              <button class="copy-button main" type="button" aria-label="Copy install commands" data-copy={install.join("\n")}>Copy</button>
+              <Commands lines={install} />
             </li>
             <li>
               <h3>Start a realm</h3>
-              <button class="copy" type="button" aria-label="Copy start commands" data-copy={start.join("\n")}>Copy</button>
-              <pre><span class="c">cd</span> LyraCore
-<span class="c">lyracore</span> doctor
-<span class="c">lyracore</span> dev up
-<span class="c">lyracore</span> account create admin</pre>
+              <button class="copy-button" type="button" aria-label="Copy start commands" data-copy={start.join("\n")}>Copy</button>
+              <Commands lines={start} />
             </li>
           </ol>
           <p class="sr" role="status" id="copy-status"></p>
           <div class="start-note">
             <a href={quickstart}>Full quickstart</a>
+            {released && <a href="/docs/quickstart-source/">Build from source</a>}
           </div>
         </div>
       </section>
@@ -258,46 +243,10 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
       </section>
     </main>
 
-    <footer class="wrap foot ruled">
-      <nav aria-label="Links">
-        <a href={quickstart}>Quickstart</a>
-        <a href={discord}>Discord</a>
-        <a href={repo}>GitHub</a>
-      </nav>
-      <div>
-        <p>
-          LyraCore is an independent implementation built on knowledge and data from{" "}
-          <a href="https://wowdev.wiki">wowdev.wiki</a>, <a href="https://github.com/vmangos/core">vMaNGOS</a>,{" "}
-          <a href="https://github.com/cmangos">cMaNGOS</a> and <a href="https://github.com/mangoszero">mangoszero</a>.
-        </p>
-        <p>
-          Licensed under MIT or Apache 2.0. World of Warcraft is a trademark of Blizzard Entertainment. Blizzard is not
-          affiliated with LyraCore.
-        </p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <script>
-      for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
-        button.addEventListener("click", async () => {
-          const status = document.querySelector("#copy-status");
-          let said = "Copied";
-          try {
-            await navigator.clipboard.writeText(button.dataset.copy ?? "");
-          } catch {
-            // The browser refused the clipboard: select the command so the visitor can copy it.
-            const command = button.parentElement?.querySelector("pre");
-            if (command) getSelection()?.selectAllChildren(command);
-            said = "Selected";
-          }
-          button.textContent = said;
-          if (status) status.textContent = said;
-          setTimeout(() => {
-            button.textContent = "Copy";
-            if (status) status.textContent = "";
-          }, 1600);
-        });
-      }
+      import "../scripts/copy-buttons";
 
       // A recording plays while it is on screen and has a button to stop it. When the browser
       // refuses to start it (a phone saving power), it gets the browser's own controls instead.
