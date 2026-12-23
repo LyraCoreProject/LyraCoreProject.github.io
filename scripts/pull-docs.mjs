@@ -16,7 +16,8 @@ const REPO = "LyraCoreProject/LyraCore";
 const outDir = path.resolve("src/content/docs/docs");
 
 // Source path in LyraCore, the page's address under /docs/, and a title when the page's own
-// heading is not the word a reader looks for.
+// heading is not the word a reader looks for. An `optional` page may be missing at a ref: the site then
+// goes without it. Any other missing page fails the build.
 export const pages = [
   { src: "docs/quickstart.md", slug: "quickstart" },
   { src: "docs/quickstart-release.md", slug: "quickstart-release" },
@@ -31,9 +32,9 @@ export const pages = [
   { src: "docs/importing-the-world.md", slug: "importing-the-world" },
   { src: "docs/lan-play.md", slug: "lan-play" },
   { src: "docs/local-realm.md", slug: "local-realm" },
+  // On release/0.1 and not yet on main. Once it is on main too, `optional` can go.
+  { src: "docs/commands.md", slug: "commands", title: "Chat commands", optional: true },
 ];
-
-const bySource = new Map(pages.map((page) => [page.src, page]));
 
 /** `releases` is the list pull-releases.mjs wrote: null when no source had one. */
 export function docsRef(releases, env = process.env) {
@@ -43,14 +44,23 @@ export function docsRef(releases, env = process.env) {
 }
 
 async function fromGitHub(ref, fetch) {
-  return Promise.all(pages.map(async ({ src }) => {
+  return Promise.all(pages.map(async ({ src, optional }) => {
     const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${src}`);
+    if (optional && response.status === 404) return null;
     if (!response.ok) throw new Error(`${src} at ${ref}: HTTP ${response.status}`);
     return response.text();
   }));
 }
 
-/** Every page from one ref. A release's tag that lacks a page gives way to main for all of them. */
+async function fromDisk(dir) {
+  return Promise.all(pages.map(({ src, optional }) =>
+    readFile(path.join(dir, src), "utf8").catch((error) => {
+      if (optional && error.code === "ENOENT") return null;
+      throw error;
+    })));
+}
+
+/** Every page from one ref, with null for an optional page that it lacks. A release's tag that lacks a page gives way to main for all of them. */
 export async function loadPages(ref, { fallback = false, fetch = globalThis.fetch, warn = console.warn } = {}) {
   try {
     return { ref, texts: await fromGitHub(ref, fetch) };
@@ -61,14 +71,14 @@ export async function loadPages(ref, { fallback = false, fetch = globalThis.fetc
   }
 }
 
-// A link to another published page stays on the site. Any other relative link goes to GitHub, at the
+// A link to another page of this build stays on the site. Any other relative link goes to GitHub, at the
 // ref the page came from, so that both describe the same version.
-function rewriteLink(target, src, ref) {
+function rewriteLink(target, src, ref, published) {
   if (/^([a-z]+:|#|\/)/i.test(target)) return target;
   const [file, fragment] = target.split("#");
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(src), file));
   const hash = fragment ? `#${fragment}` : "";
-  const page = bySource.get(resolved);
+  const page = published.find((page) => page.src === resolved);
   if (page) return `/docs/${page.slug}/${hash}`;
   const kind = /\.[a-z0-9]+$/i.test(resolved) ? "blob" : "tree";
   return `https://github.com/${REPO}/${kind}/${ref}/${resolved}${hash}`;
@@ -88,7 +98,7 @@ function describe(lines) {
   return paragraph.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? "";
 }
 
-export function convert(markdown, page, ref) {
+export function convert(markdown, page, ref, published = pages) {
   const lines = markdown.split("\n");
   const headingAt = lines.findIndex((line) => line.startsWith("# "));
   if (headingAt === -1) throw new Error(`${page.src} has no top-level heading`);
@@ -99,7 +109,7 @@ export function convert(markdown, page, ref) {
   const body = lines.map((line) => {
     if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
     if (fenced) return line;
-    return line.replace(/\]\(([^)\s]+)\)/g, (_, target) => `](${rewriteLink(target, page.src, ref)})`);
+    return line.replace(/\]\(([^)\s]+)\)/g, (_, target) => `](${rewriteLink(target, page.src, ref, published)})`);
   });
 
   const description = describe(lines);
@@ -127,10 +137,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const localDir = process.env.LYRACORE_DOCS_DIR;
   const wanted = docsRef(localDir ? null : await releaseList());
   const { ref, texts } = localDir
-    ? { ref: wanted, texts: await Promise.all(pages.map(({ src }) => readFile(path.join(localDir, src), "utf8"))) }
+    ? { ref: wanted, texts: await fromDisk(localDir) }
     : await loadPages(wanted, { fallback: !process.env.LYRACORE_DOCS_REF, warn: (message) => console.warn(prefix + message) });
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
-  await Promise.all(pages.map((page, at) => writeFile(path.join(outDir, `${page.slug}.md`), convert(texts[at], page, ref))));
-  console.log(`docs: ${pages.length} pages from ${localDir ?? `${REPO}@${ref}`}`);
+  const published = pages.filter((_, at) => texts[at] !== null);
+  await Promise.all(pages.map((page, at) =>
+    texts[at] !== null && writeFile(path.join(outDir, `${page.slug}.md`), convert(texts[at], page, ref, published))));
+  console.log(`docs: ${published.length} pages from ${localDir ?? `${REPO}@${ref}`}`);
 }

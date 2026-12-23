@@ -1,5 +1,9 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+
+// scripts/pull-docs.mjs leaves this page out when the docs it pulled do not have it.
+const hasCommands = existsSync(new URL("./src/content/docs/docs/commands.md", import.meta.url));
 
 export default defineConfig({
   site: "https://lyracoreproject.github.io",
@@ -60,6 +64,7 @@ export default defineConfig({
             { label: "Importing the world", slug: "docs/importing-the-world" },
             { label: "Playing from another machine", slug: "docs/lan-play" },
             { label: "Running a local Realm", slug: "docs/local-realm" },
+            ...(hasCommands ? [{ label: "Chat commands", slug: "docs/commands" }] : []),
           ],
         },
       ],
