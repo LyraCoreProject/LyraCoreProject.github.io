@@ -1,0 +1,66 @@
+---
+import Install from "../../components/Install.astro";
+import ReleaseMeta from "../../components/ReleaseMeta.astro";
+import Page from "../../layouts/Page.astro";
+import source from "../../content/releases.json";
+import { getPosts, getReleases, postHref, releaseHref } from "../../lib/content";
+import { repo } from "../../lib/site";
+
+const { lead, others } = await getReleases();
+const posts = await getPosts();
+const postsFor = (tag: string) => posts.filter((post) => post.data.release === tag);
+const leadPosts = lead ? postsFor(lead.data.tag) : [];
+---
+
+<Page title="Releases" description="Every LyraCore release, with its notes and downloads." code={lead !== undefined}>
+  <h1>Releases</h1>
+
+  {lead && (
+    <article class="split ruled">
+      <div>
+        <h2><a href={releaseHref(lead)}>{lead.data.name}</a></h2>
+        <ReleaseMeta release={lead} />
+      </div>
+      <div>
+        {leadPosts.map((post) => (
+          <a class="story" href={postHref(post)}><span>From the blog</span> <b>{post.data.title}</b> <span>{post.data.summary}</span></a>
+        ))}
+        {lead.data.opening && <div class="prose" set:html={lead.data.opening} />}
+        {!lead.data.whole && <p class="more"><a href={releaseHref(lead)}>All release notes</a></p>}
+        <Install release={lead} />
+      </div>
+    </article>
+  )}
+
+  {others.length > 0 && (
+    <section class="split ruled" aria-labelledby="others">
+      <h2 id="others">Other releases</h2>
+      <ol class="rows">
+        {others.map((release) => (
+          <li>
+            <h3><a href={releaseHref(release)}>{release.data.name}</a></h3>
+            <ReleaseMeta release={release} />
+            {postsFor(release.data.tag).map((post) => <p>From the blog: <a href={postHref(post)}>{post.data.title}</a></p>)}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {!lead && (
+    <div class="empty ruled">
+      {source.releases ? (
+        <>
+          <p>No releases yet.</p>
+          <p>Until the first one, LyraCore runs from its source.</p>
+          <p class="more"><a href="/docs/quickstart-source/">Build from source</a></p>
+        </>
+      ) : (
+        <>
+          <p>Couldn't load the releases.</p>
+          <p class="more"><a href={`${repo}/releases`}>Releases on GitHub</a></p>
+        </>
+      )}
+    </div>
+  )}
+</Page>

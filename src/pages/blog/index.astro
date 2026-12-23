@@ -1,0 +1,28 @@
+---
+import Page from "../../layouts/Page.astro";
+import { getPosts, postHref } from "../../lib/content";
+import { formatDate } from "../../lib/site";
+
+const posts = await getPosts();
+---
+
+<Page title="Blog" description="Posts about LyraCore and its releases.">
+  <div class="title-row">
+    <h1>Blog</h1>
+    <a href="/blog/rss.xml">RSS feed</a>
+  </div>
+  {posts.map((post) => (
+    <article class="split ruled post-row">
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.draft && <span class="badge">Draft</span>}
+      </p>
+      <div>
+        <h2><a href={postHref(post)}>{post.data.title}</a></h2>
+        <p>{post.data.summary}</p>
+        <p class="aside">{post.data.author}</p>
+      </div>
+    </article>
+  ))}
+  {posts.length === 0 && <div class="empty ruled"><p>No posts yet.</p></div>}
+</Page>

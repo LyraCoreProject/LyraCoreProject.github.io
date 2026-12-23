@@ -1,0 +1,39 @@
+---
+// The docs' version of the site's top bar: the same name, links and icons in the same order, with
+// search between them and the theme choice after. On a phone the icons and the theme choice are in
+// the menu, because the row is full.
+import Search from "virtual:starlight/components/Search";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import Brand from "./Brand.astro";
+import IconLinks from "./IconLinks.astro";
+import SectionLinks from "./SectionLinks.astro";
+---
+
+<div class="bar">
+  <Brand />
+  <nav class="print:hidden" aria-label="Site"><SectionLinks /></nav>
+  <div class="search print:hidden"><Search /></div>
+  <div class="extra print:hidden"><IconLinks /><ThemeSelect /></div>
+</div>
+
+<style>
+  .bar { display: flex; align-items: center; height: 100%; }
+  nav { display: flex; }
+  .search { display: flex; margin-left: auto; }
+  .search :global(button[data-open-modal]) { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .extra { display: none; }
+  @media (max-width: 49.99rem) {
+    .bar { --link-pad: 8px; }
+    nav { margin-left: 4px; }
+  }
+  @media (max-width: 29.99rem) {
+    .bar :global(.brand span) { display: none; }
+  }
+  @media (min-width: 50rem) {
+    nav { margin-left: 18px; }
+    .search { flex: 0 1 22rem; min-width: 0; padding: 0 8px 0 20px; }
+    .search :global(button[data-open-modal]) { width: 100%; height: 40px; justify-content: flex-start; padding: 0 8px 0 12px; }
+    .extra { display: flex; align-items: center; }
+    .extra :global(starlight-theme-select) { margin-left: 8px; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { render } from "astro:content";
+import Install from "../../components/Install.astro";
+import ReleaseMeta from "../../components/ReleaseMeta.astro";
+import Page from "../../layouts/Page.astro";
+import { getPosts, getReleases, postHref, type Release } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const { lead, others } = await getReleases();
+  return [lead, ...others].filter((release) => release !== undefined).map((release) => ({ params: { id: release.id }, props: { release } }));
+}
+
+interface Props { release: Release }
+const { release } = Astro.props;
+const { name, tag, url, notes } = release.data;
+const { Content } = await render(release);
+const posts = (await getPosts()).filter((post) => post.data.release === tag);
+---
+
+<Page title={name} description={`Release notes and downloads for ${name}.`} type="article" code>
+  <article class="split">
+    <div>
+      <h1 class="name">{name}</h1>
+      <ReleaseMeta release={release} />
+      <p class="aside"><a href={url}>{tag} on GitHub</a></p>
+    </div>
+    <div>
+      {posts.map((post) => (
+        <a class="story" href={postHref(post)}><span>From the blog</span> <b>{post.data.title}</b> <span>{post.data.summary}</span></a>
+      ))}
+      <Install release={release} />
+      <div class="prose notes">{notes.trim() ? <Content /> : <p class="aside">This release has no notes.</p>}</div>
+    </div>
+  </article>
+</Page>

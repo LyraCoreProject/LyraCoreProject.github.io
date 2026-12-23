@@ -1,0 +1,13 @@
+---
+// The facts beside a release: when it came out, and whether it is a pre-release.
+import { formatDate } from "../lib/site";
+import type { Release } from "../lib/content";
+
+interface Props { release: Release }
+const { date, prerelease } = Astro.props.release.data;
+---
+
+<p class="meta">
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  {prerelease && <span class="badge">Pre-release</span>}
+</p>

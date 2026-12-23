@@ -1,0 +1,22 @@
+---
+import { discord, repo, sections } from "../lib/site";
+---
+
+<footer class="wrap foot ruled">
+  <nav aria-label="Links">
+    {sections.map(({ label, href }) => <a href={href}>{label}</a>)}
+    <a href={discord}>Discord</a>
+    <a href={repo}>GitHub</a>
+  </nav>
+  <div>
+    <p>
+      LyraCore is an independent implementation built on knowledge and data from{" "}
+      <a href="https://wowdev.wiki">wowdev.wiki</a>, <a href="https://github.com/vmangos/core">vMaNGOS</a>,{" "}
+      <a href="https://github.com/cmangos">cMaNGOS</a> and <a href="https://github.com/mangoszero">mangoszero</a>.
+    </p>
+    <p>
+      Licensed under MIT or Apache 2.0. World of Warcraft is a trademark of Blizzard Entertainment. Blizzard is not
+      affiliated with LyraCore.
+    </p>
+  </div>
+</footer>

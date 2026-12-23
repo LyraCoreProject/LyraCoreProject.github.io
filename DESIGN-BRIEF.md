@@ -51,8 +51,15 @@ Packages added with one command (yes, it shows "content without core edits").
   2026-12-09: neither is a reason to choose LyraCore.
 - **Footer.** Credits (vmangos, cmangos, mangoszero, wowdev.wiki) and licence.
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
-  `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. News. Comparison
-  with other cores. A warning box.
+  `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. Comparison with other
+  cores. A warning box. News stays off the landing page; since 2026-12-23 it has the Blog and
+  Releases sections.
+- **Top bar.** Decided on 2026-12-23: Docs, Blog and Releases as words beside the name, then Discord
+  and GitHub as their own marks at the far end. It is the same on every page. The docs add search
+  and the theme choice.
+- **Blog and Releases.** A release page holds the facts: the notes, the install commands and the
+  files. The blog post about it is the personal account, and each links to the other. The newest full
+  release leads; a pre-release leads only until there is one.
 
 ## What loses
 
@@ -73,7 +80,7 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 - **Rejected:** spacetimedb.com's look and its ten screens of selling (LyraCore is not a SpacetimeDB
   side project, and not a pitch). sqlite.org's bare list (too cold for a project whose bet is that
   starting feels easy).
-- **Voice.** Impersonal. No "we" anywhere on the page.
+- **Voice.** Impersonal. No "we" anywhere on the page. A blog post speaks as its author.
 - **Voice on the page.** The tagline, then: "A World of Warcraft 1.12.1 server you can change while it
   runs." *(proposed wording)*
 
@@ -151,7 +158,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 - *Proposed:* the sentence "not yet secure enough for a public realm" stays in the quickstart, at
   the step where someone goes from local to public. Off the landing page as decided.
-- *Proposed:* dark mode absent from the landing page and left possible for the docs.
+- *Proposed:* dark mode absent from the landing page. The docs have it, and the Blog and Releases
+  pages follow the reader's choice there.
 - *Proposed:* the one-sentence description under the tagline.
 - The reload section uses a recording made on 2026-12-09: three saves in a sword fight, beside
   the real source line and watch output of that take, at the times they have in the recording.
