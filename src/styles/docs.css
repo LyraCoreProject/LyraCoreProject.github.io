@@ -9,6 +9,9 @@
   --sl-content-width: 46rem;
 }
 
+/* macOS draws text heavier than it was designed. The same rule is in site.css. */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
 /* The names that the top bar's own components use for these colours. */
 :root {
   --ink: var(--sl-color-white);

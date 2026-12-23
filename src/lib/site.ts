@@ -1,5 +1,5 @@
 export const repo = "https://github.com/LyraCoreProject/LyraCore";
-export const discord = "https://discord.gg/wxWHS3Tbj";
+export const discord = "https://discord.gg/Gakp3XF3D4";
 export const quickstart = "/docs/quickstart/";
 
 /** The top bar and the footer, in order. The documentation opens on its quickstart. */
