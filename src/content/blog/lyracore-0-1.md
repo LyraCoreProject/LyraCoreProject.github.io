@@ -44,4 +44,4 @@ support yet. An alpha cannot be upgraded, so each new one means a new Realm and 
 [What comes after 0.1, and what you want people to try and report.]
 
 Follow [Run the Official Release](/docs/quickstart-release/), and bring what you find to
-[Discord](https://discord.gg/wxWHS3Tbj).
+Discord, linked at the top of every page.

@@ -11,7 +11,7 @@ what the page says or how it looks.
 npm install
 npm run dev      # local preview with reload
 npm run build    # static files in dist/
-npm test         # the release data and its fallbacks
+npm test         # the release data, the docs source and their fallbacks
 ```
 
 A push to `main` deploys through `.github/workflows/deploy.yml`. The repository's Pages source must
@@ -19,7 +19,14 @@ be set to GitHub Actions.
 
 ## Documentation
 
-The pages under `/docs/` are written in LyraCore. `scripts/pull-docs.mjs` copies them at build time.
+The pages under `/docs/` are written in LyraCore. `scripts/pull-docs.mjs` copies them at build time,
+from the tag of the newest full release, or of the newest pre-release until there is a full one.
+Before the first release, and when no list of releases can be read, they come from `main`.
+[ADR 0004](docs/adr/0004-docs-follow-the-release.md) says why. To see the pages of a branch:
+
+```bash
+LYRACORE_DOCS_REF=release/0.1 npm run dev
+```
 
 ## Blog
 
@@ -50,5 +57,7 @@ LYRACORE_RELEASES_FILE=test/fixtures/releases.json npm run dev
 
 ## Rules
 
-The commands on the page must match the LyraCore README. This repo never contains or links game
+The commands on the landing page must match the LyraCore README. `src/pages/index.astro` holds two
+sets: the README's at the newest release, with that release's tag filled in, and the one on `main`
+for as long as there is no release. The Discord invite is in `src/lib/site.ts` and nowhere else. This repo never contains or links game
 data; screenshots of the client are fine.
