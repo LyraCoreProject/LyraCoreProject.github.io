@@ -1,15 +1,18 @@
 // Pulls the published docs pages from the LyraCore repository into src/content/docs/docs/.
 // The pages are written in LyraCore; this site holds no copy of them.
 //
+// They come from the tag of the release that leads the Releases page, so they describe what a
+// reader can install. Until there is a release they come from main. Run pull-releases.mjs first.
+//
 //   LYRACORE_DOCS_DIR  a local LyraCore checkout to read from, for previewing unmerged docs
-//   LYRACORE_DOCS_REF  the branch, tag or commit to fetch from GitHub (default: main)
+//   LYRACORE_DOCS_REF  the branch, tag or commit to fetch from GitHub instead of the release's tag
 
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { order } from "../src/lib/release-notes.ts";
 
 const REPO = "LyraCoreProject/LyraCore";
-const ref = process.env.LYRACORE_DOCS_REF || "main";
-const localDir = process.env.LYRACORE_DOCS_DIR;
 const outDir = path.resolve("src/content/docs/docs");
 
 // Source path in LyraCore, the page's address under /docs/, and a title when the page's own
@@ -32,15 +35,35 @@ export const pages = [
 
 const bySource = new Map(pages.map((page) => [page.src, page]));
 
-async function read(src) {
-  if (localDir) return readFile(path.join(localDir, src), "utf8");
-  const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${src}`);
-  if (!response.ok) throw new Error(`${src} at ${ref}: HTTP ${response.status}`);
-  return response.text();
+/** `releases` is the list pull-releases.mjs wrote: null when no source had one. */
+export function docsRef(releases, env = process.env) {
+  if (env.LYRACORE_DOCS_REF) return env.LYRACORE_DOCS_REF;
+  const { lead } = order((releases ?? []).map(({ tag, date, prerelease }) => ({ tag, date: new Date(date), prerelease })));
+  return lead?.tag ?? "main";
 }
 
-// A link to another published page stays on the site. Any other relative link goes to GitHub.
-function rewriteLink(target, src) {
+async function fromGitHub(ref, fetch) {
+  return Promise.all(pages.map(async ({ src }) => {
+    const response = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${src}`);
+    if (!response.ok) throw new Error(`${src} at ${ref}: HTTP ${response.status}`);
+    return response.text();
+  }));
+}
+
+/** Every page from one ref. A release's tag that lacks a page gives way to main for all of them. */
+export async function loadPages(ref, { fallback = false, fetch = globalThis.fetch, warn = console.warn } = {}) {
+  try {
+    return { ref, texts: await fromGitHub(ref, fetch) };
+  } catch (error) {
+    if (!fallback || ref === "main") throw error;
+    warn(`The docs at ${ref} could not be read (${error.message}). Using main.`);
+    return { ref: "main", texts: await fromGitHub("main", fetch) };
+  }
+}
+
+// A link to another published page stays on the site. Any other relative link goes to GitHub, at the
+// ref the page came from, so that both describe the same version.
+function rewriteLink(target, src, ref) {
   if (/^([a-z]+:|#|\/)/i.test(target)) return target;
   const [file, fragment] = target.split("#");
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(src), file));
@@ -65,7 +88,7 @@ function describe(lines) {
   return paragraph.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? "";
 }
 
-function convert(markdown, page) {
+export function convert(markdown, page, ref) {
   const lines = markdown.split("\n");
   const headingAt = lines.findIndex((line) => line.startsWith("# "));
   if (headingAt === -1) throw new Error(`${page.src} has no top-level heading`);
@@ -76,7 +99,7 @@ function convert(markdown, page) {
   const body = lines.map((line) => {
     if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
     if (fenced) return line;
-    return line.replace(/\]\(([^)\s]+)\)/g, (_, target) => `](${rewriteLink(target, page.src)})`);
+    return line.replace(/\]\(([^)\s]+)\)/g, (_, target) => `](${rewriteLink(target, page.src, ref)})`);
   });
 
   const description = describe(lines);
@@ -84,15 +107,30 @@ function convert(markdown, page) {
     "---",
     `title: ${JSON.stringify(title)}`,
     ...(description ? [`description: ${JSON.stringify(description)}`] : []),
+    // A tag cannot be edited, so an edit always starts from main.
     `editUrl: https://github.com/${REPO}/edit/main/${page.src}`,
     "---",
   ];
   return [...frontmatter, ...body].join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
-await rm(outDir, { recursive: true, force: true });
-await mkdir(outDir, { recursive: true });
-for (const page of pages) {
-  await writeFile(path.join(outDir, `${page.slug}.md`), convert(await read(page.src), page));
+async function releaseList() {
+  try {
+    return JSON.parse(await readFile("src/content/releases.json", "utf8")).releases;
+  } catch {
+    return null;
+  }
 }
-console.log(`docs: ${pages.length} pages from ${localDir ?? `${REPO}@${ref}`}`);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const prefix = process.env.GITHUB_ACTIONS ? "::warning title=Docs::" : "docs: ";
+  const localDir = process.env.LYRACORE_DOCS_DIR;
+  const wanted = docsRef(localDir ? null : await releaseList());
+  const { ref, texts } = localDir
+    ? { ref: wanted, texts: await Promise.all(pages.map(({ src }) => readFile(path.join(localDir, src), "utf8"))) }
+    : await loadPages(wanted, { fallback: !process.env.LYRACORE_DOCS_REF, warn: (message) => console.warn(prefix + message) });
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+  await Promise.all(pages.map((page, at) => writeFile(path.join(outDir, `${page.slug}.md`), convert(texts[at], page, ref))));
+  console.log(`docs: ${pages.length} pages from ${localDir ?? `${REPO}@${ref}`}`);
+}

@@ -1,0 +1,60 @@
+---
+// The frame of the Blog and Releases pages: the landing page's header and footer, and the docs'
+// choice of light or dark.
+import "../styles/site.css";
+import "../styles/pages.css";
+import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  type?: "website" | "article";
+  /** The first screen has a code block, so its font is fetched early too. */
+  code?: boolean;
+}
+
+const { title, description, type = "website", code = false } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | LyraCore</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={address} />
+    <meta property="og:site_name" content="LyraCore" />
+    <link rel="canonical" href={address} />
+    <meta name="theme-color" content="#efeafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1440" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="LyraCore blog" href="/blog/rss.xml" />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    {code && <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />}
+    <script is:inline>
+      // The theme chosen in the docs, or the system's. It runs before the first paint.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("starlight-theme"); } catch {}
+        const dark = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => (document.documentElement.dataset.theme = theme || (dark.matches ? "dark" : "light"));
+        apply();
+        dark.addEventListener("change", apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main" class="wrap page"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

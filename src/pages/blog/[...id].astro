@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import PostContents from "../../components/PostContents.astro";
+import PostMark from "../../components/PostMark.astro";
+import PostRow from "../../components/PostRow.astro";
+import Page from "../../layouts/Page.astro";
+import { getPosts, getReleases, minutes, releaseHref, type Post } from "../../lib/content";
+import { formatDate } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    // The posts before this one. The oldest posts start again from the newest.
+    props: { post, more: [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 3) },
+  }));
+}
+
+interface Props { post: Post; more: Post[] }
+const { post, more } = Astro.props;
+const { title, date, author, summary, release: tag, draft } = post.data;
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
+
+// A post can be written before its release is out. The link appears once it is.
+const { lead, others } = await getReleases();
+const release = tag && [lead, ...others].find((entry) => entry?.data.tag === tag);
+---
+
+<Page title={title} description={summary} type="article">
+  <article class="post">
+    <header>
+      <PostMark post={post} />
+      <h1 class:list={{ long: title.length > 60 }}>{title}</h1>
+      <p class="lede">{summary}</p>
+      <p class="post-facts">
+        <span>{author}</span>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span>{minutes(post)} min read</span>
+        {draft && <span class="badge">Draft</span>}
+        {release && <a href={releaseHref(release)}>{release.data.name}: notes and downloads</a>}
+      </p>
+    </header>
+    {sections.length > 1 && <aside><PostContents headings={sections} /></aside>}
+    <div class="prose"><Content /></div>
+    {more.length > 0 && (
+      <section aria-labelledby="more">
+        <h2 id="more">Keep reading</h2>
+        <ol class="post-list">{more.map((other) => <PostRow post={other} heading="h3" />)}</ol>
+      </section>
+    )}
+  </article>
+</Page>

@@ -41,7 +41,8 @@ Packages added with one command (yes, it shows "content without core edits").
   reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
 - **Second screen.** "Try the alpha": the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
-  quickstart. The realmlist step and the requirements live in the quickstart.
+  quickstart. From the first release on, the commands are the README's for the Official Release at
+  that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
 - **The proud part.** Live reload. It carries the argument, so its recording is the first picture
   a visitor sees.
 - **Below, in order.** Live reload in two sentences, with `lyracore dev watch`. The World Editor,
@@ -51,8 +52,25 @@ Packages added with one command (yes, it shows "content without core edits").
   2026-12-09: neither is a reason to choose LyraCore.
 - **Footer.** Credits (vmangos, cmangos, mangoszero, wowdev.wiki) and licence.
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
-  `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. News. Comparison
-  with other cores. A warning box.
+  `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. Comparison with other
+  cores. A warning box. News stays off the landing page; since 2026-12-23 it has the Blog and
+  Releases sections.
+- **Top bar.** Decided on 2026-12-23: Docs, Blog and Releases as words beside the name, then Discord
+  and GitHub as their own marks at the far end. It is the same on every page. The docs add search
+  and the theme choice.
+- **Blog and Releases.** A release page holds the facts: the notes, the install commands and the
+  files. The blog post about it is the personal account, and each links to the other. The newest full
+  release leads; a pre-release leads only until there is one.
+
+- **Blog.** Decided on 2026-12-23 from prototypes. The list is for scanning: a tile, a title, the date and
+  the reading time, with only the newest post's summary. The page's name stays beside the list, with a
+  preview of the post under the pointer. A post has its sections beside it, on a line that fills as
+  they are read. The tile's mark comes from the post ("0.1", "11s", "×10"), so there is no
+  illustration. Tiles may use all of the icon's colours; elsewhere violet still marks the one action.
+  The preview changes at once, without a fade.
+  - Turned down: posts as a constellation (too much of one idea), a large cover for every post (loud
+    all the way down), a permanent reading pane, a before and after for every post (an essay has
+    none), the newest release as a poster (it stays above newer posts), one long feed.
 
 ## What loses
 
@@ -73,7 +91,7 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 - **Rejected:** spacetimedb.com's look and its ten screens of selling (LyraCore is not a SpacetimeDB
   side project, and not a pitch). sqlite.org's bare list (too cold for a project whose bet is that
   starting feels easy).
-- **Voice.** Impersonal. No "we" anywhere on the page.
+- **Voice.** Impersonal. No "we" anywhere on the page. A blog post speaks as its author.
 - **Voice on the page.** The tagline, then: "A World of Warcraft 1.12.1 server you can change while it
   runs." *(proposed wording)*
 
@@ -151,7 +169,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 - *Proposed:* the sentence "not yet secure enough for a public realm" stays in the quickstart, at
   the step where someone goes from local to public. Off the landing page as decided.
-- *Proposed:* dark mode absent from the landing page and left possible for the docs.
+- *Proposed:* dark mode absent from the landing page. The docs have it, and the Blog and Releases
+  pages follow the reader's choice there.
 - *Proposed:* the one-sentence description under the tagline.
 - The reload section uses a recording made on 2026-12-09: three saves in a sword fight, beside
   the real source line and watch output of that take, at the times they have in the recording.

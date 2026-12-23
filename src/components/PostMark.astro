@@ -1,0 +1,31 @@
+---
+// A post's tile: up to four characters from what the post is about, on one of the icon's colours.
+import type { Post } from "../lib/content";
+
+interface Props { post: Post; large?: boolean }
+const { post, large = false } = Astro.props;
+---
+
+<span class:list={["mark", post.data.color, { large }]} aria-hidden="true">{post.data.mark}</span>
+
+<style>
+  .mark {
+    --size: 56px;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: calc(var(--size) * 0.18);
+    background: var(--tile);
+    color: var(--tile-ink);
+    font-size: calc(var(--size) * 0.38);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  @media (min-width: 621px) {
+    .large { --size: 132px; }
+  }
+</style>
