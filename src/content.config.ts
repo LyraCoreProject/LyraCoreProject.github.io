@@ -28,11 +28,17 @@ export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
   blog: defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
       title: z.string(),
       date: z.coerce.date(),
       author: z.string(),
       summary: z.string(),
+      /** The post's tile: up to four characters from what it is about, such as "0.1" or "11s". */
+      mark: z.string().min(1).max(4),
+      color: z.enum(["violet", "mint", "lilac", "paper", "night"]).default("violet"),
+      /** Shown beside the list in place of the mark: a real capture, a few lines of code, or both. */
+      picture: image().optional(),
+      code: z.string().optional(),
       /** The tag of the release this post accompanies, such as v0.1.0. */
       release: z.string().optional(),
       /** A draft is shown by `npm run dev` and left out of the built site. */

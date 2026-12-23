@@ -1,0 +1,31 @@
+---
+// What the list previews of a post: its picture, its code, both, or its mark set large.
+import { Image } from "astro:assets";
+import type { Post } from "../lib/content";
+
+interface Props { post: Post }
+const { mark, color, code, picture } = Astro.props.post.data;
+---
+
+<div class:list={["cover", code || picture ? "night" : color]}>
+  {code && <pre class:list={{ line: picture }}>{code.trimEnd()}</pre>}
+  {picture && <Image src={picture} alt="" widths={[330, 660]} sizes="330px" />}
+  {!code && !picture && <span style={`--characters: ${mark.length}`}>{mark}</span>}
+</div>
+
+<style>
+  .cover {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    width: 100%;
+    height: 100%;
+    background: var(--tile);
+    color: var(--tile-ink);
+  }
+  pre { margin: auto; padding: 16px; max-width: 100%; overflow: hidden; font-size: 0.875rem; line-height: 1.6; }
+  .line { flex: none; margin: 0; padding: 12px 16px; }
+  .cover :global(img) { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+  /* As wide as the cover allows, and no taller than it. */
+  span { margin: auto; font-size: min(calc(140cqw / var(--characters)), 46cqw); font-weight: 700; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+</style>
