@@ -38,6 +38,10 @@ title: LyraCore 0.1
 date: 2026-12-23
 author: Author name
 summary: One sentence, for the list, the feed and link previews.
+mark: "0.1"       # its tile in the list: up to four characters from what the post is about
+color: violet     # optional: violet, mint, lilac, paper or night
+picture: ./a.png  # optional: a real capture, shown beside the list in place of the mark
+code: rolled *= 10;   # optional: a few lines of code, shown the same way or above the picture
 release: v0.1.0   # optional: the tag of the release this post is about
 draft: true       # shown by `npm run dev`, left out of the built site
 ---

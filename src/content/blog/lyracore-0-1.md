@@ -9,6 +9,7 @@ title: LyraCore 0.1
 date: 2026-12-23
 author: Author name
 summary: The first LyraCore you can run without a compiler or a database of your own.
+mark: "0.1"
 release: v0.1.0
 draft: true
 ---

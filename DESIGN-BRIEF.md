@@ -62,6 +62,16 @@ Packages added with one command (yes, it shows "content without core edits").
   files. The blog post about it is the personal account, and each links to the other. The newest full
   release leads; a pre-release leads only until there is one.
 
+- **Blog.** Decided on 2026-12-23 from prototypes. The list is for scanning: a tile, a title, the date and
+  the reading time, with only the newest post's summary. The page's name stays beside the list, with a
+  preview of the post under the pointer. A post has its sections beside it, on a line that fills as
+  they are read. The tile's mark comes from the post ("0.1", "11s", "×10"), so there is no
+  illustration. Tiles may use all of the icon's colours; elsewhere violet still marks the one action.
+  The preview changes at once, without a fade.
+  - Turned down: posts as a constellation (too much of one idea), a large cover for every post (loud
+    all the way down), a permanent reading pane, a before and after for every post (an essay has
+    none), the newest release as a poster (it stays above newer posts), one long feed.
+
 ## What loses
 
 | Collision | Decision |

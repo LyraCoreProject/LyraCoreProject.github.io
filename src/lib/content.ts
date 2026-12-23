@@ -17,5 +17,8 @@ export async function getReleases() {
   return { lead: lead?.entry, others: others.map(({ entry }) => entry) };
 }
 
+/** How long a post takes to read, at 220 words a minute. */
+export const minutes = (post: Post) => Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 220));
+
 export const postHref = (post: Post) => `/blog/${post.id}/`;
 export const releaseHref = (release: Release) => `/releases/${release.id}/`;
