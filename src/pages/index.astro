@@ -155,7 +155,7 @@ const description =
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
               Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm runs
-              the new code.
+              the new code. This needs a <a href="/docs/quickstart-source/">source checkout</a>.
             </p>
           </div>
         </div>
@@ -186,11 +186,11 @@ const description =
           <h2 id="packages-title">Packages</h2>
           <p>Your boss scripts and spell changes go in <code>packages/</code> instead of the core.</p>
           <div class="term">
-            <pre><span class="c">lyracore</span> packages new my-package
-<span class="c">lyracore</span> packages add playerbots
-<span class="m"># the running realm picks them up</span>
+            <pre><span class="c">lyracore</span> packages add example-script
+<span class="m"># load it into the running realm</span>
 <span class="c">lyracore</span> packages apply</pre>
           </div>
+          <p class="aside">A package with Rust code, such as <code>playerbots</code> or <code>dungeons</code>, needs a source checkout.</p>
         </div>
         <div>
           <h3>Official packages</h3>
@@ -198,7 +198,7 @@ const description =
             <dt><code>playerbots</code></dt>
             <dd>Fills the rest of your party when you test group content alone.</dd>
             <dt><code>example-script</code></dt>
-            <dd>Copy it to start a script in TypeScript or Lua.</dd>
+            <dd>Copy it to start a script in TypeScript.</dd>
             <dt><code>dungeons</code></dt>
             <dd>Read it before you script a dungeon of your own.</dd>
           </dl>
@@ -221,7 +221,7 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
 
       <section class="wrap how ruled" aria-labelledby="how-title">
         <h2 id="how-title">How it works</h2>
-        <p class="say">A server you have to restart is a server you stop experimenting on.</p>
+        <p class="say">One process holds the connections and the game rules. Live reload replaces the rules and leaves the connections open.</p>
         <figure class="arch" aria-label="The parts of a running realm">
           <div class="arch-box client-box"><b>WoW.exe</b><span>1.12.1, build 5875</span></div>
           <div class="arch-wire"><span>logon :3724</span><span>world :8085</span></div>
