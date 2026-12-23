@@ -6,9 +6,9 @@
     "docs": "node scripts/pull-docs.mjs",
     "releases": "node scripts/pull-releases.mjs",
     "test": "node --test test/*.test.mjs",
-    "predev": "npm run docs && npm run releases",
+    "predev": "npm run releases && npm run docs",
     "dev": "astro dev",
-    "prebuild": "npm run docs && npm run releases",
+    "prebuild": "npm run releases && npm run docs",
     "build": "astro build",
     "preview": "astro preview"
   },

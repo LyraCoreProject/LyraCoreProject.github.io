@@ -2,15 +2,31 @@
 import "../styles/site.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+import Commands from "../components/Commands.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { getReleases } from "../lib/content";
+import { installable } from "../lib/release-notes";
 import { quickstart, repo } from "../lib/site";
 
-const docs = `${repo}/blob/main/docs`;
+// The commands are the ones in LyraCore's README at the newest release. Until there is a release to
+// download, they are the ones in the README on main.
+const { lead } = await getReleases();
+const released = lead && installable(lead.data) ? lead.data.tag : undefined;
+const docs = `${repo}/blob/${released ?? "main"}/docs`;
 const packages = "https://github.com/LyraCoreProject/packages";
 
-const install = "curl -sSfL https://raw.githubusercontent.com/LyraCoreProject/LyraCore/main/install.sh | sh";
-const start = ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
+const script = `https://raw.githubusercontent.com/LyraCoreProject/LyraCore/${released ?? "main"}/install.sh`;
+const install = released ? [`curl -sSfLO ${script}`, "sh install.sh --release"] : [`curl -sSfL ${script} | sh`];
+// The README leaves the client folder's placeholder unquoted. A shell would read it as a redirection.
+const start = released
+  ? [
+      "lyracore init my-realm && cd my-realm",
+      "lyracore start",
+      'lyracore import --client-data "<client Data folder>"',
+      "lyracore account create admin",
+    ]
+  : ["cd LyraCore", "lyracore doctor", "lyracore dev up", "lyracore account create admin"];
 const description =
   "A World of Warcraft 1.12.1 server written in Rust on SpacetimeDB.";
 ---
@@ -115,21 +131,19 @@ const description =
           <ol>
             <li>
               <h3>Install</h3>
-              <button class="copy-button main" type="button" aria-label="Copy install command" data-copy={install}>Copy</button>
-              <pre><span class="c">curl</span> -sSfL https://raw.githubusercontent.com/<wbr />LyraCoreProject/<wbr />LyraCore/<wbr />main/install.sh | sh</pre>
+              <button class="copy-button main" type="button" aria-label="Copy install commands" data-copy={install.join("\n")}>Copy</button>
+              <Commands lines={install} />
             </li>
             <li>
               <h3>Start a realm</h3>
               <button class="copy-button" type="button" aria-label="Copy start commands" data-copy={start.join("\n")}>Copy</button>
-              <pre><span class="c">cd</span> LyraCore
-<span class="c">lyracore</span> doctor
-<span class="c">lyracore</span> dev up
-<span class="c">lyracore</span> account create admin</pre>
+              <Commands lines={start} />
             </li>
           </ol>
           <p class="sr" role="status" id="copy-status"></p>
           <div class="start-note">
             <a href={quickstart}>Full quickstart</a>
+            {released && <a href="/docs/quickstart-source/">Build from source</a>}
           </div>
         </div>
       </section>

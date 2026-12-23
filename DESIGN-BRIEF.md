@@ -41,7 +41,8 @@ Packages added with one command (yes, it shows "content without core edits").
   reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
 - **Second screen.** "Try the alpha": the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
-  quickstart. The realmlist step and the requirements live in the quickstart.
+  quickstart. From the first release on, the commands are the README's for the Official Release at
+  that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
 - **The proud part.** Live reload. It carries the argument, so its recording is the first picture
   a visitor sees.
 - **Below, in order.** Live reload in two sentences, with `lyracore dev watch`. The World Editor,
