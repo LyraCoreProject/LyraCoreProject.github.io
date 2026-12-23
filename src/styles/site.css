@@ -30,6 +30,8 @@
 
 /* No font inflation in landscape, and a weight that failed to load is not faked. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; }
+/* macOS draws text heavier than it was designed. The same rule is in docs.css. */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 /* No wait for a double tap on controls; a button's label is not selectable text. */
 button, a { touch-action: manipulation; }
 button { -webkit-user-select: none; user-select: none; }
