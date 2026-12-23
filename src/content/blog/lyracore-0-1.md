@@ -24,9 +24,13 @@ build 5875.
 
 ## What you can do with it
 
-Add quests, items, creatures, spells and scripts with [Packages](/docs/packages/), without touching the
-source. The Official Release refuses a Package with Rust code. To change core systems, or use such a
-Package, [build from source](/docs/quickstart-source/).
+Change spells and add scripts with [Packages](/docs/packages/), without touching the source. In 0.1 a
+Package cannot add or change quests, items or creatures unless it contains Rust, and the Official
+Release refuses a Package with Rust code. To use one, or to change core systems,
+[build from source](/docs/quickstart-source/).
+
+The [World Editor](/docs/world-editor/) edits spawns, items, creatures and spells on the running Realm.
+A new import removes most of those edits.
 
 A script played twelve paths on a full imported world, from the first quests in Northshire to two
 bosses in Zul'Gurub. It speaks the client's protocol and checks what the server sends back. It covers

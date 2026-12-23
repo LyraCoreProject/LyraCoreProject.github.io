@@ -52,12 +52,12 @@ const leadPosts = lead ? postsFor(lead.data.tag) : [];
       {source.releases ? (
         <>
           <p>No releases yet.</p>
-          <p>Until the first one, LyraCore runs from its source.</p>
+          <p>Until the first one is out, you can build LyraCore yourself.</p>
           <p class="more"><a href="/docs/quickstart-source/">Build from source</a></p>
         </>
       ) : (
         <>
-          <p>Couldn't load the releases.</p>
+          <p>Couldn’t load the releases.</p>
           <p class="more"><a href={`${repo}/releases`}>Releases on GitHub</a></p>
         </>
       )}

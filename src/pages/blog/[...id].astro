@@ -38,7 +38,7 @@ const release = tag && [lead, ...others].find((entry) => entry?.data.tag === tag
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span>{minutes(post)} min read</span>
         {draft && <span class="badge">Draft</span>}
-        {release && <a href={releaseHref(release)}>{release.data.name}: notes and downloads</a>}
+        {release && <a href={releaseHref(release)}>{release.data.name} notes and downloads</a>}
       </p>
     </header>
     {sections.length > 1 && <aside><PostContents headings={sections} /></aside>}
