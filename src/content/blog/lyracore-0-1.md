@@ -37,7 +37,7 @@ one Linux desktop with an NVIDIA card its window stayed blank, and the cause is 
 
 A script played twelve paths on a full imported world, from the first quests in Northshire to two
 bosses in Zul'Gurub. It speaks the client's protocol and checks what the server sends back. In the final
-runs 647 steps passed and none failed. For 178 of them an Operator helped to set up the situation, and
+runs 825 steps passed and none failed. For 178 of them an Operator helped to set up the situation, and
 an Operator's commands helped to kill the raid bosses. The script covers the classes, quests, bosses and
 objects it visits and no others.
 
