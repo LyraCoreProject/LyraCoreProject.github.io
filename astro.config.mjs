@@ -39,6 +39,7 @@ export default defineConfig({
       },
       components: {
         Header: "./src/components/DocsHeader.astro",
+        Footer: "./src/components/DocsFooter.astro",
         // Starlight shows these in the phone menu.
         SocialIcons: "./src/components/IconLinks.astro",
       },

@@ -8,7 +8,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getReleases } from "../lib/content";
 import { installable } from "../lib/release-notes";
-import { quickstart, repo } from "../lib/site";
+import { footageNotice, quickstart, repo } from "../lib/site";
 
 // The commands are the ones in LyraCore's README at the newest release. Until there is a release to
 // download, they are the ones in the README on main.
@@ -127,6 +127,7 @@ const description =
           Each save in this recording multiplies sword damage by ten.
           <a href="/docs/live-reload/">How live reload works</a>
         </p>
+        <p class="wrap footage-note">{footageNotice}</p>
       </div>
 
       <section class="wrap start-section" aria-labelledby="start-title">
@@ -184,6 +185,7 @@ const description =
           <source src="/media/editor-demo.webm" type="video/webm" />
         </video>
         </div>
+        <p class="footage-note">{footageNotice}</p>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">

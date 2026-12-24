@@ -2,6 +2,14 @@ export const repo = "https://github.com/LyraCoreProject/LyraCore";
 export const discord = "https://discord.gg/Gakp3XF3D4";
 export const quickstart = "/docs/quickstart/";
 
+/** At the foot of every page, the documentation's included. */
+export const trademarkNotice =
+  "LyraCore is not affiliated with, endorsed by or sponsored by Blizzard Entertainment, Inc. World of Warcraft is a trademark of Blizzard Entertainment, Inc. LyraCore ships no game client and no game files: you need your own 1.12.1 client.";
+
+/** Under every recording or screenshot that shows the client. */
+export const footageNotice =
+  "Footage shows the World of Warcraft client, © Blizzard Entertainment. LyraCore does not include it.";
+
 /** The top bar and the footer, in order. The documentation opens on its quickstart. */
 export const sections = [
   { label: "Docs", href: quickstart, under: "/docs/" },

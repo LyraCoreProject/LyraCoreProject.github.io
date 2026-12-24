@@ -67,4 +67,10 @@ LYRACORE_RELEASES_FILE=test/fixtures/releases.json npm run dev
 The commands on the landing page must match the LyraCore README. `src/pages/index.astro` holds two
 sets: the README's at the newest release, with that release's tag filled in, and the one on `main`
 for as long as there is no release. The Discord invite is in `src/lib/site.ts` and nowhere else. This repo never contains or links game
-data; screenshots of the client are fine.
+data; screenshots and recordings of the client are fine, with `footageNotice` from the same file under
+them.
+
+## License
+
+The site's code is dual-licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your
+option, like LyraCore.

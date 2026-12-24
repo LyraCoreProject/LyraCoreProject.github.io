@@ -95,6 +95,7 @@ h1 {
 .lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
 .proof-note { margin-top: 16px; color: var(--ink-soft); }
 .proof-note a { margin-left: 12px; white-space: nowrap; }
+.footage-note { margin-top: 10px; margin-bottom: 0; font-size: 0.875rem; color: var(--ink-soft); }
 
 /* Lyra is the page's one decoration. It sits at the right end of the headline. */
 .lyra { position: absolute; pointer-events: none; overflow: visible; --lyra-line: 9; width: 84px; height: auto; right: max(var(--gutter), calc(50% - 512px)); top: clamp(20px, 4vh, 44px); }

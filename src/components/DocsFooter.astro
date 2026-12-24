@@ -1,0 +1,12 @@
+---
+// Starlight's footer with the site's trademark notice under it.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { trademarkNotice } from "../lib/site";
+---
+
+<Default />
+<p class="notice" data-pagefind-ignore>{trademarkNotice}</p>
+
+<style>
+  .notice { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--sl-color-hairline); font-size: var(--sl-text-sm); line-height: 1.55; color: var(--sl-color-gray-3); }
+</style>

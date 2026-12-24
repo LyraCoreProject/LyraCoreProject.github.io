@@ -15,7 +15,7 @@ Packages added with one command (yes, it shows "content without core edits").
 
 ## People and moment
 
-- **Person.** A builder with a private server project in mind. They either run a MaNGOS-family core
+- **Person.** A builder with a server project in mind. They either run a MaNGOS-family core
   or AzerothCore today, or they are choosing a first core from a shortlist.
 - **Moment before.** Other cores are open in other tabs or in memory.
 - **What they know.** Emulators, 1.12, realmlists. Nothing needs explaining.
