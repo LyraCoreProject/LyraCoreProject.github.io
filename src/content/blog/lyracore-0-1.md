@@ -1,7 +1,7 @@
 ---
 # A starting point for the 0.1 announcement, for the maintainer to rewrite. Every statement here
 # comes from docs/release-notes-0.1.md and docs/quickstart-release.md on LyraCore's release/0.1
-# branch, at commit 096fbc450. Square brackets mark what only the maintainer can say.
+# branch, at commit 5612a76e1. Square brackets mark what only the maintainer can say.
 #
 # Before it goes live: write the bracketed parts, set author and date, check that `release` is the
 # tag that was published, and remove `draft: true`.
