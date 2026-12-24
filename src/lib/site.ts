@@ -11,3 +11,17 @@ export const sections = [
 
 export const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date);
+
+/** The picture beside a link to the site. scripts/preview-image.html draws it. */
+export const previewTags = (site: string | URL) => {
+  const image = new URL("/preview.png", site).href;
+  return [
+    { property: "og:image", content: image },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "LyraCore: a vanilla server built for change" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: image },
+  ];
+};

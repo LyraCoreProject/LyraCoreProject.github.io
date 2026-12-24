@@ -5,6 +5,7 @@ import "../styles/site.css";
 import "../styles/pages.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
+import LinkPreview from "../components/LinkPreview.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 
@@ -32,12 +33,13 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content={type} />
     <meta property="og:url" content={address} />
     <meta property="og:site_name" content="LyraCore" />
+    <LinkPreview />
     <link rel="canonical" href={address} />
     <meta name="theme-color" content="#efeafc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1440" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="LyraCore blog" href="/blog/rss.xml" />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     {code && <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />}
     <script is:inline>

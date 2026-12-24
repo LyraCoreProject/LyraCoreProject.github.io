@@ -1,0 +1,8 @@
+---
+// What Discord, X and Reddit show beside a link: the picture, and the large card. Their readers
+// need whole addresses. The docs get the same tags from astro.config.mjs.
+import { previewTags } from "../lib/site";
+---
+
+{previewTags(Astro.site!).map((attrs) => <meta {...attrs} />)}
+<link rel="alternate" type="application/rss+xml" title="LyraCore blog" href="/blog/rss.xml" />

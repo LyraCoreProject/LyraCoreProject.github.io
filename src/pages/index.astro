@@ -3,6 +3,7 @@ import "../styles/site.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
 import Commands from "../components/Commands.astro";
+import LinkPreview from "../components/LinkPreview.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getReleases } from "../lib/content";
@@ -42,8 +43,11 @@ const description =
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.site} />
+    <meta property="og:site_name" content="LyraCore" />
+    <LinkPreview />
     <link rel="canonical" href={Astro.site} />
     <meta name="theme-color" content="#efeafc" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- The first screen's text and its picture, fetched before the stylesheet asks for them. -->
@@ -141,6 +145,7 @@ const description =
             </li>
           </ol>
           <p class="sr" role="status" id="copy-status"></p>
+          {released && <p class="start-needs">For Linux x86_64. You need your own 1.12.1 client, build 5875.</p>}
           <div class="start-note">
             <a href={quickstart}>Full quickstart</a>
             {released && <a href="/docs/quickstart-source/">Build from source</a>}
@@ -184,7 +189,7 @@ const description =
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
-          <p>Your boss scripts and spell changes go in <code>packages/</code> instead of the core.</p>
+          <p>Your scripts and spell changes go in <code>packages/</code> instead of the core.</p>
           <div class="term">
             <pre><span class="c">lyracore</span> packages add example-script
 <span class="m"># load it into the running realm</span>

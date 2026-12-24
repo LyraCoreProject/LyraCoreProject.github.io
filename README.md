@@ -47,6 +47,9 @@ draft: true       # shown by `npm run dev`, left out of the built site
 ---
 ```
 
+Every page has the same link preview picture, `public/preview.png`. `scripts/preview-image.html` draws
+it and says how.
+
 A post with `release` and that release's page link to each other. Remove `draft` to publish.
 
 ## Releases
