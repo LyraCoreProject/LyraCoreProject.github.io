@@ -28,14 +28,18 @@ build. When GitHub does not answer, use the live site's copy, as
 Read the parts from list items in the milestone's description, such as `- Package tools: #1993-#2007`.
 A milestone without them has one list.
 
-Keep the daily build. LyraCore does not start a build when an issue changes.
+Rebuild the site every hour instead of every day. LyraCore does not start a build when an issue
+changes.
+
+A reader's browser does not fetch the milestones. That would add two requests and about 110 KB to a
+first visit, and GitHub allows 60 requests an hour from one address.
 
 Render the text of issues with markdown-it. Drop raw HTML and pictures, allow only web and mail
 addresses in links, and leave out names. Comments, authors and assignees are not fetched into the site.
 
 ## Consequences
 
-An issue that someone took today can still say "Ready to pick up" until the next build.
+An issue that someone has just taken can still say "Ready to pick up" until the next build.
 
 An issue added to a milestone shows under "Other issues" until the list in the description names it.
 
