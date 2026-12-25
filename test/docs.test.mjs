@@ -34,3 +34,21 @@ test("links to GitHub stay at the page's version, and an edit starts from main",
   assert.match(text, /\]\(\/docs\/windows\/\)/);
   assert.match(text, /editUrl: .*\/edit\/main\/docs\/quickstart-release\.md/);
 });
+
+test("an optional page may be missing, and links to it then go to GitHub", async () => {
+  const fetch = async (url) => (url.endsWith("/docs/commands.md") ? new Response("", { status: 404 }) : new Response(url));
+  const { ref, texts } = await loadPages("main", { fetch });
+  assert.equal(ref, "main");
+  assert.deepEqual(pages.filter((_, at) => texts[at] === null).map(({ slug }) => slug), ["commands"]);
+
+  const page = pages.find(({ slug }) => slug === "quickstart-release");
+  const markdown = "# Run it\n\nFirst. [Speed](./commands.md#speed).";
+  assert.match(convert(markdown, page, "v0.1.0"), /\]\(\/docs\/commands\/#speed\)/);
+  const published = pages.filter(({ slug }) => slug !== "commands");
+  assert.match(convert(markdown, page, "v0.1.0", published), /LyraCore\/blob\/v0\.1\.0\/docs\/commands\.md#speed/);
+});
+
+test("an optional page that GitHub fails to serve is an error, not a missing page", async () => {
+  const fetch = async (url) => (url.endsWith("/docs/commands.md") ? new Response("", { status: 503 }) : new Response(url));
+  await assert.rejects(loadPages("main", { fetch }), /commands\.md at main: HTTP 503/);
+});
