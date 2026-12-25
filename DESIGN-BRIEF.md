@@ -39,7 +39,7 @@ Packages added with one command (yes, it shows "content without core edits").
   saying what it is. Then the live reload recording at full width: the source line and the watch
   output beside the game. One line under it says what the recording shows and links to how live
   reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
-- **Second screen.** "Try the alpha": the install line and `lyracore doctor`, `dev up`,
+- **Second screen.** "Try the early release": the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
   quickstart. From the first release on, the commands are the README's for the Official Release at
   that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
@@ -79,7 +79,7 @@ Packages added with one command (yes, it shows "content without core edits").
 | Run a realm, build on it, or contribute | Run a realm leads. Contributing is out "for now". |
 | Compare with rival cores, or show strengths | Show strengths. No rival is named. |
 | "I can build on this easily" or "this runs on SpacetimeDB" | Building wins. SpacetimeDB is "cool for the nerds" and gets a short section lower down. |
-| Honest warning box, or a page that does not look like a hassle | No box. The word "alpha" in the action carries the status. |
+| Honest warning box, or a page that does not look like a hassle | No box. The words "early release" in the action carry the status. |
 | One guide or two | One. The site links to `docs/quickstart.md` until the docs section exists. |
 
 ## Tone

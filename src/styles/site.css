@@ -136,7 +136,7 @@ h1 {
 .term-name + pre { padding-top: 6px; }
 .term + .term { margin-top: 12px; }
 
-/* Try the alpha: the two steps side by side, each command on its own dark block. */
+/* Try the early release: the two steps side by side, each command on its own dark block. */
 
 .start-section { padding-top: clamp(56px, 9vh, 104px); padding-bottom: clamp(40px, 6vh, 72px); }
 .start { background: none; color: var(--ink); border-radius: 0; font-size: 0.875rem; }
