@@ -9,16 +9,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getAll, getJson, REPO } from "./github.mjs";
 
-const REPO = "LyraCoreProject/LyraCore";
 const LIVE_COPY = "https://lyracoreproject.github.io/releases/data.json";
 const outFile = path.resolve("src/content/releases.json");
-
-async function getJson(url, headers, fetch) {
-  const response = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.json();
-}
 
 function slim(release) {
   return {
@@ -33,18 +27,8 @@ function slim(release) {
 }
 
 async function fromGitHub(env, fetch) {
-  const api = env.GITHUB_API_URL || "https://api.github.com";
-  const headers = {
-    accept: "application/vnd.github+json",
-    "user-agent": "lyracore-site",
-    ...(env.GITHUB_TOKEN ? { authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
-  };
-  const releases = [];
-  for (let page = 1; ; page++) {
-    const batch = await getJson(`${api}/repos/${REPO}/releases?per_page=100&page=${page}`, headers, fetch);
-    releases.push(...batch.filter((release) => !release.draft && release.published_at).map(slim));
-    if (batch.length < 100) return releases;
-  }
+  const releases = await getAll("releases", env, fetch);
+  return releases.filter((release) => !release.draft && release.published_at).map(slim);
 }
 
 async function fromLiveSite(fetch) {

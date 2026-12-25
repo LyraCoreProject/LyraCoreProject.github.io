@@ -1,7 +1,7 @@
 ---
 // The docs' version of the site's top bar: the same name, links and icons in the same order, with
 // search between them and the theme choice after. On a phone the icons and the theme choice are in
-// the menu, because the row is full.
+// the menu, because the row is full, and on a narrow one the link to the docs goes too.
 import Search from "virtual:starlight/components/Search";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import Brand from "./Brand.astro";
@@ -28,6 +28,12 @@ import SectionLinks from "./SectionLinks.astro";
   }
   @media (max-width: 29.99rem) {
     .bar :global(.brand span) { display: none; }
+    /* Search needs the room, and the menu beside it lists the docs. */
+    nav :global(a[href^="/docs/"]) { display: none; }
+  }
+  @media (max-width: 22.49rem) {
+    .bar { --link-pad: 5px; }
+    nav { margin-left: 0; }
   }
   @media (min-width: 50rem) {
     nav { margin-left: 18px; }

@@ -335,4 +335,6 @@ h1 {
   html { scroll-padding-top: 12px; }
   .top { position: relative; top: 0; flex-wrap: wrap; row-gap: 0; }
   .top nav { flex: none; width: calc(100% + 10px); margin-left: -10px; }
+  /* The icons go up beside the name: four links fill the second row. */
+  .top .icons { position: absolute; top: 8px; right: var(--gutter); }
 }

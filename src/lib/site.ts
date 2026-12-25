@@ -15,10 +15,14 @@ export const sections = [
   { label: "Docs", href: quickstart, under: "/docs/" },
   { label: "Blog", href: "/blog/", under: "/blog/" },
   { label: "Releases", href: "/releases/", under: "/releases/" },
+  { label: "Roadmap", href: "/roadmap/", under: "/roadmap/" },
 ];
 
 export const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date);
+
+export const formatMoment = (date: Date) =>
+  `${formatDate(date)}, ${new Intl.DateTimeFormat("en-GB", { timeStyle: "short", timeZone: "UTC" }).format(date)} UTC`;
 
 /** The picture beside a link to the site. scripts/preview-image.html draws it. */
 export const previewTags = (site: string | URL) => {

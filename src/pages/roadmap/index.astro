@@ -1,0 +1,60 @@
+---
+import Progress from "../../components/Progress.astro";
+import source from "../../content/milestones.json";
+import Page from "../../layouts/Page.astro";
+import { milestoneHref, milestones } from "../../lib/content";
+import { toHtml } from "../../lib/issue-text";
+import { count } from "../../lib/roadmap";
+import { formatMoment, repo } from "../../lib/site";
+
+const { open, closed } = milestones;
+---
+
+<Page title="Roadmap" description="What is planned for each LyraCore version, and how far it is.">
+  <h1>Roadmap</h1>
+
+  {open.map((milestone) => (
+    <article class="split ruled">
+      <div>
+        <h2><a href={milestoneHref(milestone)}>{milestone.title}</a></h2>
+        <Progress issues={milestone.issues} />
+      </div>
+      <div>
+        <div class="prose" set:html={toHtml(milestone.summary, { base: milestone.url })} />
+        <p class="aside facts">
+          <span>{count(milestone.issues, "progress")} in progress</span>
+          <span>{count(milestone.issues, "ready")} ready to pick up</span>
+        </p>
+        <p class="more"><a href={milestoneHref(milestone)}>What is in {milestone.title}</a></p>
+      </div>
+    </article>
+  ))}
+
+  {closed.length > 0 && (
+    <section class="split ruled" aria-labelledby="closed">
+      <h2 id="closed">Finished</h2>
+      <ol class="rows">
+        {closed.map((milestone) => (
+          <li>
+            <h3><a href={milestoneHref(milestone)}>{milestone.title}</a></h3>
+            <Progress issues={milestone.issues} line={false} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {!open.length && !closed.length && (
+    <div class="empty ruled">
+      <p>{source.milestones ? "Nothing planned yet." : "Couldn’t load the roadmap."}</p>
+      <p class="more"><a href={`${repo}/milestones`}>Milestones on GitHub</a></p>
+    </div>
+  )}
+
+  {source.at && <p class="aside at">As of {formatMoment(new Date(source.at))}</p>}
+</Page>
+
+<style>
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 16px; font-variant-numeric: tabular-nums; }
+  .at { margin: 0; font-size: 0.9375rem; }
+</style>

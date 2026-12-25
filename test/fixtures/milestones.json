@@ -1,0 +1,141 @@
+{
+  "at": "2027-01-20T12:00:00.000Z",
+  "milestones": [
+    {
+      "number": 90,
+      "title": "0.1",
+      "description": "Sample of a finished milestone.",
+      "open": false,
+      "url": "https://github.com/LyraCoreProject/LyraCore/milestone/90",
+      "issues": [
+        {
+          "number": 9001,
+          "title": "A sample issue that is done",
+          "body": "",
+          "state": "done",
+          "labels": [],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9001"
+        },
+        {
+          "number": 9002,
+          "title": "A sample issue that was closed without being done",
+          "body": "",
+          "state": "dropped",
+          "labels": [],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9002"
+        }
+      ]
+    },
+    {
+      "number": 91,
+      "title": "0.1.1",
+      "description": "Sample of a patch release: fixes for 0.1, on the same Realm. It lists no parts.",
+      "open": true,
+      "url": "https://github.com/LyraCoreProject/LyraCore/milestone/91",
+      "issues": [
+        {
+          "number": 9101,
+          "title": "Sample: a creature stops when it should run",
+          "body": "**Expected.** It runs.\n\n**Actual.** It stops.",
+          "state": "done",
+          "labels": [
+            "bug"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9101"
+        },
+        {
+          "number": 9102,
+          "title": "Sample: `lyracore doctor` misses a port in use",
+          "body": "Seen on one machine.",
+          "state": "open",
+          "labels": [
+            "bug",
+            "in progress"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9102"
+        },
+        {
+          "number": 9103,
+          "title": "Sample: the quickstart names an old file",
+          "body": "The file is `install.sh`. See #9101.",
+          "state": "open",
+          "labels": [
+            "ready-for-agent"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9103"
+        },
+        {
+          "number": 9104,
+          "title": "Sample: an issue without text",
+          "body": "",
+          "state": "open",
+          "labels": [],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9104"
+        }
+      ]
+    },
+    {
+      "number": 92,
+      "title": "0.3",
+      "description": "Sample of a milestone with parts.\n\n- First part: #9201-#9203\n- Second part: #9204, #9206\n",
+      "open": true,
+      "url": "https://github.com/LyraCoreProject/LyraCore/milestone/92",
+      "issues": [
+        {
+          "number": 9201,
+          "title": "Sample: the first step",
+          "body": "Text.\n\n## Done when\n\n- [x] One thing\n- [ ] Another thing\n",
+          "state": "done",
+          "labels": [],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9201"
+        },
+        {
+          "number": 9202,
+          "title": "Sample: the second step",
+          "body": "Text.\n\n## Needs first\n\n- #9201\n",
+          "state": "open",
+          "labels": [
+            "ready-for-agent"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9202"
+        },
+        {
+          "number": 9203,
+          "title": "Sample: the third step",
+          "body": "Text.\n\n## Needs first\n\n- #9202\n- #17\n",
+          "state": "open",
+          "labels": [
+            "ready-for-agent"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9203"
+        },
+        {
+          "number": 9204,
+          "title": "Sample: work that someone has taken",
+          "body": "| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```rust\nlet a = 1;\n```\n",
+          "state": "open",
+          "labels": [
+            "in progress"
+          ],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9204"
+        },
+        {
+          "number": 9205,
+          "title": "Sample: an issue in no part",
+          "body": "",
+          "state": "open",
+          "labels": [],
+          "url": "https://github.com/LyraCoreProject/LyraCore/issues/9205"
+        }
+      ]
+    },
+    {
+      "number": 93,
+      "title": "Someday",
+      "description": "",
+      "open": true,
+      "url": "https://github.com/LyraCoreProject/LyraCore/milestone/93",
+      "issues": []
+    }
+  ]
+}
