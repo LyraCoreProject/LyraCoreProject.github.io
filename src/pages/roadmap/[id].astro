@@ -22,11 +22,11 @@ const shows = [
   { value: "ready", label: "Ready to pick up", number: count(issues, "ready") },
 ];
 const states = { done: "Done", progress: "In progress", ready: "Ready to pick up", open: "" };
-const stateOf = ({ state, waits }: Issue) => states[state] || (waits ? `Waits for ${waits} ${waits === 1 ? "issue" : "issues"}` : "Not started");
+const stateOf = ({ state, waits }: Issue) => states[state] || (waits ? `Blocked by ${waits} ${waits === 1 ? "issue" : "issues"}` : "Not started");
 const needHref = ({ number, title }: Need) => (title ? `#issue-${number}` : `${repo}/issues/${number}`);
 ---
 
-<Page title={title} description={`What ${title} is about, what is in it and how far it is.`}>
+<Page title={title} description={`What changes in ${title}, and which issues are done.`}>
   <div class="split">
     <div>
       <h1 class="name">{title}</h1>
@@ -35,7 +35,7 @@ const needHref = ({ number, title }: Need) => (title ? `#issue-${number}` : `${r
         {release && <a href={releaseHref(release)}>{release.data.name} is out</a>}
         <a href={url}>Milestone on GitHub</a>
       </p>
-      {source.at && <p class="aside at">As of {formatMoment(new Date(source.at))}</p>}
+      {source.at && <p class="aside at">Updated {formatMoment(new Date(source.at))}</p>}
     </div>
     {text && <div class="prose" set:html={toHtml(text, { base: url, heading: 2 })} />}
   </div>
@@ -49,7 +49,7 @@ const needHref = ({ number, title }: Need) => (title ? `#issue-${number}` : `${r
             <label><input type="radio" name="show" value={value} checked={value === "all"} disabled={number === 0} /><span>{label} <b>{number}</b></span></label>
           ))}
         </fieldset>
-        {count(issues, "ready") > 0 && <p class="aside"><a href={`${repo}/blob/main/CONTRIBUTING.md#picking-a-task`}>How to pick up an issue</a></p>}
+        {count(issues, "ready") > 0 && <p class="aside"><a href={`${repo}/blob/main/CONTRIBUTING.md#picking-a-task`}>How to claim an issue</a></p>}
       </div>
 
       {parts.map((part) => (

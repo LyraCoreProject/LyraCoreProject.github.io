@@ -10,7 +10,7 @@ import { formatMoment, repo } from "../../lib/site";
 const { open, closed } = milestones;
 ---
 
-<Page title="Roadmap" description="What is planned for each LyraCore version, and how far it is.">
+<Page title="Roadmap" description="What changes in the next LyraCore versions, and which issues are done.">
   <h1>Roadmap</h1>
 
   {open.map((milestone) => (
@@ -25,7 +25,7 @@ const { open, closed } = milestones;
           <span>{count(milestone.issues, "progress")} in progress</span>
           <span>{count(milestone.issues, "ready")} ready to pick up</span>
         </p>
-        <p class="more"><a href={milestoneHref(milestone)}>What is in {milestone.title}</a></p>
+        <p class="more"><a href={milestoneHref(milestone)}>All issues in {milestone.title}</a></p>
       </div>
     </article>
   ))}
@@ -51,7 +51,7 @@ const { open, closed } = milestones;
     </div>
   )}
 
-  {source.at && <p class="aside at">As of {formatMoment(new Date(source.at))}</p>}
+  {source.at && <p class="aside at">Updated {formatMoment(new Date(source.at))}</p>}
 </Page>
 
 <style>

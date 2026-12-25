@@ -21,9 +21,9 @@ Issues change more often than releases, and anyone can write one.
 
 ## Decision
 
-Fetch every milestone and its issues in `scripts/pull-milestones.mjs`, in the way of
-[ADR 0003](0003-releases-at-build-time.md): before the build, with the live site's copy as the
-fallback. Each page says when its data was read and links to the milestone and the issues on GitHub.
+Fetch every milestone and its issues in `scripts/pull-milestones.mjs`, before the
+build. When GitHub does not answer, use the live site's copy, as
+[ADR 0003](0003-releases-at-build-time.md) does for releases. Each page says when its data was read and links to the milestone and the issues on GitHub.
 
 Read the parts from list items in the milestone's description, such as `- Package tools: #1993-#2007`.
 A milestone without them has one list.

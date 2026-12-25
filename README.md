@@ -84,7 +84,7 @@ Issues in no group come last, under "Other issues". Without such a list there is
 | Closed as not planned, or as a duplicate | Left out, and not counted |
 | Label `in progress` | In progress |
 | Label `ready-for-agent` or `help wanted`, with nothing open under "Needs first" | Ready to pick up |
-| A section `## Needs first` with a list of `#number` | "Waits for", with links |
+| A section `## Needs first` with a list of `#number` | "Blocked by", with links |
 
 `scripts/pull-milestones.mjs` reads the milestones and issues at build time. When GitHub does not
 answer, the build uses what the live site published last, at `/roadmap/data.json`.
