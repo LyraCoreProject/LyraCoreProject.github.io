@@ -1,0 +1,28 @@
+---
+// How many of these issues are done, in words and as a line.
+import { count, type Issue } from "../lib/roadmap";
+
+interface Props { issues: Issue[]; line?: boolean }
+const { issues, line = true } = Astro.props;
+const total = issues.length;
+const share = (part: number) => `${(100 * part) / total}%`;
+---
+
+{total === 0 ? <p class="aside">No issues yet</p> : (
+  <div class="progress">
+    <p>{count(issues, "done")} of {total} {total === 1 ? "issue" : "issues"} done</p>
+    {line && (
+      <div class="line" aria-hidden="true">
+        <span class="done" style={{ width: share(count(issues, "done")) }}></span>
+        <span class="now" style={{ width: share(count(issues, "progress")) }}></span>
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .progress p { margin: 0; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .line { display: flex; height: 6px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--rule); }
+  .done { background: var(--violet-line); }
+  .now { background: repeating-linear-gradient(135deg, var(--violet-line) 0 3px, transparent 3px 6px); }
+</style>

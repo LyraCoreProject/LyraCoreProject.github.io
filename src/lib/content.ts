@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import source from "../content/milestones.json";
 import { order } from "./release-notes";
+import { readMilestones, type Milestone, type MilestoneData } from "./roadmap";
 
 export type Post = CollectionEntry<"blog">;
 export type Release = CollectionEntry<"releases">;
@@ -22,3 +24,6 @@ export const minutes = (post: Post) => Math.max(1, Math.round((post.body ?? "").
 
 export const postHref = (post: Post) => `/blog/${post.id}/`;
 export const releaseHref = (release: Release) => `/releases/${release.id}/`;
+export const milestoneHref = (milestone: Milestone) => `/roadmap/${milestone.id}/`;
+
+export const milestones = readMilestones((source.milestones ?? []) as MilestoneData[]);

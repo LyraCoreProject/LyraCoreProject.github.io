@@ -2,7 +2,7 @@
 
 The public site for [LyraCore](https://github.com/LyraCoreProject/LyraCore), served at
 <https://lyracoreproject.github.io>: a landing page for people choosing a server to build their own
-project on, the documentation, a blog and the list of releases.
+project on, the documentation, a blog, the list of releases and the roadmap.
 
 [DESIGN-BRIEF.md](DESIGN-BRIEF.md) holds the decisions behind the page. Read it before changing
 what the page says or how it looks.
@@ -11,7 +11,7 @@ what the page says or how it looks.
 npm install
 npm run dev      # local preview with reload
 npm run build    # static files in dist/
-npm test         # the release data, the docs source and their fallbacks
+npm test         # the release and milestone data, the docs source and their fallbacks
 ```
 
 A push to `main` deploys through `.github/workflows/deploy.yml`. The repository's Pages source must
@@ -60,6 +60,38 @@ answer, the build uses the list the live site published last, at `/releases/data
 
 ```bash
 LYRACORE_RELEASES_FILE=test/fixtures/releases.json npm run dev
+```
+
+## Roadmap
+
+Every [milestone in LyraCore](https://github.com/LyraCoreProject/LyraCore/milestones) has a page under
+`/roadmap/`, named after its title: the milestone `0.1.1` is at `/roadmap/0.1.1/`. To add one, create
+the milestone on GitHub and give it issues. Its page appears with the next build; this repository does
+not change. A closed milestone keeps its page, moves to "Finished" and links to its release.
+
+To group a milestone's issues, put a list like this in its description on GitHub:
+
+```markdown
+- Package tools: #1993-#2007
+- Running a Realm: #2036-#2039, #2050
+```
+
+Issues in no group come last, under "Other issues". Without such a list there is one list of issues.
+
+| On GitHub | On the page |
+| --- | --- |
+| Closed | Done |
+| Closed as not planned, or as a duplicate | Left out, and not counted |
+| Label `in progress` | In progress |
+| Label `ready-for-agent` or `help wanted`, with nothing open under "Needs first" | Ready to pick up |
+| A section `## Needs first` with a list of `#number` | "Blocked by", with links |
+
+`scripts/pull-milestones.mjs` reads the milestones and issues at build time. When GitHub does not
+answer, the build uses what the live site published last, at `/roadmap/data.json`.
+[ADR 0005](docs/adr/0005-roadmap-from-milestones.md) says why. To see the pages with sample milestones:
+
+```bash
+LYRACORE_MILESTONES_FILE=test/fixtures/milestones.json npm run dev
 ```
 
 ## Rules

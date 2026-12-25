@@ -3,3 +3,4 @@ dist/
 .astro/
 src/content/docs/docs/
 src/content/releases.json
+src/content/milestones.json

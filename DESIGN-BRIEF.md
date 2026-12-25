@@ -71,6 +71,12 @@ Packages added with one command (yes, it shows "content without core edits").
   - Turned down: posts as a constellation (too much of one idea), a large cover for every post (loud
     all the way down), a permanent reading pane, a before and after for every post (an essay has
     none), the newest release as a poster (it stays above newer posts), one long feed.
+- **Roadmap.** Decided on 2026-12-25. A page for each version, for a builder who wants to know what
+  comes next: what the version is about, its issues in groups, and how many are done. Progress is
+  counted in issues, never in dates. The bar's line and the marks use violet like the line beside a
+  post. The page says which issues are ready to pick up, without asking for contributors. Roadmap is the
+  fourth word in the top bar. On a phone the two icons move up beside the name, and the docs' bar leaves
+  out its own word.
 
 ## What loses
 
