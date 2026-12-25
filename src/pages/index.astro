@@ -3,11 +3,12 @@ import "../styles/site.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
 import Commands from "../components/Commands.astro";
+import LinkPreview from "../components/LinkPreview.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getReleases } from "../lib/content";
 import { installable } from "../lib/release-notes";
-import { quickstart, repo } from "../lib/site";
+import { footageNotice, quickstart, repo } from "../lib/site";
 
 // The commands are the ones in LyraCore's README at the newest release. Until there is a release to
 // download, they are the ones in the README on main.
@@ -42,8 +43,11 @@ const description =
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.site} />
+    <meta property="og:site_name" content="LyraCore" />
+    <LinkPreview />
     <link rel="canonical" href={Astro.site} />
     <meta name="theme-color" content="#efeafc" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- The first screen's text and its picture, fetched before the stylesheet asks for them. -->
@@ -123,6 +127,7 @@ const description =
           Each save in this recording multiplies sword damage by ten.
           <a href="/docs/live-reload/">How live reload works</a>
         </p>
+        <p class="wrap footage-note">{footageNotice}</p>
       </div>
 
       <section class="wrap start-section" aria-labelledby="start-title">
@@ -141,9 +146,15 @@ const description =
             </li>
           </ol>
           <p class="sr" role="status" id="copy-status"></p>
+          {released && <p class="start-needs">For Linux x86_64. You need your own 1.12.1 client, build 5875.</p>}
+          {released && (
+            <p class="start-needs">
+              For live reload you need the source. Run <code>sh install.sh --source</code> instead and follow{" "}
+              <a href="/docs/quickstart-source/">Build from source</a>.
+            </p>
+          )}
           <div class="start-note">
             <a href={quickstart}>Full quickstart</a>
-            {released && <a href="/docs/quickstart-source/">Build from source</a>}
           </div>
         </div>
       </section>
@@ -154,8 +165,9 @@ const description =
           <div>
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
-              Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and the realm runs
-              the new code. This needs a <a href="/docs/quickstart-source/">source checkout</a>.
+              Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and, for most
+              changes, the realm runs the new code. A few, such as a new table column, still need a restart. Live
+              reload needs a <a href="/docs/quickstart-source/">source checkout</a>.
             </p>
           </div>
         </div>
@@ -179,12 +191,13 @@ const description =
           <source src="/media/editor-demo.webm" type="video/webm" />
         </video>
         </div>
+        <p class="footage-note">{footageNotice}</p>
       </section>
 
       <section class="wrap section ruled" id="packages" aria-labelledby="packages-title">
         <div>
           <h2 id="packages-title">Packages</h2>
-          <p>Your boss scripts and spell changes go in <code>packages/</code> instead of the core.</p>
+          <p>Your scripts and spell changes go in <code>packages/</code> instead of the core.</p>
           <div class="term">
             <pre><span class="c">lyracore</span> packages add example-script
 <span class="m"># load it into the running realm</span>

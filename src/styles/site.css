@@ -95,6 +95,7 @@ h1 {
 .lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
 .proof-note { margin-top: 16px; color: var(--ink-soft); }
 .proof-note a { margin-left: 12px; white-space: nowrap; }
+.footage-note { margin-top: 10px; margin-bottom: 0; font-size: 0.875rem; color: var(--ink-soft); }
 
 /* Lyra is the page's one decoration. It sits at the right end of the headline. */
 .lyra { position: absolute; pointer-events: none; overflow: visible; --lyra-line: 9; width: 84px; height: auto; right: max(var(--gutter), calc(50% - 512px)); top: clamp(20px, 4vh, 44px); }
@@ -144,6 +145,9 @@ h1 {
 .start ol > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
 .start h3 { margin: 0; font: 400 0.8125rem/1.4 var(--font-sans); color: var(--ink-soft); }
 .start pre { grid-column: 1 / -1; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--term); color: var(--term-ink); overflow-wrap: normal; }
+.start-needs { margin: 0; padding-top: 16px; font: 400 1.0625rem/1.6 var(--font-sans); }
+.start-needs + .start-needs { padding-top: 4px; }
+.start-needs + .start-note { padding-top: 10px; }
 .start-note { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding-top: 16px; font: 400 1.0625rem/1.6 var(--font-sans); }
 @media (max-width: 860px) { .start ol { grid-template-columns: minmax(0, 1fr); } }
 

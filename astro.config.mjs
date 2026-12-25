@@ -1,14 +1,23 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { previewTags } from "./src/lib/site.ts";
+
+const site = "https://lyracoreproject.github.io";
 
 export default defineConfig({
-  site: "https://lyracoreproject.github.io",
+  site,
   redirects: { "/docs": "/docs/quickstart/" },
   integrations: [
     starlight({
       title: "LyraCore",
       favicon: "/favicon.svg",
-      head: [{ tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } }],
+      // Starlight adds its own twitter:card.
+      head: [
+        { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+        { tag: "link", attrs: { rel: "alternate", type: "application/rss+xml", title: "LyraCore blog", href: "/blog/rss.xml" } },
+        ...previewTags(site).map((attrs) => ({ tag: "meta", attrs })),
+      ],
       customCss: ["./src/styles/docs.css"],
       // Code blocks keep the landing page's dark terminal in both themes.
       expressiveCode: {
@@ -30,6 +39,7 @@ export default defineConfig({
       },
       components: {
         Header: "./src/components/DocsHeader.astro",
+        Footer: "./src/components/DocsFooter.astro",
         // Starlight shows these in the phone menu.
         SocialIcons: "./src/components/IconLinks.astro",
       },

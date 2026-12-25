@@ -2,6 +2,7 @@
   "name": "lyracore-site",
   "type": "module",
   "private": true,
+  "license": "MIT OR Apache-2.0",
   "scripts": {
     "docs": "node scripts/pull-docs.mjs",
     "releases": "node scripts/pull-releases.mjs",
