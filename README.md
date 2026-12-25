@@ -14,14 +14,16 @@ npm run build    # static files in dist/
 npm test         # the release data, the docs source and their fallbacks
 ```
 
-A push to `main` deploys through `.github/workflows/deploy.yml`. The repository's Pages source must
-be set to GitHub Actions.
+[Deploy](.github/workflows/deploy.yml) runs on pushes to `main`, on manual dispatch and daily
+at 04:17 UTC to pick up docs and releases. Set the repository's Pages source to GitHub Actions.
 
 ## Documentation
 
 The pages under `/docs/` are written in LyraCore. `scripts/pull-docs.mjs` copies them at build time,
 from the tag of the newest full release, or of the newest pre-release until there is a full one.
 Before the first release, and when no list of releases can be read, they come from `main`.
+If any page at the selected tag is unavailable, the build retries the entire set from `main`.
+An explicit `LYRACORE_DOCS_REF` disables that fallback.
 [ADR 0004](docs/adr/0004-docs-follow-the-release.md) says why. To see the pages of a branch:
 
 ```bash

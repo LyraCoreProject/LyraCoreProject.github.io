@@ -18,12 +18,12 @@ hand.
 ## Decision
 
 Build the site with Astro. The landing page is one `.astro` file that builds to static HTML and CSS.
-When the documentation comes, add Starlight under `/docs` and give it the colour and type tokens in
-`src/styles/site.css`.
+Starlight serves the documentation under `/docs`. Its [stylesheet](../../src/styles/docs.css)
+matches the colour and type tokens in [site.css](../../src/styles/site.css).
 
 ## Consequences
 
-The page ships about twenty lines of JavaScript, for the copy buttons and the reload clip. Astro
+The page uses JavaScript for the copy buttons and demo recordings. Astro
 still accepts React components, so the reason ADR 0001 gave for React, the maintainer's daily
 familiarity, is kept for any interactive part added later.
 
