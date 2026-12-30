@@ -105,6 +105,14 @@ test("0.10 comes after 0.2, and a release's tag finds its milestone", () => {
   assert.ok(!isVersion("v0.2.1", "LyraCore 0.2"));
 });
 
+test("the summary is the first paragraph, together with a name on a line of its own before it", () => {
+  const summary = (description) => readMilestones([milestone(1, "0.2", [], { description })]).open[0].summary;
+  assert.equal(summary("# Heading\n\nWhat it is.\n\nMore."), "What it is.");
+  assert.equal(summary("**Exodus**\n\nWhat it is.\n\nMore."), "**Exodus**\n\nWhat it is.");
+  assert.equal(summary("**Exodus** is the name.\n\nMore."), "**Exodus** is the name.");
+  assert.equal(summary("**Exodus**"), "**Exodus**");
+});
+
 test("the parts come from the description, and issues in none of them come last", () => {
   const description = "What it is.\n\n- First: things: #1-#3, #9\n* Second: #3–#5\n- Nothing in it: #70\n- A point without issues\n";
   assert.equal(readParts(description).text, "What it is.\n\n- A point without issues");

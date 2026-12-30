@@ -69,6 +69,9 @@ Every [milestone in LyraCore](https://github.com/LyraCoreProject/LyraCore/milest
 the milestone on GitHub and give it issues. Its page appears with the next build; this repository does
 not change. A closed milestone keeps its page, moves to "Finished" and links to its release.
 
+The Roadmap page shows the first paragraph of the description. To give a version a name, put it in bold
+on a line of its own above that paragraph.
+
 To group a milestone's issues, put a list like this in its description on GitHub:
 
 ```markdown
