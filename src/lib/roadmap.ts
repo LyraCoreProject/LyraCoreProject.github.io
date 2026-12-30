@@ -41,6 +41,7 @@ export interface Milestone {
   url: string;
   /** The description without its list of parts. */
   text: string;
+  /** Its first paragraph, with the milestone's name when a line such as "**Exodus**" comes before it. */
   summary: string;
   /** Empty when the milestone has no issues; one part without a name when it lists no parts. */
   parts: Part[];
@@ -71,6 +72,11 @@ export function readNeeds(body: string) {
   const numbers = lines.map((line) => Number(line.match(/^\s*[-*+]\s+(?:\[[ x]\]\s+)?#(\d+)\s*$/i)?.[1]));
   if (!section || numbers.some(Number.isNaN)) return { text: body, needs: [] };
   return { text: body.replace(section[0], "").trim(), needs: [...new Set(numbers)] };
+}
+
+function readSummary(text: string) {
+  const paragraphs = text.split(/\n\s*\n/).filter((block) => !/^\s*(#|[-*+] )/.test(block));
+  return paragraphs.slice(0, /^\s*\*\*[^*\n]+\*\*\s*$/.test(paragraphs[0] ?? "") ? 2 : 1).join("\n\n");
 }
 
 function readIssues(all: IssueData[]): Issue[] {
@@ -124,7 +130,7 @@ export function readMilestones(all: MilestoneData[]) {
       open,
       url,
       text,
-      summary: text.split(/\n\s*\n/).find((block) => !/^\s*(#|[-*+] )/.test(block)) ?? "",
+      summary: readSummary(text),
       parts: intoParts(read, parts),
       issues: read,
     };
