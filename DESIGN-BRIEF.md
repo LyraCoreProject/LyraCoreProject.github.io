@@ -97,8 +97,10 @@ belongs".
     The maintainer preferred the band. The panels also pushed the recording more than 550 px down; the band
     pushes it about 300 px.
   - The trailer. It is used elsewhere.
-- **Nothing before the Release.** The page and the band go live with 0.2. Until GitHub has the release, the built
-  site has neither.
+- **Coming soon.** The page and the band can go live before 0.2 is out. Until GitHub has the release, a plain
+  label "Coming soon" stands where the button "Get 0.2" will be, and the last section points to the Discord. The
+  label leads nowhere, so it does not look like a button. With the release, the install commands, the notes and
+  the button appear by themselves. The front page's install commands stay those of the newest release.
 - **Numbers.** Each comparison shows the large multiplier and, smaller, the scene where the gain is less. The
   bars of both have one scale. How it was measured is one click away.
 

@@ -1,11 +1,11 @@
 // Write on the page: with `npm run dev`, the texts of src/copy/transfusion.json can be changed where they
 // stand, with the Edit button. This is the half that saves them. It writes two things only: that file, and
-// its history in .copy-history/. It exists in the local development server; `npm run build` adds nothing.
+// the folder .copy-history/ with its history and the state of the switch "After release". It exists in the local development server; `npm run build` adds nothing.
 //
 //   GET  /__copy                 the copy as it is now
 //   GET  /__copy?history=<key>   the draft and the earlier wordings of one text
-//   POST /__copy                 one change: { op: "set" | "hide" | "add" | "remove" | "note", ... }
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+//   POST /__copy                 one change: { op: "set" | "hide" | "add" | "remove" | "note" | "release", ... }
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const snapshotEvery = 10 * 60_000;
@@ -50,6 +50,12 @@ export function createStore(root) {
   const change = (body) => {
     const copy = read();
     const { op, key, list, section } = body;
+    if (op === "release") {
+      const flag = resolve(history, "after-release");
+      if (body.after === true) writeFileSync(flag, "");
+      else rmSync(flag, { force: true });
+      return copy;
+    }
     const entry = { at: new Date().toISOString(), op };
     if (op === "set") {
       if (!own(copy.text, key)) throw new Refused(400, "The copy file has no text with this key.");

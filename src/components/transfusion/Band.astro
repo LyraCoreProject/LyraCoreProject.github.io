@@ -5,15 +5,17 @@ import { Image } from "astro:assets";
 import nameFont from "@fontsource/anton/files/anton-latin-400-normal.woff2?url";
 import "../../styles/transfusion.css";
 import art from "../../assets/transfusion/art.webp";
-import { transfusionHref } from "../../lib/transfusion";
+import { editable } from "../../lib/copy";
+import { getTransfusion, stateOf, transfusionHref } from "../../lib/transfusion";
 import Copy from "../Copy.astro";
 import Part from "../Part.astro";
 
 interface Props { small?: boolean }
 const { small = false } = Astro.props;
+const state = editable({ "data-release": stateOf(await getTransfusion()) });
 ---
 
-<Part name="home" class:list={["transfusion", "band-shape", "news", { small }]} aria-labelledby="news">
+<Part name="home" class:list={["transfusion", "band-shape", "news", { small }]} aria-labelledby="news" {...state}>
   <link rel="preload" href={nameFont} as="font" type="font/woff2" crossorigin />
   <Image class="picture" src={art} alt="" widths={[440, 760, 1012]} sizes={small ? "232px" : "(max-width: 860px) 291px, 506px"} loading="eager" />
   <div class="words">

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -11,7 +11,7 @@ const site = () => {
   mkdirSync(join(root, "src/copy"), { recursive: true });
   const file = join(root, "src/copy/transfusion.json");
   writeFileSync(file, JSON.stringify({ text: { "hero.line": "Draft", "method.a": "One" }, lists: { method: ["a"] }, hidden: [], notes: {} }));
-  return { store: createStore(root), saved: () => JSON.parse(readFileSync(file, "utf8")) };
+  return { root, store: createStore(root), saved: () => JSON.parse(readFileSync(file, "utf8")) };
 };
 
 test("a text is saved, and its earlier wordings are kept", () => {
@@ -28,6 +28,17 @@ test("a text that changed in the file is not overwritten, and only known texts a
   assert.throws(() => store.change({ op: "set", key: "hero.line", from: "Old", to: "New" }), { status: 409 });
   for (const key of ["other", "__proto__", undefined]) assert.throws(() => store.change({ op: "set", key, from: "", to: "New" }), { status: 400 });
   assert.throws(() => store.change({ op: "hide", section: "../x", hidden: true }), { status: 400 });
+  assert.deepEqual(saved(), before);
+});
+
+test("the switch for the time after the Release leaves the copy alone", () => {
+  const { store, saved, root } = site();
+  const before = saved();
+  const flag = join(root, ".copy-history/after-release");
+  for (const after of [true, true, false, false]) {
+    store.change({ op: "release", after });
+    assert.equal(existsSync(flag), after);
+  }
   assert.deepEqual(saved(), before);
 });
 

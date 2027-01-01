@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
 import source from "../content/milestones.json";
 import { order } from "./release-notes";
@@ -12,8 +13,11 @@ export async function getPosts() {
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** For `npm run dev` only: with the switch beside the Edit button, the site is as it will be once 0.2 is out. */
+const afterRelease = () => import.meta.env.DEV && existsSync(".copy-history/after-release");
+
 export async function getReleases() {
-  const releases = await getCollection("releases");
+  const releases = await getCollection("releases", ({ data }) => !data.sample || afterRelease());
   const byDate = releases.map((entry) => ({ entry, date: entry.data.date, prerelease: entry.data.prerelease }));
   const { lead, others } = order(byDate);
   return { lead: lead?.entry, others: others.map(({ entry }) => entry) };

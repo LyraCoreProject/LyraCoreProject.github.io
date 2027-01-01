@@ -2,14 +2,14 @@
 import { getPosts, getReleases } from "./content";
 import { releasesOf } from "./release-notes";
 
-/** To move the page, change this and the address in src/pages/releases/[version].astro. A release's own page is
+/** To move the page, change this and the place of src/pages/releases/0.2.astro. A release's own page is
  *  named after its tag, /releases/v0.2.0/, so the two addresses are never the same. */
 export const transfusionHref = "/releases/0.2/";
 
 /**
- * The one condition for the page and for the band on the front page. It is a fact from GitHub: 0.2 is out when
- * a full release v0.2.x has the archive that the install commands download. Until then this is `undefined`, and
- * the built site has neither. `npm run dev` always has a 0.2: see the sample in src/content.config.ts.
+ * The one condition between "Coming soon" and the page with the install commands. It is a fact from GitHub: 0.2
+ * is out when a full release v0.2.x has the archive that the install commands download. Until then this is
+ * `undefined`. `npm run dev` has a switch to see the site after the Release: see `afterRelease` in content.ts.
  */
 export async function getTransfusion() {
   const { lead, others } = await getReleases();
@@ -28,3 +28,6 @@ export async function getTransfusion() {
 }
 
 export type Transfusion = NonNullable<Awaited<ReturnType<typeof getTransfusion>>>;
+
+/** For the editor of the local server, which offers its switch until 0.2 is really out. */
+export const stateOf = (release?: Transfusion) => (!release ? "soon" : release.newest.data.sample ? "sample" : "out");

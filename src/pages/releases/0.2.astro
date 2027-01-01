@@ -1,6 +1,7 @@
 ---
-// The page of LyraCore 0.2, "Transfusion", at /releases/0.2/. It exists once 0.2 is out. It tells what the
-// release is about. The facts from GitHub, with the notes and the files, stay on the page of the tag.
+// The page of LyraCore 0.2, "Transfusion". It tells what the release is about, and until 0.2 is out it says
+// "Coming soon" where the install commands will be. The facts from GitHub, with the notes and the files, stay
+// on the page of the tag.
 import { Image } from "astro:assets";
 import "../../styles/transfusion.css";
 import eye from "../../assets/transfusion/eye.webp";
@@ -13,23 +14,20 @@ import Comparison from "../../components/transfusion/Comparison.astro";
 import GetIt from "../../components/transfusion/GetIt.astro";
 import Page from "../../layouts/Page.astro";
 import { editable, readCopy } from "../../lib/copy";
-import { getTransfusion, type Transfusion } from "../../lib/transfusion";
+import { discord } from "../../lib/site";
+import { getTransfusion, stateOf } from "../../lib/transfusion";
 
-export async function getStaticPaths() {
-  const release = await getTransfusion();
-  return release ? [{ params: { version: "0.2" }, props: { release } }] : [];
-}
-
-interface Props { release: Transfusion }
-const { release } = Astro.props;
+const release = await getTransfusion();
 const { text, lists, hidden } = readCopy();
 // "How it was measured" has items named after a section, such as "crowd". They come and go with it.
 const method = lists.method.filter((id) => import.meta.env.DEV || !hidden.includes(id));
+// The docs follow the newest release, so the guide has its section about 0.2 only once 0.2 is out.
+const guide = release ? {} : { "/docs/updating/#from-01-to-02": "/docs/updating/" };
 const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(100vw - 40px), 208px" };
 ---
 
 <Page title={`${text["hero.version"]} ${text["hero.name"]}`} description={text["hero.what"]} wide>
-  <div class="transfusion release">
+  <div class="transfusion release" {...editable({ "data-release": stateOf(release) })}>
     <div class="band-shape" aria-hidden="true"></div>
     <header>
       <h1><Copy k="hero.version" /> <Copy k="hero.name" /></h1>
@@ -38,7 +36,7 @@ const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(1
     <div class="side">
       <Image class="poster" src={poster} widths={[400, 760, 1120]} sizes="(max-width: 860px) calc(100vw - 40px), 400px" loading="eager" fetchpriority="high"
         alt="Poster for Transfusion, LyraCore 0.2. A figure with purple hair stands beside a worn machine. A glowing red cable runs out of the machine." />
-      <p class="act"><a href="#get"><Copy k="hero.action" /></a></p>
+      <p class="act">{release ? <a href="#get"><Copy k="hero.action" /></a> : <Copy k="hero.soon" class="soon" />}</p>
     </div>
     <div class="body">
       <Part name="changed" class="pictured">
@@ -56,7 +54,7 @@ const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(1
       </Part>
       <Part name="crowd"><Copy k="crowd.title" as="h2" /><Copy k="crowd.text" as="p" /></Part>
       <Part name="stayed" class="pictured">
-        <div><Copy k="stayed.title" as="h2" /><Copy k="stayed.text" as="p" /><Copy k="stayed.crash" as="p" /></div>
+        <div><Copy k="stayed.title" as="h2" /><Copy k="stayed.text" as="p" /><Copy k="stayed.crash" as="p" links={guide} /></div>
         <Image src={plug} {...beside} />
       </Part>
       <Part name="crash" class="pictured">
@@ -68,7 +66,14 @@ const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(1
         <Copy k="before.title" as="h2" />
         <ul class="plain" {...editable({ "data-list": "before" })}>{lists.before.map((id) => <li {...editable({ "data-item": id })}><Copy k={`before.${id}`} /></li>)}</ul>
       </Part>
-      <Part name="end" id="get"><GetIt release={release} /></Part>
+      {release ? (
+        <Part name="end" id="get"><GetIt release={release} /></Part>
+      ) : (
+        <Part name="soon">
+          <Copy k="soon.title" as="h2" /><Copy k="soon.text" as="p" />
+          <p class="act"><a href={discord}><Copy k="soon.discord" /></a></p>
+        </Part>
+      )}
     </div>
   </div>
 </Page>
@@ -93,6 +98,8 @@ const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(1
   .act { margin: 0; }
   .act a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--violet); color: var(--ground); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 0.15s ease, transform 0.15s ease-out; }
   .act a:active { transform: scale(0.97); }
+  /* A label in the place of the button. It leads nowhere, so it has nothing of a button or a link. */
+  .soon { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
   @media (hover: hover) { .act a:hover { background: color-mix(in oklch, var(--violet) 85%, var(--ink)); } }
 
   section { padding: 32px 0 36px; border-top: 1px solid var(--rule); }

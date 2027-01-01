@@ -439,6 +439,18 @@ function setEditing(next: boolean) {
 toggle.addEventListener("click", () => setEditing(!editing));
 addEventListener("resize", place);
 
+// Until 0.2 is out, a second switch shows the site as it will be after the Release, with a made-up release.
+const state = document.querySelector<HTMLElement>("[data-release]")?.dataset.release;
+if (state === "soon" || state === "sample") {
+  const after = document.createElement("button");
+  after.type = "button";
+  after.setAttribute("role", "switch");
+  after.setAttribute("aria-checked", String(state === "sample"));
+  after.textContent = "After release";
+  after.addEventListener("click", () => void request({ op: "release", after: state === "soon" }).then(() => location.reload(), (error) => say("failed", error.message)));
+  toggle.before(after);
+}
+
 // ---------------------------------------------------------------- reloads
 
 // Astro reloads the page when a source file changes. While the cursor is in a text, that waits.
