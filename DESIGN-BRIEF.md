@@ -224,6 +224,5 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   editor window. A retake waits on a fix in Meld.
 - **When the band goes away,** the first screen has no picture. *Proposed:* the reload recording then moves up
   again, under the headline.
-- **Naming a rival.** This brief says that no rival is named, and the page of 0.2 compares itself with vMaNGOS.
-  The maintainer has not decided whether the name stays.
-- The address of the 0.2 page, `/releases/0.2/`, is not confirmed.
+- **Naming a rival.** This brief says that no rival is named. The page of 0.2 is an exception: it compares its
+  CPU time with vMaNGOS and says how that was measured.
