@@ -38,7 +38,7 @@ Packages added with one command (yes, it shows "content without core edits").
 - **First screen.** Icon and name. Tagline: "A vanilla server built for change". One sentence
   saying what it is. Then the install commands. While a release has a band, the band is above all of this. Until
   2027-01-01 the live reload recording stood here.
-- **Right after it.** "Try the early release": the install line and `lyracore doctor`, `dev up`,
+- **Right after it.** "Try version 0.1.2", with the number of the newest release: the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
   quickstart. From the first release on, the commands are the README's for the Official Release at
   that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
@@ -116,7 +116,7 @@ them. Another release does not inherit them. Red marks only what 0.2 gains; viol
 | Run a realm, build on it, or contribute | Run a realm leads. Contributing is out "for now". |
 | Compare with rival cores, or show strengths | Show strengths. No rival is named. |
 | "I can build on this easily" or "this runs on SpacetimeDB" | Building wins. SpacetimeDB is "cool for the nerds" and gets a short section lower down. |
-| Honest warning box, or a page that does not look like a hassle | No box. The words "early release" in the action carry the status. |
+| Honest warning box, or a page that does not look like a hassle | No box. Until 2027-01-01 the words "early release" in the action carried the status. The heading now names the version, and the quickstart and the notes carry it. |
 | One guide or two | One. The site links to `docs/quickstart.md` until the docs section exists. |
 
 ## Tone

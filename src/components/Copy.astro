@@ -4,11 +4,9 @@
 import { editable, readCopy } from "../lib/copy";
 import { toMarkup } from "../lib/marks";
 
-// `links` gives an address in the text another target. The editor shows and saves the address in the file.
-interface Props { k: string; as?: string; links?: Record<string, string>; [attribute: string]: unknown }
-const { k, as: Tag = "span", links = {}, ...rest } = Astro.props;
+interface Props { k: string; as?: string; [attribute: string]: unknown }
+const { k, as: Tag = "span", ...rest } = Astro.props;
 const text = readCopy().text[k];
 if (text === undefined) throw new Error(`src/copy/transfusion.json has no text "${k}".`);
-const linked = Object.entries(links).reduce((now, [from, to]) => now.replaceAll(`](${from})`, `](${to})`), text);
 ---
-{(text || import.meta.env.DEV) && <Tag {...rest} {...editable({ "data-text": k })} set:html={toMarkup(linked)} />}
+{(text || import.meta.env.DEV) && <Tag {...rest} {...editable({ "data-text": k })} set:html={toMarkup(text)} />}
