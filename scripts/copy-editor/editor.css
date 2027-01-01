@@ -43,5 +43,5 @@
 
 /* The built site leaves these out. Here they stay in the page, so that they can come back. */
 html:not([data-copy-editing]) [data-text]:empty { display: none; }
-[data-part][hidden] { display: none !important; }
+:is([data-part], [data-item])[hidden] { display: none !important; }
 [data-copy-editing] .whole-link::after { content: none !important; }

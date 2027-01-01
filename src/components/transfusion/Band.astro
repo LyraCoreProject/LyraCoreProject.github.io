@@ -38,7 +38,7 @@ const { small = false } = Astro.props;
   @media (hover: hover) { a:hover { color: #fff; } }
   /* The whole band opens the page. */
   .whole-link::after { content: ""; position: absolute; inset: -400px -100vw; }
-  /* Where the line does not fit beside the version, it breaks after its first sentence. */
+  /* Where the line needs two rows, it breaks after "An influx of speed". */
   @media (max-width: 1120px) { .line { max-width: 18em; } }
 
   .small { min-height: 0; }
@@ -52,7 +52,7 @@ const { small = false } = Astro.props;
     .picture { left: auto; right: 0; height: 190px; }
     .words { margin-left: var(--gutter); padding: 196px 0 58px; }
     .name { margin-left: -0.09em; font-size: min(17.4vw, 5.5rem); }
-    .line { margin-top: 8px; font-size: 1.0625rem; }
+    .line { max-width: 16em; margin-top: 8px; font-size: 1.0625rem; }
     .go { margin-top: 2px; }
     a { display: inline-flex; align-items: center; min-height: 44px; }
     .small .picture { display: none; }

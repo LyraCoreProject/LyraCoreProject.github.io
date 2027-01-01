@@ -76,6 +76,10 @@ function sync() {
         item.dataset.item = id;
         item.querySelector<HTMLElement>("[data-text]")!.dataset.text = `${name}.${id}`;
       }
+      // An item named after a section goes with it.
+      const off = copy.hidden.includes(id);
+      item.toggleAttribute("data-off", off);
+      item.hidden = off && !editing;
       if (list.children[at] !== item) list.insertBefore(item, list.children[at] ?? null);
     });
   }

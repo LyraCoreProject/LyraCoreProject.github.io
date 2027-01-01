@@ -16,7 +16,9 @@ import { editable, readCopy } from "../../lib/copy";
 import { getTransfusion } from "../../lib/transfusion";
 
 const release = await getTransfusion();
-const { text, lists } = readCopy();
+const { text, lists, hidden } = readCopy();
+// "How it was measured" has items named after a section, such as "crowd". They come and go with it.
+const method = lists.method.filter((id) => import.meta.env.DEV || !hidden.includes(id));
 const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(100vw - 40px), 208px" };
 ---
 
@@ -43,7 +45,7 @@ const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(1
         <Copy k="numbers.conditions" as="p" class="soft" />
         <details>
           <summary><Copy k="method.title" /></summary>
-          <ul {...editable({ "data-list": "method" })}>{lists.method.map((id) => <li {...editable({ "data-item": id })}><Copy k={`method.${id}`} /></li>)}</ul>
+          <ul {...editable({ "data-list": "method" })}>{method.map((id) => <li {...editable({ "data-item": id, hidden: hidden.includes(id) })}><Copy k={`method.${id}`} /></li>)}</ul>
         </details>
       </Part>
       <Part name="crowd"><Copy k="crowd.title" as="h2" /><Copy k="crowd.text" as="p" /></Part>
