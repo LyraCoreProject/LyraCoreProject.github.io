@@ -28,24 +28,24 @@ Packages added with one command (yes, it shows "content without core edits").
 
 ## Jobs
 
-1. Get a realm running on my machine. Top task; it owns the one action. Since 2026-12-10 it sits
-   on the second screen, under the recording that gives a reason to do it.
+1. Get a realm running on my machine. Top task; it owns the one action. Since 2027-01-01 it follows
+   the headline directly.
 2. See how I would build my project on it: Packages, live reload, the World Editor.
 3. Find the Discord.
 
 ## Content and priority
 
 - **First screen.** Icon and name. Tagline: "A vanilla server built for change". One sentence
-  saying what it is. Then the live reload recording at full width: the source line and the watch
-  output beside the game. One line under it says what the recording shows and links to how live
-  reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
-- **Second screen.** "Try the early release": the install line and `lyracore doctor`, `dev up`,
+  saying what it is. Then the install commands. While a release has a band, the band is above all of this. Until
+  2027-01-01 the live reload recording stood here.
+- **Right after it.** "Try version 0.1.2", with the number of the newest release: the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
   quickstart. From the first release on, the commands are the README's for the Official Release at
   that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
-- **The proud part.** Live reload. It carries the argument, so its recording is the first picture
-  a visitor sees.
-- **Below, in order.** Live reload in two sentences, with `lyracore dev watch`. The World Editor,
+- **The proud part.** Live reload. It carries the argument. Its recording was the first picture a visitor sees
+  until 2027-01-01; the Transfusion band now has that place.
+- **Below, in order.** Live reload: a short text, then its recording at full width, with the source line and the
+  watch output beside the game. One line under it says what it shows and links to how it works. The World Editor,
   with its recording.
   Packages (`new` / `add` / `apply`, with a row of official Packages). A short "how it works" with
   one diagram. Discord. Importing the real world and the requirements were moved to the docs on
@@ -54,7 +54,7 @@ Packages added with one command (yes, it shows "content without core edits").
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
   `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. Comparison with other
   cores. A warning box. News stays off the landing page; since 2026-12-23 it has the Blog and
-  Releases sections.
+  Releases sections. One exception since 2027-01-01: the band for LyraCore 0.2, described below.
 - **Top bar.** Decided on 2026-12-23: Docs, Blog and Releases as words beside the name, then Discord
   and GitHub as their own marks at the far end. It is the same on every page. The docs add search
   and the theme choice.
@@ -77,6 +77,44 @@ Packages added with one command (yes, it shows "content without core edits").
   post. The page says which issues are ready to pick up, without asking for contributors. Roadmap is the
   fourth word in the top bar. On a phone the two icons move up beside the name, and the docs' bar leaves
   out its own word.
+  - The list was changed on 2027-01-01, from prototypes. The large versions are the story, so the version that
+    is being worked on gets the space and its poster, and each other version is a compact row. A patch version
+    is a line under the version that it follows. Only the current version has a bar: an empty bar over one or
+    two issues says little.
+  - Turned down: the same row for every version (a patch looked as important as a large version), one line
+    through all versions (the finished ones stay on top and push the current one down), the posters on a
+    shelf (one version at a time, and most versions have no poster).
+
+## LyraCore 0.2, "Transfusion"
+
+Decided on 2027-01-01 from prototypes: three release pages and three ways to lead to them from the front page.
+The update has its own poster, and the maintainer wanted its page "to tell its own story but feel like it
+belongs".
+
+- **Chosen for the release's page:** the site's own page with the poster beside it, like a record sleeve. The
+  text stays on lavender, in the site's type.
+- **Chosen for the front page:** a dark band over the headline, with the poster's picture and the name in the
+  poster's lettering. It is news, so it is temporary: it shrinks or goes when the news is old.
+- **One story.** The release's page starts with the same band at the same height. On the click the band stays,
+  and its picture becomes the poster. With reduced motion the page changes at once.
+- **Turned down.**
+  - For the release's page, a dark page with the cable running down it, and a comic with a panel for every
+    scene. The maintainer preferred the sleeve. Both also put most of the page outside the site's look.
+  - For the front page, a row with a small poster under the headline, and a first screen made of three panels.
+    The maintainer preferred the band. The panels also pushed the recording more than 550 px down; the band
+    pushes it about 300 px.
+  - The trailer. It is used elsewhere.
+- **Coming soon.** The page and the band can go live before 0.2 is out. Until GitHub has the release, a plain
+  label "Coming soon" stands where the button "Get 0.2" will be, and the last section points to the Discord. The
+  label leads nowhere, so it does not look like a button. With the release, the install commands, the notes and
+  the button appear by themselves. The front page's install commands stay those of the newest release.
+- **Numbers.** Each comparison shows the large multiplier and, smaller, the scene where the gain is less. The
+  bars of both have one scale. How it was measured is one click away.
+
+**An exception, for this release only.** The dark band, the illustration and the display lettering break *Look
+and feel* (no dark page, real captures only, no display lettering) and principle 2. They are allowed on the band
+and on the release's page, and nowhere else. `src/styles/transfusion.css` holds the values that belong only to
+them. Another release does not inherit them. Red marks only what 0.2 gains; violet still marks the one action.
 
 ## What loses
 
@@ -85,7 +123,7 @@ Packages added with one command (yes, it shows "content without core edits").
 | Run a realm, build on it, or contribute | Run a realm leads. Contributing is out "for now". |
 | Compare with rival cores, or show strengths | Show strengths. No rival is named. |
 | "I can build on this easily" or "this runs on SpacetimeDB" | Building wins. SpacetimeDB is "cool for the nerds" and gets a short section lower down. |
-| Honest warning box, or a page that does not look like a hassle | No box. The words "early release" in the action carry the status. |
+| Honest warning box, or a page that does not look like a hassle | No box. Until 2027-01-01 the words "early release" in the action carried the status. The heading now names the version, and the quickstart and the notes carry it. |
 | One guide or two | One. The site links to `docs/quickstart.md` until the docs section exists. |
 
 ## Tone
@@ -124,8 +162,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 ## Look and feel
 
-- **Direction picked (2026-12-10):** proof first. A flat lavender page whose first picture is the
-  reload recording. No sky, no glass, no colour washes. Surfaces are flat: a hairline border or a
+- **Direction picked (2026-12-10):** proof first. A flat lavender page whose first picture was the
+  reload recording; since 2027-01-01 the recording is in the section "Live reload". No sky, no glass, no colour washes. Surfaces are flat: a hairline border or a
   solid dark block. Only the header, which floats while the page scrolls, has a shadow.
 - **Directions turned down.**
   - The night sky with glass (live until 2026-12-10): a ribbon orbit, stars, comets, a glass
@@ -154,8 +192,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 1. New people in Discord arrive with a realm already running, and their first question is about
    building something, not "how do I install this" or "what is this".
 2. A builder who has never seen the project pastes the commands from the page and logs in with
-   their client. Since 2026-12-10 the commands are on the second screen, and the realmlist step
-   is in the quickstart, so this takes one scroll and one link. Test it by handing one person the
+   their client. Since 2027-01-01 the commands follow the headline, and the realmlist step
+   is in the quickstart, so this takes one link. Test it by handing one person the
    link.
 
 ## Principles
@@ -184,3 +222,7 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   Next and Mono until then.
 - The World Editor recording shows Meld's old "Restart the world server" dialog text and clips the
   editor window. A retake waits on a fix in Meld.
+- **When the band goes away,** the first screen has no picture. *Proposed:* the reload recording then moves up
+  again, under the headline.
+- **Naming a rival.** This brief says that no rival is named. The page of 0.2 is an exception: it compares its
+  CPU time with vMaNGOS and says how that was measured.

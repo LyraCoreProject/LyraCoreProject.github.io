@@ -1,13 +1,12 @@
 ---
-import { render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Install from "../../components/Install.astro";
 import ReleaseMeta from "../../components/ReleaseMeta.astro";
 import Page from "../../layouts/Page.astro";
-import { getPosts, getReleases, postHref, type Release } from "../../lib/content";
+import { getPosts, postHref, type Release } from "../../lib/content";
 
 export async function getStaticPaths() {
-  const { lead, others } = await getReleases();
-  return [lead, ...others].filter((release) => release !== undefined).map((release) => ({ params: { id: release.id }, props: { release } }));
+  return (await getCollection("releases")).map((release) => ({ params: { id: release.id }, props: { release } }));
 }
 
 interface Props { release: Release }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadReleases } from "../scripts/pull-releases.mjs";
-import { installable, opening, order, pageNotes, slugOf } from "../src/lib/release-notes.ts";
+import { installable, opening, order, pageNotes, releasesOf, slugOf } from "../src/lib/release-notes.ts";
 
 const fromApi = (over = {}) => ({
   tag_name: "v0.1.0", name: "LyraCore 0.1.0", published_at: "2027-01-15T12:00:00Z", prerelease: false,
@@ -76,4 +76,15 @@ test("install commands appear only for a release with the archive install.sh dow
   assert.equal(installable({ tag: "v0.1.0", assets }), undefined);
   assert.equal(installable({ tag: "nightly", assets }), undefined);
   assert.equal(slugOf("a/b c"), "a-b-c");
+});
+
+test("a version is out with its first full release that can be installed", () => {
+  const made = (tag, day, over = {}) => ({
+    tag, date: new Date(`2027-02-${day}`), prerelease: false,
+    assets: [{ name: `lyracore-${tag.slice(1)}-linux-x86_64.tar.gz`, size: 1, url: "" }], ...over,
+  });
+  const before = [made("v0.1.3", "01"), made("v0.2.0-beta.1", "02", { prerelease: true }), made("v0.20.0", "03"), made("v0.2.0", "04", { assets: [] })];
+  assert.deepEqual(releasesOf("0.2", before), []);
+  const [first, patch] = [made("v0.2.0", "05"), made("v0.2.1", "06")];
+  assert.deepEqual(releasesOf("0.2", [first, ...before.slice(0, 3), patch]), [patch, first]);
 });

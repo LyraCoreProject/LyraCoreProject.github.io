@@ -1,0 +1,64 @@
+{
+  "releases": [
+    {
+      "tag": "v0.2.1",
+      "name": "LyraCore 0.2.1",
+      "date": "2027-03-02T12:00:00Z",
+      "prerelease": false,
+      "url": "https://github.com/LyraCoreProject/LyraCore/releases/tag/v0.2.1",
+      "notes": "# LyraCore 0.2.1 release notes\n\nSample notes for 0.2.1. They are here to show the page after the Release.\n\n## Changes\n\n- A sample change.\n",
+      "assets": [
+        {
+          "name": "lyracore-0.2.1-linux-x86_64.tar.gz",
+          "size": 141917996,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.2.1/lyracore-0.2.1-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "lyracore-0.2.1-linux-x86_64.tar.gz.sha256",
+          "size": 101,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.2.1/lyracore-0.2.1-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "tag": "v0.2.0",
+      "name": "LyraCore 0.2.0",
+      "date": "2027-02-01T12:00:00Z",
+      "prerelease": false,
+      "url": "https://github.com/LyraCoreProject/LyraCore/releases/tag/v0.2.0",
+      "notes": "# LyraCore 0.2.0 release notes\n\nSample notes for 0.2.0. They are here to show the page after the Release.\n\n## Changes\n\n- A sample change.\n",
+      "assets": [
+        {
+          "name": "lyracore-0.2.0-linux-x86_64.tar.gz",
+          "size": 141917996,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.2.0/lyracore-0.2.0-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "lyracore-0.2.0-linux-x86_64.tar.gz.sha256",
+          "size": 101,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.2.0/lyracore-0.2.0-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "tag": "v0.1.2",
+      "name": "LyraCore 0.1.2",
+      "date": "2027-01-01T11:56:18Z",
+      "prerelease": false,
+      "url": "https://github.com/LyraCoreProject/LyraCore/releases/tag/v0.1.2",
+      "notes": "Sample notes.",
+      "assets": [
+        {
+          "name": "lyracore-0.1.2-linux-x86_64.tar.gz",
+          "size": 141917996,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.1.2/lyracore-0.1.2-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "lyracore-0.1.2-linux-x86_64.tar.gz.sha256",
+          "size": 101,
+          "url": "https://github.com/LyraCoreProject/LyraCore/releases/download/v0.1.2/lyracore-0.1.2-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    }
+  ]
+}

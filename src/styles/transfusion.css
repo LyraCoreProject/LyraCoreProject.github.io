@@ -1,0 +1,33 @@
+/* LyraCore 0.2, "Transfusion". An exception for this release, and DESIGN-BRIEF.md says why. Two places use
+   it: the band on the front page and the release's own page. Everything else there is the site's. */
+
+@font-face { font-family: "Anton"; src: url("@fontsource/anton/files/anton-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+
+.transfusion {
+  --band-ground: #01030c;
+  --band-ink: #ffe8c9;
+  /* What 0.2 gains: its multipliers and its bars, and nothing else. */
+  --gain: #c8102e;
+  /* The poster's lettering, for the name on the front page. */
+  --name-font: 400 1rem/1 "Anton", Impact, sans-serif;
+  /* The trailer's lettering, for the multipliers. */
+  --gain-font: 800 italic 1rem/0.82 "Barlow Condensed", "Arial Narrow", sans-serif;
+  /* The band is equally high on both pages, so that it stands still when the page opens. */
+  --band-height: 372px;
+  --band-slant: 44px;
+}
+:root[data-theme="dark"] .transfusion { --gain: #ff4d61; }
+
+.band-shape { color: var(--band-ink); background: var(--band-ground); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--band-slant)), 0 100%); }
+
+/* From the front page to the release and back: the band stays, and its picture becomes the poster. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.top { view-transition-name: top; }
+.band-shape { view-transition-name: band; }
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+/* The band is one surface. It changes its height and does not fade. */
+::view-transition-old(band) { animation: none; opacity: 0; }
+::view-transition-new(band) { animation: none; opacity: 1; height: 100%; }
+::view-transition-old(band-words), ::view-transition-old(page-words) { animation-duration: 120ms; }
+::view-transition-new(band-words), ::view-transition-new(page-words) { animation-delay: 160ms; animation-duration: 220ms; animation-fill-mode: both; }

@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { copyEditor } from "./scripts/copy-editor/server.mjs";
 import { previewTags } from "./src/lib/site.ts";
 
 const site = "https://lyracoreproject.github.io";
@@ -12,6 +13,7 @@ export default defineConfig({
   site,
   redirects: { "/docs": "/docs/quickstart/" },
   integrations: [
+    copyEditor(),
     starlight({
       title: "LyraCore",
       favicon: "/favicon.svg",
@@ -74,6 +76,7 @@ export default defineConfig({
             { label: "Importing the world", slug: "docs/importing-the-world" },
             { label: "Playing from another machine", slug: "docs/lan-play" },
             { label: "Running a local Realm", slug: "docs/local-realm" },
+            { label: "Updating a Realm", slug: "docs/updating" },
             ...(hasCommands ? [{ label: "Chat commands", slug: "docs/commands" }] : []),
           ],
         },

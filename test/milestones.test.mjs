@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadMilestones } from "../scripts/pull-milestones.mjs";
 import { titleHtml, toHtml } from "../src/lib/issue-text.ts";
-import { count, isVersion, readMilestones, readNeeds, readParts } from "../src/lib/roadmap.ts";
+import { count, intoVersions, isVersion, readMilestones, readNeeds, readParts, readWords, tally } from "../src/lib/roadmap.ts";
 
 const answer = (body, status = 200) => new Response(JSON.stringify(body), { status });
 const load = (fetch, env = {}) => loadMilestones({ env, fetch, warn: () => {}, now: new Date("2027-01-01T00:00:00Z") });
@@ -111,6 +111,39 @@ test("the summary is the first paragraph, together with a name on a line of its 
   assert.equal(summary("**Exodus**\n\nWhat it is.\n\nMore."), "**Exodus**\n\nWhat it is.");
   assert.equal(summary("**Exodus** is the name.\n\nMore."), "**Exodus** is the name.");
   assert.equal(summary("**Exodus**"), "**Exodus**");
+});
+
+test("a patch version goes under its large version, whether or not that one has a milestone", () => {
+  const closed = { open: false };
+  const { open, closed: done } = readMilestones([
+    milestone(1, "0.1.2", [], closed), milestone(2, "0.1.1", [], closed), milestone(3, "0.2", [], closed), milestone(4, "0.2.x"),
+    milestone(5, "0.10"), milestone(6, "0.3"), milestone(7, "0.3.10"), milestone(8, "0.3.2"), milestone(9, "Someday"),
+  ]);
+  assert.deepEqual(intoVersions([...open, ...done]).map(({ title, main, patches, open }) => [title, main?.open, patches.map(({ id }) => id), open]), [
+    ["LyraCore 0.1", undefined, ["0.1.1", "0.1.2"], false],
+    ["LyraCore 0.2", false, ["0.2.x"], true],
+    ["LyraCore 0.3", true, ["0.3.2", "0.3.10"], true],
+    ["LyraCore 0.10", true, [], true],
+    ["Someday", true, [], true],
+  ]);
+  assert.deepEqual(intoVersions([]), []);
+});
+
+test("the name and the first sentence come out of the summary", () => {
+  assert.deepEqual(readWords("**Transfusion**\n\n0.2 moves them. You can edit them."), { name: "Transfusion", text: "0.2 moves them. You can edit them.", first: "0.2 moves them." });
+  assert.deepEqual(readWords("**Transfusion** is the name"), { name: "", text: "**Transfusion** is the name", first: "**Transfusion** is the name" });
+  assert.deepEqual(readWords("**Transfusion**"), { name: "Transfusion", text: "", first: "" });
+  assert.deepEqual(readWords(""), { name: "", text: "", first: "" });
+});
+
+test("a version that has not begun shows only how many issues it has", () => {
+  const text = (...issues) => tally(readMilestones([milestone(1, "0.2", issues)]).open[0]).text;
+  const done = { state: "done" };
+  assert.equal(text(), "No issues yet");
+  assert.equal(text(issue(1)), "1 issue");
+  assert.equal(text(issue(1), issue(2, { labels: ["in progress"] })), "0 of 2 issues done");
+  assert.equal(text(issue(1, done), issue(2)), "1 of 2 issues done");
+  assert.equal(text(issue(1, done), issue(2, done), issue(3, { state: "dropped" })), "2 issues done");
 });
 
 test("the parts come from the description, and issues in none of them come last", () => {

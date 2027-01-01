@@ -1,0 +1,26 @@
+---
+// The end of the release's page: the install commands, the full notes, and the blog post once it is published.
+import { postHref, releaseHref } from "../../lib/content";
+import { discord } from "../../lib/site";
+import type { Transfusion } from "../../lib/transfusion";
+import Copy from "../Copy.astro";
+import Install from "../Install.astro";
+
+interface Props { release: Transfusion }
+const { release } = Astro.props;
+---
+
+<Copy k="end.title" as="h2" />
+<Install release={release.newest} />
+<Copy k="end.early" as="p" class="early" />
+<p class="links">
+  <a href={releaseHref(release.first)}><Copy k="end.notes" /></a>
+  {release.post && <a href={postHref(release.post)}><Copy k="end.story" /></a>}
+  <a href={discord}><Copy k="end.discord" /></a>
+</p>
+
+<style>
+  .early { margin-top: 20px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

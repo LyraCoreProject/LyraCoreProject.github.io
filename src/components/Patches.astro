@@ -1,0 +1,31 @@
+---
+// The patch versions of a large version, a line for each: how far it is, and what can be picked up.
+import { milestoneHref } from "../lib/content";
+import { tally, type Milestone } from "../lib/roadmap";
+
+interface Props { patches: Milestone[] }
+const { patches } = Astro.props;
+---
+
+{patches.length > 0 && (
+  <ul class="patches">
+    {patches.map((patch) => {
+      const { text, ready } = tally(patch);
+      return (
+        <li>
+          <a href={milestoneHref(patch)} aria-label={patch.title}>{patch.title.replace(/^LyraCore /, "")}</a>
+          <span>{text}</span>
+          {ready > 0 && <span class="ready">{ready} ready to pick up</span>}
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+<style>
+  .patches { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  a { padding: 6px 0; color: var(--ink); }
+  .ready { color: var(--ink); }
+  @media (pointer: coarse) { a { padding: 11px 12px 11px 0; } }
+</style>

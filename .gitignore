@@ -4,3 +4,6 @@ dist/
 src/content/docs/docs/
 src/content/releases.json
 src/content/milestones.json
+.copy-history/
+# Posters of later versions, which are not public yet. README.md says how the roadmap uses them.
+/posters/

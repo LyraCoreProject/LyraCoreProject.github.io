@@ -11,7 +11,7 @@ what the page says or how it looks.
 npm install
 npm run dev      # local preview with reload
 npm run build    # static files in dist/
-npm test         # the release and milestone data, the docs source and their fallbacks
+npm test         # the release and milestone data, the docs source, their fallbacks and the copy editor
 ```
 
 A push to `main` deploys through `.github/workflows/deploy.yml`. The repository's Pages source must
@@ -62,15 +62,41 @@ answer, the build uses the list the live site published last, at `/releases/data
 LYRACORE_RELEASES_FILE=test/fixtures/releases.json npm run dev
 ```
 
+## LyraCore 0.2, "Transfusion"
+
+The band on the front page (`src/components/transfusion/Band.astro`) opens the release's page,
+`/releases/0.2/` (`src/pages/releases/0.2.astro`). `src/lib/transfusion.ts` holds the address. The facts
+from GitHub stay on the page of the tag, such as `/releases/v0.2.0/`.
+
+Both read their words from `src/copy/transfusion.json`. With `npm run dev` they have an Edit button: change
+a text where it stands, hide a section, or leave a note. It saves to that file and keeps the earlier wordings
+in `.copy-history/`, which is not in the repository. The built site has no trace of the editor.
+
+Until GitHub has a full release `v0.2.x` with its Linux archive, the page says "Coming soon". Then the install
+commands and the notes appear by themselves. `getTransfusion()` in `src/lib/transfusion.ts` is the one condition.
+With `npm run dev`, the switch "After release" beside the Edit button shows that version with a made-up release
+`v0.2.0`: its number, notes, date and files are not real. A build never has the switch or that release. To build
+the site as it is after the Release, for a look only:
+
+```bash
+LYRACORE_RELEASES_FILE=test/fixtures/releases-after-0.2.json npm run build
+```
+
+To make the band a low strip, write `<Band small />` in `src/pages/index.astro`. To end it, remove the band there.
+
 ## Roadmap
 
 Every [milestone in LyraCore](https://github.com/LyraCoreProject/LyraCore/milestones) has a page under
 `/roadmap/`, named after its title: the milestone `0.1.1` is at `/roadmap/0.1.1/`. To add one, create
 the milestone on GitHub and give it issues. Its page appears with the next build; this repository does
-not change. A closed milestone keeps its page, moves to "Finished" and links to its release.
+not change. A closed milestone keeps its page and links to its release.
 
-The Roadmap page shows the first paragraph of the description. To give a version a name, put it in bold
-on a line of its own above that paragraph.
+The first large version that is open gets the large place on the Roadmap page, with the first paragraph of its
+description and the issues in progress. The one after it has a row with the same paragraph, and later ones only
+its first sentence. To give a version a name, put it in bold on a line of its own above that paragraph.
+
+A patch version such as `0.2.1` or `0.2.x` is a line under `0.2`, from its number alone. A version moves to
+"Finished" when its patch versions are closed too.
 
 To group a milestone's issues, put a list like this in its description on GitHub:
 
@@ -78,6 +104,10 @@ To group a milestone's issues, put a list like this in its description on GitHub
 - Package tools: #1993-#2007
 - Running a Realm: #2036-#2039, #2050
 ```
+
+A large version can have a poster, shown in the list and on its page. `src/lib/posters.ts` names the public ones.
+One that is not public yet goes into `posters/`, which git ignores: `posters/0.5.png`, and in `posters/posters.json`
+what it shows, such as `{ "0.5": "…" }`. Only builds on a machine that has the folder show it.
 
 Issues in no group come last, under "Other issues". Without such a list there is one list of issues.
 

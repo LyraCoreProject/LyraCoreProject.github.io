@@ -4,7 +4,17 @@ import { z } from "astro/zod";
 import { glob, type Loader } from "astro/loaders";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
-import { opening, pageNotes, slugOf, type ReleaseData } from "./lib/release-notes";
+import { opening, pageNotes, releasesOf, slugOf, type ReleaseData } from "./lib/release-notes";
+
+/**
+ * For `npm run dev` only: until GitHub has a 0.2, a made-up v0.2.0 joins the list, marked as a sample. The
+ * pages show it only with the switch beside the Edit button. It goes into no file, and a build never reads it.
+ */
+async function withSample(releases: ReleaseData[]) {
+  if (!import.meta.env.DEV || releasesOf("0.2", releases.map((release) => ({ ...release, date: new Date(release.date) }))).length) return releases;
+  const sample = JSON.parse(await readFile("test/fixtures/releases-after-0.2.json", "utf8")).releases as ReleaseData[];
+  return [...sample.filter(({ tag }) => tag === "v0.2.0").map((release) => ({ ...release, sample: true })), ...releases];
+}
 
 /** Reads the list that scripts/pull-releases.mjs wrote and renders each release's notes. */
 const releasesLoader: Loader = {
@@ -12,7 +22,7 @@ const releasesLoader: Loader = {
   load: async ({ store, parseData, renderMarkdown }) => {
     const { releases } = JSON.parse(await readFile("src/content/releases.json", "utf8"));
     store.clear();
-    for (const release of (releases ?? []) as ReleaseData[]) {
+    for (const release of await withSample(releases ?? [])) {
       const id = slugOf(release.tag);
       const start = opening(release.notes);
       const data = await parseData({
@@ -58,6 +68,8 @@ export const collections = {
       /** Rendered: what the list shows of the notes, and whether that is all of them. */
       opening: z.string(),
       whole: z.boolean(),
+      /** Made up, for `npm run dev`. */
+      sample: z.boolean().default(false),
     }),
   }),
 };
