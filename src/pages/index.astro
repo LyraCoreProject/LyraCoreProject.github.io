@@ -16,6 +16,8 @@ import { getTransfusion } from "../lib/transfusion";
 // download, they are the ones in the README on main.
 const { lead } = await getReleases();
 const released = lead && installable(lead.data) ? lead.data.tag : undefined;
+// 0.2, once it is out. Since then the game rules are a native library.
+const transfusion = await getTransfusion();
 const docs = `${repo}/blob/${released ?? "main"}/docs`;
 const packages = "https://github.com/LyraCoreProject/packages";
 
@@ -70,7 +72,7 @@ const description =
     <SiteHeader />
 
     <main id="main">
-      {(await getTransfusion()) && <Band />}
+      {transfusion && <Band />}
       <div class="hero">
         <!-- Lyra, small, at the right end of the headline. -->
         <svg class="lyra" viewBox="115 40 510 670" aria-hidden="true">
@@ -244,7 +246,7 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           <div class="arch-proc">
             <p>One SpacetimeDB process</p>
             <div class="arch-box"><b>Native Host</b><span>sockets, ciphers, framing</span></div>
-            <div class="arch-box hot"><b>Module</b><span>the game rules, as WASM</span><em>replaced on save</em></div>
+            <div class="arch-box hot"><b>Module</b><span>the game rules, as {transfusion ? "a native library" : "WASM"}</span><em>replaced on save</em></div>
             <div class="arch-box"><b>Shard <code>lyracore</code></b><span>accounts, characters, maps</span></div>
           </div>
           <div class="arch-feeds">
