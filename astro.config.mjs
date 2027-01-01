@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { copyEditor } from "./scripts/copy-editor/server.mjs";
 import { previewTags } from "./src/lib/site.ts";
 
 const site = "https://lyracoreproject.github.io";
@@ -12,6 +13,7 @@ export default defineConfig({
   site,
   redirects: { "/docs": "/docs/quickstart/" },
   integrations: [
+    copyEditor(),
     starlight({
       title: "LyraCore",
       favicon: "/favicon.svg",

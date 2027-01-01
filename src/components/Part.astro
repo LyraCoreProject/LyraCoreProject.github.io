@@ -1,0 +1,10 @@
+---
+// A section that can be hidden in src/copy/transfusion.json. The built site leaves it out; the local server
+// keeps it, so that the editor can show it again.
+import { editable, readCopy } from "../lib/copy";
+
+interface Props { name: string; as?: string; [attribute: string]: unknown }
+const { name, as: Tag = "section", ...rest } = Astro.props;
+const hidden = readCopy().hidden.includes(name);
+---
+{(!hidden || import.meta.env.DEV) && <Tag {...rest} {...editable({ "data-part": name, hidden })}><slot /></Tag>}

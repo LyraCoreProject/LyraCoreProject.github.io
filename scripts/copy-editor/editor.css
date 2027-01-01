@@ -1,0 +1,47 @@
+/* The editor is a tool on the page, and looks like one in every concept. */
+.copy-switch, .copy-tools, .copy-hide {
+  font: 400 13px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; font-style: normal;
+  color: #fff; background: #17171b; border: 1px solid rgb(255 255 255 / 0.22);
+}
+.copy-switch { position: fixed; right: 16px; bottom: 24px; z-index: 2147483646; display: flex; align-items: center; gap: 10px; max-width: min(340px, calc(100vw - 32px)); padding: 4px; border-radius: 12px; }
+.copy-switch button, .copy-tools button { font: inherit; color: inherit; }
+.copy-switch button, .copy-tools button, .copy-hide { cursor: pointer; touch-action: manipulation; }
+.copy-switch button { min-width: 72px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #33333b; font-weight: 600; position: relative; }
+.copy-switch button::after { content: ""; position: absolute; inset: -4px; }
+.copy-switch button[aria-checked="true"] { background: #fff; color: #17171b; }
+.copy-switch button[aria-checked="true"]::before { content: "✓ "; }
+.copy-state:empty { display: none; }
+.copy-switch .copy-state { padding-left: 10px; }
+.copy-state[data-state="saved"] { color: #86efac; }
+.copy-state[data-state="failed"] { color: #fecaca; font-weight: 600; }
+.copy-switch:has([data-state="failed"]) { background: #7f1d1d; }
+:is(.copy-switch, .copy-tools, .copy-hide) :focus-visible, .copy-hide:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) { .copy-switch { bottom: 72px; } }
+
+.copy-tools { position: absolute; z-index: 2147483645; width: max-content; max-width: min(440px, calc(100vw - 16px)); padding: 4px; border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.copy-tools[hidden] { display: none; }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.copy-row > button { min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; }
+.copy-row .copy-state { padding: 4px 10px; }
+.copy-more:not(:empty) { display: grid; gap: 4px; max-height: 260px; overflow: auto; padding: 6px; font-size: 13px; }
+.copy-more p { margin: 0; }
+.copy-tools .copy-choice { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 8px; background: transparent; text-align: left; }
+.copy-choice:disabled { opacity: 1; color: #b5b5bf; cursor: default; }
+.copy-choice b { font-size: 12px; font-weight: 600; color: #b5b5bf; }
+.copy-tools textarea { width: min(400px, calc(100vw - 40px)); padding: 8px 10px; font: 16px/1.4 system-ui, sans-serif; color: #fff; background: #0c0c0f; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 8px; resize: vertical; }
+@media (pointer: coarse) { .copy-row > button, .copy-switch button, .copy-hide { min-height: 44px; } }
+@media (hover: hover) { .copy-row > button:hover, .copy-choice:not(:disabled):hover { background: #33333b; } }
+
+[data-copy-editing] [data-text] { cursor: text; outline: 1px dashed color-mix(in srgb, currentColor 45%, transparent); outline-offset: 4px; border-radius: 2px; -webkit-user-select: text; user-select: text; min-width: 1ch; }
+[data-copy-editing] [data-text]:focus { outline: 2px solid currentColor; }
+[data-copy-editing] [data-text]:empty { display: inline-block; }
+[data-copy-editing] [data-text]:empty::before { content: "Empty"; opacity: 0.6; }
+[data-copy-editing] [data-noted]::after { content: "Note"; margin-left: 0.5em; padding: 1px 6px; border-radius: 4px; background: #facc15; color: #17171b; font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; vertical-align: middle; }
+[data-copy-editing] [data-part] { position: relative; }
+.copy-hide { position: absolute; top: 8px; right: 8px; z-index: 5; min-height: 32px; padding: 0 10px; border-radius: 8px; }
+[data-off] > :not(.copy-hide) { opacity: 0.28; }
+
+/* The built site leaves these out. Here they stay in the page, so that they can come back. */
+html:not([data-copy-editing]) [data-text]:empty { display: none; }
+[data-part][hidden] { display: none !important; }
+[data-copy-editing] .whole-link::after { content: none !important; }
