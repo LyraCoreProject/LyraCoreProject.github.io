@@ -1,0 +1,28 @@
+---
+// What is being worked on right now in one version, as links to its issues. Nothing when nothing is.
+import { titleHtml } from "../lib/issue-text";
+import { milestoneHref } from "../lib/content";
+import type { Milestone } from "../lib/roadmap";
+
+interface Props { milestone: Milestone }
+const { milestone } = Astro.props;
+const active = milestone.issues.filter(({ state }) => state === "progress").slice(0, 4);
+---
+
+{active.length > 0 && (
+  <div class="active">
+    <h3>In progress</h3>
+    <ul>{active.map(({ number, title }) => <li><a href={`${milestoneHref(milestone)}#issue-${number}`} set:html={titleHtml(title)} /></li>)}</ul>
+  </div>
+)}
+
+<style>
+  .active { margin-top: 24px; }
+  h3 { margin: 0 0 4px; font-size: 1rem; }
+  ul { --pad: 5px; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding-left: 24px; }
+  /* The same half ring that marks an issue in progress on the version's page. */
+  li::before { content: ""; position: absolute; left: 0; top: calc(var(--pad) + 0.5lh - 6px); width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--violet-line); border-radius: 50%; background: linear-gradient(90deg, var(--violet-line) 50%, transparent 50%); }
+  a { display: inline-block; padding: var(--pad) 0; text-decoration-color: var(--control-edge); }
+  @media (pointer: coarse) { ul { --pad: 9px; } }
+</style>

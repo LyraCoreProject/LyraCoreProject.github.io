@@ -77,6 +77,13 @@ Packages added with one command (yes, it shows "content without core edits").
   post. The page says which issues are ready to pick up, without asking for contributors. Roadmap is the
   fourth word in the top bar. On a phone the two icons move up beside the name, and the docs' bar leaves
   out its own word.
+  - The list was changed on 2027-01-01, from prototypes. The large versions are the story, so the version that
+    is being worked on gets the space and its poster, and each other version is a compact row. A patch version
+    is a line under the version that it follows. Only the current version has a bar: an empty bar over one or
+    two issues says little.
+  - Turned down: the same row for every version (a patch looked as important as a large version), one line
+    through all versions (the finished ones stay on top and push the current one down), the posters on a
+    shelf (one version at a time, and most versions have no poster).
 
 ## LyraCore 0.2, "Transfusion"
 

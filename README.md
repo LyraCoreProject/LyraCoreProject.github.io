@@ -89,10 +89,14 @@ To make the band a low strip, write `<Band small />` in `src/pages/index.astro`.
 Every [milestone in LyraCore](https://github.com/LyraCoreProject/LyraCore/milestones) has a page under
 `/roadmap/`, named after its title: the milestone `0.1.1` is at `/roadmap/0.1.1/`. To add one, create
 the milestone on GitHub and give it issues. Its page appears with the next build; this repository does
-not change. A closed milestone keeps its page, moves to "Finished" and links to its release.
+not change. A closed milestone keeps its page and links to its release.
 
-The Roadmap page shows the first paragraph of the description. To give a version a name, put it in bold
-on a line of its own above that paragraph.
+The first large version that is open gets the large place on the Roadmap page, with the first paragraph of its
+description and the issues in progress. The one after it has a row with the same paragraph, and later ones only
+its first sentence. To give a version a name, put it in bold on a line of its own above that paragraph.
+
+A patch version such as `0.2.1` or `0.2.x` is a line under `0.2`, from its number alone. A version moves to
+"Finished" when its patch versions are closed too.
 
 To group a milestone's issues, put a list like this in its description on GitHub:
 
