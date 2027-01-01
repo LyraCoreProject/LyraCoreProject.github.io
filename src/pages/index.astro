@@ -10,6 +10,7 @@ import Band from "../components/transfusion/Band.astro";
 import { getReleases } from "../lib/content";
 import { installable } from "../lib/release-notes";
 import { footageNotice, quickstart, repo } from "../lib/site";
+import { getTransfusion } from "../lib/transfusion";
 
 // The commands are the ones in LyraCore's README at the newest release. Until there is a release to
 // download, they are the ones in the README on main.
@@ -69,7 +70,7 @@ const description =
     <SiteHeader />
 
     <main id="main">
-      <Band />
+      {(await getTransfusion()) && <Band />}
       <div class="hero">
         <!-- Lyra, small, at the right end of the headline. -->
         <svg class="lyra" viewBox="115 40 510 670" aria-hidden="true">

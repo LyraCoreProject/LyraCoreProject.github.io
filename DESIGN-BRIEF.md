@@ -97,6 +97,8 @@ belongs".
     The maintainer preferred the band. The panels also pushed the recording more than 550 px down; the band
     pushes it about 300 px.
   - The trailer. It is used elsewhere.
+- **Nothing before the Release.** The page and the band go live with 0.2. Until GitHub has the release, the built
+  site has neither.
 - **Numbers.** Each comparison shows the large multiplier and, smaller, the scene where the gain is less. The
   bars of both have one scale. How it was measured is one click away.
 

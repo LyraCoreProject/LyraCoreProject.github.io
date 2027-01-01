@@ -65,21 +65,23 @@ LYRACORE_RELEASES_FILE=test/fixtures/releases.json npm run dev
 ## LyraCore 0.2, "Transfusion"
 
 The band on the front page (`src/components/transfusion/Band.astro`) opens the release's page,
-`/releases/0.2/` (`src/pages/releases/0.2.astro`). `src/lib/transfusion.ts` holds the address. The facts
+`/releases/0.2/` (`src/pages/releases/[version].astro`). `src/lib/transfusion.ts` holds the address. The facts
 from GitHub stay on the page of the tag, such as `/releases/v0.2.0/`.
 
 Both read their words from `src/copy/transfusion.json`. With `npm run dev` they have an Edit button: change
 a text where it stands, hide a section, or leave a note. It saves to that file and keeps the earlier wordings
 in `.copy-history/`, which is not in the repository. The built site has no trace of the editor.
 
-Before the Release, the end of the page shows what will stand there. The install commands and the notes take
-its place when GitHub has a full release `v0.2.x` with its Linux archive. To see that version:
+The built site has the page and the band only when GitHub has a full release `v0.2.x` with its Linux archive.
+`getTransfusion()` in `src/lib/transfusion.ts` is the one condition. Until then `npm run dev` adds a made-up
+release `v0.2.0`, so that both can be seen and edited: its number, notes, date and files are not real. A build
+never adds it. To build the site as it is after the Release, for a look only:
 
 ```bash
-LYRACORE_RELEASES_FILE=test/fixtures/releases-after-0.2.json npm run dev
+LYRACORE_RELEASES_FILE=test/fixtures/releases-after-0.2.json npm run build
 ```
 
-To make the band a low strip, write `<Band small />` in `src/pages/index.astro`. To end it, remove that line.
+To make the band a low strip, write `<Band small />` in `src/pages/index.astro`. To end it, remove the band there.
 
 ## Roadmap
 
