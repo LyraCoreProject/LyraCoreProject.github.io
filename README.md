@@ -101,6 +101,10 @@ To group a milestone's issues, put a list like this in its description on GitHub
 - Running a Realm: #2036-#2039, #2050
 ```
 
+A large version can have a poster, shown in the list and on its page. `src/lib/posters.ts` names the public ones.
+One that is not public yet goes into `posters/`, which git ignores: `posters/0.5.png`, and in `posters/posters.json`
+what it shows, such as `{ "0.5": "…" }`. Only builds on a machine that has the folder show it.
+
 Issues in no group come last, under "Other issues". Without such a list there is one list of issues.
 
 | On GitHub | On the page |

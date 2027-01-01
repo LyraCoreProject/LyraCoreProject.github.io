@@ -1,0 +1,21 @@
+---
+// A version's poster on the roadmap, always whole: the posters have different shapes, and each has its name on it.
+import { Image } from "astro:assets";
+import { posterOf } from "../lib/posters";
+
+/** With `href` it repeats the heading's link, so keyboards and screen readers pass over it. */
+interface Props { title: string; href?: string }
+const { title, href } = Astro.props;
+const poster = posterOf(title);
+const picture = { widths: [320, 640, 960], sizes: "(max-width: 860px) 36vw, 320px" };
+---
+
+{poster && (href
+  ? <a class="poster" href={href} tabindex="-1" aria-hidden="true"><Image src={poster.image} alt="" {...picture} /></a>
+  : <div class="poster"><Image src={poster.image} alt={poster.alt} {...picture} loading="eager" /></div>
+)}
+
+<style>
+  .poster { display: block; }
+  .poster :global(img) { display: block; width: 100%; height: auto; border-radius: 12px; }
+</style>
