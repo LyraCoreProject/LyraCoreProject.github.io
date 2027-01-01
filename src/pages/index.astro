@@ -54,10 +54,9 @@ const description =
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- The first screen's text and its picture, fetched before the stylesheet asks for them. -->
+    <!-- The first screen's text, fetched before the stylesheet asks for it. -->
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/media/reload-demo-poster.jpg" as="image" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -95,44 +94,6 @@ const description =
           <h1>A vanilla server built for change</h1>
           <p class="lede">{description}</p>
         </div>
-
-        <!-- The page's proof is its first picture: three saves change a fight that never stops. -->
-        <figure class="proof ide">
-          <div class="ide-side">
-            <div class="ide-pane ide-editor">
-              <p class="ide-tab">swing.rs <span class="unsaved" data-during="5.433 5.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="9.433 9.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="11.4 11.7" hidden title="Unsaved">●</span><span class="ide-path">module/src/combat</span></p>
-              <div class="code"><span class="ln">    <span class="k">let</span> (<span class="k">mut</span> rolled, hit_info, blocked) =</span><span class="ln">        <span class="f">roll_swing</span>(ctx, attacker, target, strike, target_faces_attacker);</span><span class="ln">    <span class="m">// Multiply the damage of every melee swing.</span></span><span class="ln edited">    rolled *= <span class="n"><span data-during="0 5.433" hidden>1</span><span data-during="5.433 9.433" hidden>10</span><span data-during="9.433 11.4" hidden>100</span><span data-during="11.4 Infinity">1000</span></span>;</span><span class="ln">    <span class="k">let</span> fired = swing_is_spell.<span class="f">then_some</span>(FiredStrike &#123;</span><span class="ln">        spell_id: queued_spell,</span><span class="ln">        header: queued_header.<span class="f">as_ref</span>(),</span><span class="ln">        paid_cost: paid_cost.<span class="f">unwrap_or</span>(<span class="n">0</span>),</span><span class="ln">    &#125;);</span></div>
-            </div>
-            <div class="ide-pane ide-terminal">
-              <p class="ide-tab">Terminal</p>
-              <div class="code"><div><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div></div>
-            </div>
-          </div>
-          <div class="clip-frame">
-          <video
-            class="clip"
-            width="1200"
-            height="674"
-            muted
-            loop
-            playsinline
-            webkit-playsinline
-            disablepictureinpicture
-            disableremoteplayback
-            preload="metadata"
-            poster="/media/reload-demo-poster.jpg"
-            aria-label="A character fights a boar with a sword and hits for 3. After each of three saves the next hit does 40, then 200, then 2000, and the boar dies."
-          >
-            <source src="/media/reload-demo.webm" type="video/webm" />
-            <source src="/media/reload-demo.mp4" type="video/mp4" />
-          </video>
-          </div>
-        </figure>
-        <p class="wrap proof-note">
-          Each save in this recording multiplies sword damage by ten.
-          <a href="/docs/live-reload/">How live reload works</a>
-        </p>
-        <p class="wrap footage-note">{footageNotice}</p>
       </div>
 
       <section class="wrap start-section" aria-labelledby="start-title">
@@ -172,10 +133,48 @@ const description =
             <p>
               Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and, for most
               changes, the realm runs the new code. A few, such as a new table column, still need a restart. Live
-              reload needs a <a href="/docs/quickstart-source/">source checkout</a>.
+              reload needs a source checkout.
             </p>
           </div>
         </div>
+
+        <!-- The page's proof: three saves change a fight that never stops. -->
+        <figure class="proof ide">
+          <div class="ide-side">
+            <div class="ide-pane ide-editor">
+              <p class="ide-tab">swing.rs <span class="unsaved" data-during="5.433 5.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="9.433 9.7" hidden title="Unsaved">●</span><span class="unsaved" data-during="11.4 11.7" hidden title="Unsaved">●</span><span class="ide-path">module/src/combat</span></p>
+              <div class="code"><span class="ln">    <span class="k">let</span> (<span class="k">mut</span> rolled, hit_info, blocked) =</span><span class="ln">        <span class="f">roll_swing</span>(ctx, attacker, target, strike, target_faces_attacker);</span><span class="ln">    <span class="m">// Multiply the damage of every melee swing.</span></span><span class="ln edited">    rolled *= <span class="n"><span data-during="0 5.433" hidden>1</span><span data-during="5.433 9.433" hidden>10</span><span data-during="9.433 11.4" hidden>100</span><span data-during="11.4 Infinity">1000</span></span>;</span><span class="ln">    <span class="k">let</span> fired = swing_is_spell.<span class="f">then_some</span>(FiredStrike &#123;</span><span class="ln">        spell_id: queued_spell,</span><span class="ln">        header: queued_header.<span class="f">as_ref</span>(),</span><span class="ln">        paid_cost: paid_cost.<span class="f">unwrap_or</span>(<span class="n">0</span>),</span><span class="ln">    &#125;);</span></div>
+            </div>
+            <div class="ide-pane ide-terminal">
+              <p class="ide-tab">Terminal</p>
+              <div class="code"><div><span class="tl"><span class="m">$</span> <span class="c">lyracore</span> dev watch</span><span class="tl" data-at="5.9">Building 1 changed function(s)...</span><span class="tl" data-at="6.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="6.133">Module updated with 1 function(s) patched. Build 0.17s, publish 0.06s, total 0.25s.</span><span class="tl" data-at="9.9">Building 1 changed function(s)...</span><span class="tl" data-at="10.067">Publishing development Module to the local Native Host...</span><span class="tl" data-at="10.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span><span class="tl" data-at="11.867">Building 1 changed function(s)...</span><span class="tl" data-at="12.033">Publishing development Module to the local Native Host...</span><span class="tl" data-at="12.1">Module updated with 1 function(s) patched. Build 0.16s, publish 0.06s, total 0.24s.</span></div></div>
+            </div>
+          </div>
+          <div class="clip-frame">
+          <video
+            class="clip"
+            width="1200"
+            height="674"
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+            data-poster="/media/reload-demo-poster.jpg"
+            aria-label="A character fights a boar with a sword and hits for 3. After each of three saves the next hit does 40, then 200, then 2000, and the boar dies."
+          >
+            <source src="/media/reload-demo.webm" type="video/webm" />
+            <source src="/media/reload-demo.mp4" type="video/mp4" />
+          </video>
+          </div>
+        </figure>
+        <p class="proof-note">
+          Each save in this recording multiplies sword damage by ten.
+          <a href="/docs/live-reload/">How live reload works</a>
+        </p>
+        <p class="footage-note">{footageNotice}</p>
       </section>
 
       <section class="wrap world ruled" aria-labelledby="editor-title">
@@ -323,6 +322,15 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
           for (const { element, from, to } of during) element.hidden = seconds < from || (seconds >= to && to !== Infinity);
         };
         proof.classList.add("synced");
+        // The recording is below the first screen, so its picture loads when a reader comes near it.
+        new IntersectionObserver(
+          ([entry], near) => {
+            if (!entry.isIntersecting) return;
+            clip.poster = clip.dataset.poster ?? "";
+            near.disconnect();
+          },
+          { rootMargin: "400px" },
+        ).observe(clip);
         const toggle = playOnScreen(clip);
 
         // A recording that cannot load leaves the editor and terminal in their end state.

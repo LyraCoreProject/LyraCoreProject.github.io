@@ -28,24 +28,24 @@ Packages added with one command (yes, it shows "content without core edits").
 
 ## Jobs
 
-1. Get a realm running on my machine. Top task; it owns the one action. Since 2026-12-10 it sits
-   on the second screen, under the recording that gives a reason to do it.
+1. Get a realm running on my machine. Top task; it owns the one action. Since 2027-01-01 it follows
+   the headline directly.
 2. See how I would build my project on it: Packages, live reload, the World Editor.
 3. Find the Discord.
 
 ## Content and priority
 
 - **First screen.** Icon and name. Tagline: "A vanilla server built for change". One sentence
-  saying what it is. Then the live reload recording at full width: the source line and the watch
-  output beside the game. One line under it says what the recording shows and links to how live
-  reload works. Decided on 2026-12-10 from a prototype with three versions; see *Look and feel*.
-- **Second screen.** "Try the early release": the install line and `lyracore doctor`, `dev up`,
+  saying what it is. Then the install commands. While a release has a band, the band is above all of this. Until
+  2027-01-01 the live reload recording stood here.
+- **Right after it.** "Try the early release": the install line and `lyracore doctor`, `dev up`,
   `account create admin` side by side, each with a copy button, then a link to the full
   quickstart. From the first release on, the commands are the README's for the Official Release at
   that tag, import included, and a second link leads to building from source (decided 2026-12-23). The realmlist step and the requirements live in the quickstart.
-- **The proud part.** Live reload. It carries the argument, so its recording is the first picture
-  a visitor sees.
-- **Below, in order.** Live reload in two sentences, with `lyracore dev watch`. The World Editor,
+- **The proud part.** Live reload. It carries the argument. Its recording was the first picture a visitor sees
+  until 2027-01-01; the Transfusion band now has that place.
+- **Below, in order.** Live reload: a short text, then its recording at full width, with the source line and the
+  watch output beside the game. One line under it says what it shows and links to how it works. The World Editor,
   with its recording.
   Packages (`new` / `add` / `apply`, with a row of official Packages). A short "how it works" with
   one diagram. Discord. Importing the real world and the requirements were moved to the docs on
@@ -153,8 +153,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 
 ## Look and feel
 
-- **Direction picked (2026-12-10):** proof first. A flat lavender page whose first picture is the
-  reload recording. No sky, no glass, no colour washes. Surfaces are flat: a hairline border or a
+- **Direction picked (2026-12-10):** proof first. A flat lavender page whose first picture was the
+  reload recording; since 2027-01-01 the recording is in the section "Live reload". No sky, no glass, no colour washes. Surfaces are flat: a hairline border or a
   solid dark block. Only the header, which floats while the page scrolls, has a shadow.
 - **Directions turned down.**
   - The night sky with glass (live until 2026-12-10): a ribbon orbit, stars, comets, a glass
@@ -183,8 +183,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
 1. New people in Discord arrive with a realm already running, and their first question is about
    building something, not "how do I install this" or "what is this".
 2. A builder who has never seen the project pastes the commands from the page and logs in with
-   their client. Since 2026-12-10 the commands are on the second screen, and the realmlist step
-   is in the quickstart, so this takes one scroll and one link. Test it by handing one person the
+   their client. Since 2027-01-01 the commands follow the headline, and the realmlist step
+   is in the quickstart, so this takes one link. Test it by handing one person the
    link.
 
 ## Principles
@@ -213,6 +213,8 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   Next and Mono until then.
 - The World Editor recording shows Meld's old "Restart the world server" dialog text and clips the
   editor window. A retake waits on a fix in Meld.
+- **When the band goes away,** the first screen has no picture. *Proposed:* the reload recording then moves up
+  again, under the headline.
 - **Naming a rival.** This brief says that no rival is named, and the page of 0.2 compares itself with vMaNGOS.
   The maintainer has not decided whether the name stays.
 - The address of the 0.2 page, `/releases/0.2/`, is not confirmed.
