@@ -6,6 +6,7 @@ import Commands from "../components/Commands.astro";
 import LinkPreview from "../components/LinkPreview.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import Band from "../components/transfusion/Band.astro";
 import { getReleases } from "../lib/content";
 import { installable } from "../lib/release-notes";
 import { footageNotice, quickstart, repo } from "../lib/site";
@@ -68,6 +69,7 @@ const description =
     <SiteHeader />
 
     <main id="main">
+      <Band />
       <div class="hero">
         <!-- Lyra, small, at the right end of the headline. -->
         <svg class="lyra" viewBox="115 40 510 670" aria-hidden="true">

@@ -54,7 +54,7 @@ Packages added with one command (yes, it shows "content without core edits").
 - **Cut.** Contributing, "lend your agent", Workshop. Conformance and the Feature Ledger. Links to
   `wire-harness`, `stream-pack` and the CLI repo. Realm status. Player guides. Comparison with other
   cores. A warning box. News stays off the landing page; since 2026-12-23 it has the Blog and
-  Releases sections.
+  Releases sections. One exception since 2027-01-01: the band for LyraCore 0.2, described below.
 - **Top bar.** Decided on 2026-12-23: Docs, Blog and Releases as words beside the name, then Discord
   and GitHub as their own marks at the far end. It is the same on every page. The docs add search
   and the theme choice.
@@ -77,6 +77,33 @@ Packages added with one command (yes, it shows "content without core edits").
   post. The page says which issues are ready to pick up, without asking for contributors. Roadmap is the
   fourth word in the top bar. On a phone the two icons move up beside the name, and the docs' bar leaves
   out its own word.
+
+## LyraCore 0.2, "Transfusion"
+
+Decided on 2027-01-01 from prototypes: three release pages and three ways to lead to them from the front page.
+The update has its own poster, and the maintainer wanted its page "to tell its own story but feel like it
+belongs".
+
+- **Chosen for the release's page:** the site's own page with the poster beside it, like a record sleeve. The
+  text stays on lavender, in the site's type.
+- **Chosen for the front page:** a dark band over the headline, with the poster's picture and the name in the
+  poster's lettering. It is news, so it is temporary: it shrinks or goes when the news is old.
+- **One story.** The release's page starts with the same band at the same height. On the click the band stays,
+  and its picture becomes the poster. With reduced motion the page changes at once.
+- **Turned down.**
+  - For the release's page, a dark page with the cable running down it, and a comic with a panel for every
+    scene. The maintainer preferred the sleeve. Both also put most of the page outside the site's look.
+  - For the front page, a row with a small poster under the headline, and a first screen made of three panels.
+    The maintainer preferred the band. The panels also pushed the recording more than 550 px down; the band
+    pushes it about 300 px.
+  - The trailer. It is used elsewhere.
+- **Numbers.** Each comparison shows the large multiplier and, smaller, the scene where the gain is less. The
+  bars of both have one scale. How it was measured is one click away.
+
+**An exception, for this release only.** The dark band, the illustration and the display lettering break *Look
+and feel* (no dark page, real captures only, no display lettering) and principle 2. They are allowed on the band
+and on the release's page, and nowhere else. `src/styles/transfusion.css` holds the values that belong only to
+them. Another release does not inherit them. Red marks only what 0.2 gains; violet still marks the one action.
 
 ## What loses
 
@@ -184,3 +211,6 @@ It shows more than it sells: warmer than a bare list of links, far shorter than 
   Next and Mono until then.
 - The World Editor recording shows Meld's old "Restart the world server" dialog text and clips the
   editor window. A retake waits on a fix in Meld.
+- **Naming a rival.** This brief says that no rival is named, and the page of 0.2 compares itself with vMaNGOS.
+  The maintainer has not decided whether the name stays.
+- The address of the 0.2 page, `/releases/0.2/`, is not confirmed.

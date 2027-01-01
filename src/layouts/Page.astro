@@ -15,9 +15,11 @@ interface Props {
   type?: "website" | "article";
   /** The first screen has a code block, so its font is fetched early too. */
   code?: boolean;
+  /** The page sets its own width, for a first screen from edge to edge. */
+  wide?: boolean;
 }
 
-const { title, description, type = "website", code = false } = Astro.props;
+const { title, description, type = "website", code = false, wide = false } = Astro.props;
 const address = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -56,7 +58,7 @@ const address = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <SiteHeader />
-    <main id="main" class="wrap page"><slot /></main>
+    <main id="main" class={wide ? undefined : "wrap page"}><slot /></main>
     <SiteFooter />
   </body>
 </html>

@@ -1,0 +1,62 @@
+---
+// The news of LyraCore 0.2 over the front page's headline. To make it a low strip, write
+// <Band small />. To take it away, remove it from index.astro, or hide "home" in the copy file.
+import { Image } from "astro:assets";
+import nameFont from "@fontsource/anton/files/anton-latin-400-normal.woff2?url";
+import "../../styles/transfusion.css";
+import art from "../../assets/transfusion/art.webp";
+import { transfusionHref } from "../../lib/transfusion";
+import Copy from "../Copy.astro";
+import Part from "../Part.astro";
+
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+---
+
+<Part name="home" class:list={["transfusion", "band-shape", "news", { small }]} aria-labelledby="news">
+  <link rel="preload" href={nameFont} as="font" type="font/woff2" crossorigin />
+  <Image class="picture" src={art} alt="" widths={[440, 760, 1012]} sizes={small ? "232px" : "(max-width: 860px) 291px, 506px"} loading="eager" />
+  <div class="words">
+    <p class="name" id="news"><Copy k="home.name" /></p>
+    <p class="line"><Copy k="home.version" as="b" /> <Copy k="home.line" /></p>
+    <p class="go"><a class="whole-link" href={transfusionHref}><Copy k="home.action" /></a></p>
+  </div>
+</Part>
+
+<style>
+  .news { position: relative; min-height: var(--band-height); margin-top: -72px; overflow: hidden; }
+  p { margin: 0; }
+  .picture { position: absolute; left: max(0px, calc(50% - 640px)); top: 0; height: 330px; width: auto; aspect-ratio: 1254 / 818; view-transition-name: poster; }
+  .words { position: relative; margin: 0 var(--gutter) 0 max(540px, calc(50% - 100px)); padding: 96px 0 72px; view-transition-name: band-words; }
+  .name { width: max-content; font: var(--name-font); font-size: clamp(3rem, calc((100vw - 540px - var(--gutter)) / 5), 7.25rem); letter-spacing: -0.012em; text-transform: uppercase; transform: skewX(-9deg); transform-origin: 0 100%; }
+  /* The name's letters are taller than their line, so the words under it lie above them. */
+  .line { position: relative; z-index: 1; margin-top: 14px; font-size: 1.1875rem; line-height: 1.4; }
+  .line b { margin-right: 8px; }
+  .go { position: relative; z-index: 1; margin-top: 12px; }
+  a { font-weight: 600; }
+  a:focus-visible { outline-color: var(--band-ink); }
+  @media (hover: hover) { a:hover { color: #fff; } }
+  /* The whole band opens the page. */
+  .whole-link::after { content: ""; position: absolute; inset: -400px -100vw; }
+  /* Where the line does not fit beside the version, it breaks after its first sentence. */
+  @media (max-width: 1120px) { .line { max-width: 18em; } }
+
+  .small { min-height: 0; }
+  .small .picture { height: 190px; }
+  .small .words { margin-left: max(324px, calc(50% - 316px)); padding: 88px 0 58px; }
+  .small .name { font-size: 3rem; }
+  .small :is(.line, .go) { margin-top: 4px; max-width: none; }
+
+  @media (max-width: 860px) {
+    .news { min-height: 0; margin-top: -24px; }
+    .picture { left: auto; right: 0; height: 190px; }
+    .words { margin-left: var(--gutter); padding: 196px 0 58px; }
+    .name { margin-left: -0.09em; font-size: min(17.4vw, 5.5rem); }
+    .line { margin-top: 8px; font-size: 1.0625rem; }
+    .go { margin-top: 2px; }
+    a { display: inline-flex; align-items: center; min-height: 44px; }
+    .small .picture { display: none; }
+    .small .words { margin-left: var(--gutter); padding: 40px 0 46px; }
+    .small .name { font-size: 2.5rem; }
+  }
+</style>

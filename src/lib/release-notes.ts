@@ -74,6 +74,12 @@ export function installable({ tag, assets }: Pick<ReleaseData, "tag" | "assets">
   return version && assets.some(({ name }) => name === `lyracore-${version}-linux-x86_64.tar.gz`) ? version : undefined;
 }
 
+/** The full releases of one version that can be installed, newest first: 0.2 has v0.2.0, v0.2.1 and so on. */
+export const releasesOf = <T extends Pick<ReleaseData, "tag" | "assets" | "prerelease"> & { date: Date }>(version: string, releases: T[]) =>
+  releases
+    .filter((release) => release.tag.startsWith(`v${version}.`) && !release.prerelease && installable(release))
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+
 export function formatSize(bytes: number) {
   if (bytes < 1000) return `${bytes} B`;
   if (bytes < 1_000_000) return `${Math.round(bytes / 1000)} kB`;

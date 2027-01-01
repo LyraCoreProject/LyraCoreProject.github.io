@@ -1,0 +1,58 @@
+---
+// One comparison: its label, the large multiplier, and a smaller one for the other scene when the copy has
+// one. The bars take their lengths from the numbers beside them, and both pairs have the same scale.
+import { editable, readCopy } from "../../lib/copy";
+import Copy from "../Copy.astro";
+
+interface Props { id: string }
+const { text } = readCopy();
+const first = `numbers.${Astro.props.id}`;
+const rows = [first, `${first}.also`].filter((row) => `${row}.value` in text);
+const sides = ["before", "after"];
+const values = rows.flatMap((row) => sides.map((side) => text[`${row}.${side}.value`]));
+const size = (value: string) => Number.parseFloat(value.replace(/,/g, "")) || 0;
+const longest = Math.max(...values.map(size)) || 1;
+const characters = Math.max(...values.map(({ length }) => length));
+---
+
+<div class="comparison" {...editable({ "data-bars": "" })}>
+  <Copy k={`${first}.label`} as="h3" />
+  {rows.map((row) => (
+    <div class:list={["row", { second: row !== first }]}>
+      <p class="gain"><Copy k={`${row}.value`} /></p>
+      <div>
+        <Copy k={`${row}.scene`} as="p" class="scene" />
+        <dl class="bars" style={`--chars: ${characters}`}>
+          {sides.map((side) => (
+            <div class={side}>
+              <dt><Copy k={`${row}.${side}.name`} /></dt>
+              <dd><i style={`--size: ${size(text[`${row}.${side}.value`]) / longest}`} {...editable({ "data-bar": `${row}.${side}.value` })}></i><Copy k={`${row}.${side}.value`} /></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .comparison { padding: 14px 0 30px; }
+  h3 { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.3; }
+  .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 8px 24px; align-items: start; }
+  .row.second { margin-top: 20px; }
+  .gain { margin: 0; font: var(--gain-font); font-size: 6rem; letter-spacing: -0.01em; color: var(--gain); }
+  /* The face is taller than its line. As a block it does not cover the text beside it. */
+  .gain :global(span) { display: inline-block; }
+  .second .gain { font-size: 3.25rem; }
+  .scene { margin: 0 0 8px; color: var(--ink-soft); }
+  .bars { --bar: color-mix(in srgb, var(--ink-soft) 65%, var(--ground)); display: grid; gap: 6px; margin: 0; }
+  .bars > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: center; gap: 12px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  dd { display: flex; align-items: center; gap: 10px; margin: 0; white-space: nowrap; }
+  i { flex: none; width: max(4px, calc((100% - 10px - var(--chars) * 0.59em) * var(--size))); height: 14px; border-radius: 3px; background: var(--bar); }
+  .second i { height: 8px; }
+  .after { --bar: var(--gain); }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .row.second { margin-top: 28px; }
+  }
+</style>

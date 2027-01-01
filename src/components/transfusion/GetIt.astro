@@ -1,0 +1,41 @@
+---
+// The end of the release's page. Before the Release it says what will stand here, with a dashed line around
+// everything that does not exist yet. After it: the install commands, the full notes and the blog post.
+import { postHref, releaseHref } from "../../lib/content";
+import { discord } from "../../lib/site";
+import type { getTransfusion } from "../../lib/transfusion";
+import Copy from "../Copy.astro";
+import Install from "../Install.astro";
+
+interface Props { release: Awaited<ReturnType<typeof getTransfusion>> }
+const { release } = Astro.props;
+---
+
+<Copy k="end.title" as="h2" />
+{release ? <Install release={release.newest} /> : <Copy k="end.wait" as="p" class="wait" />}
+<Copy k="end.early" as="p" class="early" />
+<p class="links">
+  {release ? (
+    <>
+      <a href={releaseHref(release.first)}><Copy k="end.notes" /></a>
+      {release.post && <a href={postHref(release.post)}><Copy k="end.story" /></a>}
+    </>
+  ) : (
+    <>
+      <span class="later"><Copy k="end.notes" /> <Copy k="end.later" as="small" /></span>
+      <span class="later"><Copy k="end.story" /> <Copy k="end.later" as="small" /></span>
+    </>
+  )}
+  <a href={discord}><Copy k="end.discord" /></a>
+</p>
+
+<style>
+  .wait, .later { border: 1px dashed currentColor; border-radius: 10px; }
+  .wait { max-width: 36em; padding: 16px 20px; }
+  .early { margin-top: 20px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .later { padding: 8px 14px; }
+  .later small { font-size: 0.875rem; color: var(--ink-soft); }
+  .later small::before { content: "· "; }
+</style>

@@ -1,0 +1,118 @@
+---
+// The page of LyraCore 0.2, "Transfusion". It tells what the release is about. The facts from GitHub, with the
+// notes and the files, stay on the page of the tag, and this page links to it once it exists.
+import { Image } from "astro:assets";
+import "../../styles/transfusion.css";
+import eye from "../../assets/transfusion/eye.webp";
+import hull from "../../assets/transfusion/hull.webp";
+import plug from "../../assets/transfusion/plug.webp";
+import poster from "../../assets/transfusion/poster.webp";
+import Copy from "../../components/Copy.astro";
+import Part from "../../components/Part.astro";
+import Comparison from "../../components/transfusion/Comparison.astro";
+import GetIt from "../../components/transfusion/GetIt.astro";
+import Page from "../../layouts/Page.astro";
+import { editable, readCopy } from "../../lib/copy";
+import { getTransfusion } from "../../lib/transfusion";
+
+const release = await getTransfusion();
+const { text, lists } = readCopy();
+const beside = { alt: "", widths: [416, 1040], sizes: "(max-width: 860px) calc(100vw - 40px), 208px" };
+---
+
+<Page title={`${text["hero.version"]} ${text["hero.name"]}`} description={text["hero.what"]} wide>
+  <div class="transfusion release">
+    <div class="band-shape" aria-hidden="true"></div>
+    <header>
+      <h1><Copy k="hero.version" /> <Copy k="hero.name" /></h1>
+      <Copy k="hero.line" as="p" class="line" />
+    </header>
+    <div class="side">
+      <Image class="poster" src={poster} widths={[400, 760, 1120]} sizes="(max-width: 860px) calc(100vw - 40px), 400px" loading="eager" fetchpriority="high"
+        alt="Poster for Transfusion, LyraCore 0.2. A figure with purple hair stands beside a worn machine. A glowing red cable runs out of the machine." />
+      <p class="act">{release ? <a href="#get"><Copy k="end.title" /></a> : <a href="/roadmap/0.2/"><Copy k="hero.action" /></a>}</p>
+    </div>
+    <div class="body">
+      <Part name="changed" class="pictured">
+        <div><Copy k="changed.title" as="h2" /><Copy k="changed.text" as="p" /></div>
+        <Image src={hull} {...beside} />
+      </Part>
+      <Part name="numbers">
+        <Copy k="numbers.title" as="h2" />
+        {["4x", "2x", "100x"].map((id) => <Comparison id={id} />)}
+        <Copy k="numbers.conditions" as="p" class="soft" />
+        <details>
+          <summary><Copy k="method.title" /></summary>
+          <ul {...editable({ "data-list": "method" })}>{lists.method.map((id) => <li {...editable({ "data-item": id })}><Copy k={`method.${id}`} /></li>)}</ul>
+        </details>
+      </Part>
+      <Part name="crowd"><Copy k="crowd.title" as="h2" /><Copy k="crowd.text" as="p" /></Part>
+      <Part name="stayed" class="pictured">
+        <div><Copy k="stayed.title" as="h2" /><Copy k="stayed.text" as="p" /><Copy k="stayed.crash" as="p" /></div>
+        <Image src={plug} {...beside} />
+      </Part>
+      <Part name="crash" class="pictured">
+        <div><Copy k="crash.title" as="h2" /><Copy k="crash.text" as="p" /></div>
+        <Image src={eye} {...beside} />
+      </Part>
+      <Part name="builders"><Copy k="builders.title" as="h2" /><Copy k="builders.text" as="p" /></Part>
+      <Part name="before">
+        <Copy k="before.title" as="h2" />
+        <ul class="plain" {...editable({ "data-list": "before" })}>{lists.before.map((id) => <li {...editable({ "data-item": id })}><Copy k={`before.${id}`} /></li>)}</ul>
+      </Part>
+      <Part name="end" id="get"><GetIt release={release} /></Part>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .release {
+    --side: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+    --above: clamp(28px, 5vh, 48px);
+    display: grid; grid-template-columns: [edge] var(--side) [side] minmax(0, 5fr) clamp(32px, 5vw, 72px) [body] minmax(0, 7fr) var(--side) [end];
+    align-items: start; padding-bottom: clamp(56px, 9vh, 104px); isolation: isolate;
+  }
+  /* The band lies behind the header and the upper part of the poster, which hangs over its edge. */
+  .band-shape { grid-column: edge / end; grid-row: 1; align-self: stretch; min-height: var(--band-height); z-index: -1; margin: -72px 0 -96px; }
+  header { grid-column: body; grid-row: 1; margin-top: var(--above); color: var(--band-ink); view-transition-name: page-words; }
+  .side { grid-column: side; grid-row: 1 / 3; position: sticky; top: 96px; display: grid; gap: 20px; margin-top: var(--above); }
+  .body { grid-column: body; grid-row: 2; margin-top: 112px; }
+
+  h1 { margin: 0 0 20px; padding: 0; font-size: clamp(2.25rem, 4.4vw, 3.25rem); line-height: 1.05; }
+  h1 :global(span) { display: inline-block; }
+  .line { margin: 0; font-size: 1.5rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .poster { display: block; width: 100%; height: auto; border-radius: 12px; view-transition-name: poster; }
+  .act { margin: 0; }
+  .act a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--violet); color: var(--ground); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 0.15s ease, transform 0.15s ease-out; }
+  .act a:active { transform: scale(0.97); }
+  @media (hover: hover) { .act a:hover { background: color-mix(in oklch, var(--violet) 85%, var(--ink)); } }
+
+  section { padding: 32px 0 36px; border-top: 1px solid var(--rule); }
+  section:first-child { padding-top: 0; border-top: 0; }
+  section:last-child { padding-bottom: 0; }
+  section :global(h2) { margin: 0 0 14px; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.015em; }
+  section :global(p) { max-width: 38em; }
+  section :global(h2 ~ p) { margin: 0 0 12px; }
+  .pictured { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 20px 32px; align-items: start; }
+  .pictured img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .soft { color: var(--ink-soft); }
+  summary { display: inline-block; padding: 10px 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  ul { display: grid; gap: 8px; max-width: 42em; margin: 4px 0 0; padding-left: 1.2em; }
+  .plain { gap: 14px; padding: 0; list-style: none; }
+
+  /* On a phone the poster is the heading. The h1 stays for screen readers and search. */
+  @media (max-width: 860px) {
+    .release { --above: 20px; grid-template-columns: [edge] var(--gutter) [side body] minmax(0, 1fr) var(--gutter) [end]; }
+    .side { display: contents; }
+    .poster { grid-column: side; grid-row: 1; margin-top: var(--above); }
+    header { grid-row: 2; margin-top: 24px; color: inherit; }
+    h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .line { font-size: 1.75rem; line-height: 1.2; }
+    .act { grid-column: side; grid-row: 3; margin-top: 20px; }
+    .body { grid-row: 4; margin-top: 40px; }
+    .band-shape { align-self: start; min-height: 0; height: calc(92px + 62vw); margin-bottom: 0; }
+    section:first-child { padding-top: 32px; border-top: 1px solid var(--rule); }
+    .pictured { grid-template-columns: minmax(0, 1fr); }
+    .pictured img { order: -1; aspect-ratio: 2; }
+  }
+</style>
