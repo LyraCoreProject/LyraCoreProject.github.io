@@ -76,6 +76,7 @@ export default defineConfig({
             { label: "Importing the world", slug: "docs/importing-the-world" },
             { label: "Playing from another machine", slug: "docs/lan-play" },
             { label: "Running a local Realm", slug: "docs/local-realm" },
+            { label: "Updating a Realm", slug: "docs/updating" },
             ...(hasCommands ? [{ label: "Chat commands", slug: "docs/commands" }] : []),
           ],
         },

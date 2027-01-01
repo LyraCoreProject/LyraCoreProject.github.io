@@ -32,6 +32,7 @@ export const pages = [
   { src: "docs/importing-the-world.md", slug: "importing-the-world" },
   { src: "docs/lan-play.md", slug: "lan-play" },
   { src: "docs/local-realm.md", slug: "local-realm" },
+  { src: "docs/updating.md", slug: "updating" },
   // On release/0.1 and not yet on main. Once it is on main too, `optional` can go.
   { src: "docs/commands.md", slug: "commands", title: "Chat commands", optional: true },
 ];
