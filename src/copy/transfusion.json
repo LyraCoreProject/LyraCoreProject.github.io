@@ -37,7 +37,7 @@
     "numbers.2x.also.after.name": "0.2",
     "numbers.2x.also.after.value": "217 ms",
     "numbers.100x.value": "100×",
-    "numbers.100x.label": "Package hot reload vs LyraCore 0.1",
+    "numbers.100x.label": "Rust hot reload in Packages vs LyraCore 0.1",
     "numbers.100x.scene": "",
     "numbers.100x.before.name": "0.1",
     "numbers.100x.before.value": "32 s (full rebuild)",
@@ -51,6 +51,9 @@
     "method.c": "**Hot reload:** one function in a Package, on a Linux PC, against a development build of 0.1.2. The record does not say how often the test was repeated.",
     "method.crowd": "**1,000 players:** one test run. 99 of 100 updates arrived within 64 ms.",
     "method.crash": "**Crash:** three forced kills on a development build with a full world, back after 27.8 to 28.1 s. XP, money and items were compared for three Characters. A position can be up to a minute and a half old.",
+    "watch.title": "Save it. Play it.",
+    "watch.text": "Run `lyracore packages watch` and edit a script or spell in your Package. Each save is in the running game in under a second. Your players stay online, and you need no Rust.",
+    "watch.note": "For scripts and spells. The first spell save after a start takes about 4 seconds.",
     "crowd.title": "1,000 players in one place",
     "crowd.text": "A thousand simulated players on one spot, all moving, all in sight of each other. That is 2 million movement updates a second, on about 60% of one CPU core.",
     "stayed.title": "Plug in your Realm",
@@ -79,7 +82,18 @@
     "home.name": "Transfusion",
     "home.version": "Release 0.2",
     "home.line": "An influx of speed straight to the core.",
-    "home.action": "See the changes"
+    "home.action": "See the changes",
+    "how.process": "One process",
+    "how.host.name": "Native Host",
+    "how.host.text": "sockets, ciphers, framing",
+    "how.rules.name": "Game rules",
+    "how.rules.text": "native code, with the live world in memory",
+    "how.rules.tag": "replaced on save",
+    "how.database.name": "SpacetimeDB",
+    "how.database.text": "saves accounts, characters and world edits",
+    "how.packages.text": "Rust is compiled into the game rules",
+    "how.editor.text": "saves spawns to SpacetimeDB on :3000",
+    "reload.restart": "A few, such as removing a table, still need a restart."
   },
   "lists": {
     "method": [

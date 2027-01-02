@@ -1,0 +1,19 @@
+---
+// The front page's diagram of a running realm, as it is from 0.2. Its words are the "how." texts in the copy file.
+import Copy from "../Copy.astro";
+---
+
+<figure class="arch" aria-label="The parts of a running realm">
+  <div class="arch-box client-box"><b>WoW.exe</b><span>1.12.1, build 5875</span></div>
+  <div class="arch-wire"><span>logon :3724</span><span>world :8085</span></div>
+  <div class="arch-proc">
+    <Copy k="how.process" as="p" />
+    <div class="arch-box"><Copy k="how.host.name" as="b" /><Copy k="how.host.text" /></div>
+    <div class="arch-box hot"><Copy k="how.rules.name" as="b" /><Copy k="how.rules.text" /><Copy k="how.rules.tag" as="em" /></div>
+    <div class="arch-box"><Copy k="how.database.name" as="b" /><Copy k="how.database.text" /></div>
+  </div>
+  <div class="arch-feeds">
+    <div class="feed-module"><b><code>packages/</code></b><Copy k="how.packages.text" /></div>
+    <div class="feed-shard"><b>World Editor</b><Copy k="how.editor.text" /></div>
+  </div>
+</figure>

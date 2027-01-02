@@ -3,10 +3,12 @@ import "../styles/site.css";
 import sansFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import monoFont from "@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url";
 import Commands from "../components/Commands.astro";
+import Copy from "../components/Copy.astro";
 import LinkPreview from "../components/LinkPreview.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Band from "../components/transfusion/Band.astro";
+import HowItWorks from "../components/transfusion/HowItWorks.astro";
 import { getReleases } from "../lib/content";
 import { installable } from "../lib/release-notes";
 import { footageNotice, quickstart, repo } from "../lib/site";
@@ -16,7 +18,7 @@ import { getTransfusion } from "../lib/transfusion";
 // download, they are the ones in the README on main.
 const { lead } = await getReleases();
 const released = lead && installable(lead.data) ? lead.data.tag : undefined;
-// 0.2, once it is out. Since then the game rules are a native library.
+// 0.2, once it is out. It changes how a realm works, and what a live reload can do.
 const transfusion = await getTransfusion();
 const docs = `${repo}/blob/${released ?? "main"}/docs`;
 const packages = "https://github.com/LyraCoreProject/packages";
@@ -132,7 +134,7 @@ const description =
             <p>Changing server code used to mean a restart and logging back in.</p>
             <p>
               Leave <code>lyracore dev watch</code> running and stay in the game. Save a Rust file and, for most
-              changes, the realm runs the new code. A few, such as a new table column, still need a restart. Live
+              changes, the realm runs the new code. {transfusion ? <Copy k="reload.restart" /> : "A few, such as a new table column, still need a restart."} Live
               reload needs a source checkout.
             </p>
           </div>
@@ -205,7 +207,7 @@ const description =
           <div class="term">
             <pre><span class="c">lyracore</span> packages add example-script
 <span class="m"># load it into the running realm</span>
-<span class="c">lyracore</span> packages apply</pre>
+<span class="c">lyracore</span> packages apply{transfusion && <Fragment>{"\n"}<span class="m"># apply scripts and spells on every save</span>{"\n"}<span class="c">lyracore</span> packages watch</Fragment>}</pre>
           </div>
           <p class="aside">A package with Rust code, such as <code>playerbots</code> or <code>dungeons</code>, needs a source checkout.</p>
         </div>
@@ -239,20 +241,22 @@ test deadmines_doors_and_encounter_completion_survive_restart ... <span class="c
       <section class="wrap how ruled" aria-labelledby="how-title">
         <h2 id="how-title">How it works</h2>
         <p class="say">A server you have to restart is a server you stop experimenting on.</p>
-        <figure class="arch" aria-label="The parts of a running realm">
-          <div class="arch-box client-box"><b>WoW.exe</b><span>1.12.1, build 5875</span></div>
-          <div class="arch-wire"><span>logon :3724</span><span>world :8085</span></div>
-          <div class="arch-proc">
-            <p>One SpacetimeDB process</p>
-            <div class="arch-box"><b>Native Host</b><span>sockets, ciphers, framing</span></div>
-            <div class="arch-box hot"><b>Module</b><span>the game rules, as {transfusion ? "a native library" : "WASM"}</span><em>replaced on save</em></div>
-            <div class="arch-box"><b>Shard <code>lyracore</code></b><span>accounts, characters, maps</span></div>
-          </div>
-          <div class="arch-feeds">
-            <div class="feed-module"><b><code>packages/</code></b><span>Rust is compiled into the Module</span></div>
-            <div class="feed-shard"><b>World Editor</b><span>saves spawns to the Shard on :3000</span></div>
-          </div>
-        </figure>
+        {transfusion ? <HowItWorks /> : (
+          <figure class="arch" aria-label="The parts of a running realm">
+            <div class="arch-box client-box"><b>WoW.exe</b><span>1.12.1, build 5875</span></div>
+            <div class="arch-wire"><span>logon :3724</span><span>world :8085</span></div>
+            <div class="arch-proc">
+              <p>One SpacetimeDB process</p>
+              <div class="arch-box"><b>Native Host</b><span>sockets, ciphers, framing</span></div>
+              <div class="arch-box hot"><b>Module</b><span>the game rules, as WASM</span><em>replaced on save</em></div>
+              <div class="arch-box"><b>Shard <code>lyracore</code></b><span>accounts, characters, maps</span></div>
+            </div>
+            <div class="arch-feeds">
+              <div class="feed-module"><b><code>packages/</code></b><span>Rust is compiled into the Module</span></div>
+              <div class="feed-shard"><b>World Editor</b><span>saves spawns to the Shard on :3000</span></div>
+            </div>
+          </figure>
+        )}
         <p class="aside">
           <a href={`${docs}/architecture.md`}>Full architecture</a>
           <a href="https://spacetimedb.com">SpacetimeDB</a>

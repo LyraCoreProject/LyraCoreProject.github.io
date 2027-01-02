@@ -82,6 +82,10 @@ the site as it is after the Release, for a look only:
 LYRACORE_RELEASES_FILE=test/fixtures/releases-after-0.2.json npm run build
 ```
 
+With the same Release, the release's page gets the section "watch", and the front page changes in three places:
+the diagram under "How it works", one sentence under "Live reload" and the commands under "Packages". The words
+are the `watch.`, `how.` and `reload.` texts in the copy file; the commands are in `src/pages/index.astro`.
+
 To make the band a low strip, write `<Band small />` in `src/pages/index.astro`. To end it, remove the band there.
 
 ## Roadmap
